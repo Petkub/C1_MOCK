@@ -6,17 +6,19 @@ Build the student package.
   python3 tools/build_dist.py --out DIR        writes DIR/Mock_Test/ (and DIR/Mock_Test.zip)
   python3 tools/build_dist.py --no-zip         folder only
 
-Layout produced:
-  Mock_Test/README.txt, Guide.pdf, .vscode/    from student/
-  Mock_Test/Judge/                             exactly the files listed in manifest.json (core/ + problems/),
-                                               plus manifest.json itself (the installed version for updater.py)
-  Mock_Test/Mock_K/Mock_K.pdf                  from student/Mock_K/
-  Mock_Test/Mock_K/Makefile, judge.bat         from student/set_files/
-  Mock_Test/Mock_K/1.cpp ... 8.cpp             empty template (student/set_files/template.cpp)
+Layout produced (one folder per problem, tools/layout.py):
+  Mock_Test/README.txt, Guide.pdf, .vscode/      from student/
+  Mock_Test/Judge/                               exactly the files listed in manifest.json (core/ + problems/),
+                                                 plus manifest.json itself (the installed version)
+  Mock_Test/Mock_03/Mock_03.pdf                  from student/Mock_03/ (the whole set with its cover)
+  Mock_Test/Mock_03/Makefile, judge.bat          from student/set_files/
+  Mock_Test/Mock_03/5/M03-5.cpp                  the student's code file: empty (student/set_files/template.cpp)
+  Mock_Test/Mock_03/5/5_<Title>.pdf              the problem's own PDF, from student/Mock_03/5/
+                                                 (a problem folder holds exactly these two files)
 The zip holds the contents of Mock_Test/ without the folder itself (see make_zip).
-The manifest is rebuilt first, so the zip and manifest.json always agree.
 """
 import os
+import re
 import shutil
 import sys
 import zipfile
@@ -24,6 +26,7 @@ import zipfile
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_manifest  # noqa: E402
+import layout  # noqa: E402
 
 REPO = build_manifest.REPO
 STUDENT = os.path.join(REPO, "student")
@@ -62,21 +65,23 @@ def copy_package_files(root):
     pairs = build_manifest.managed_files() + build_manifest.set_files()
     for rel, src in pairs:
         copy_file(os.path.join(REPO, src), os.path.join(root, *rel.split("/")))
-    return len({rel.split("/")[0] for rel, _ in pairs if rel.startswith("Mock_")})
+    return len({rel.split("/")[0] for rel, _ in pairs if re.match(r"^Mock_[0-9]{2}/", rel)})
 
 
 def make_zip(root):
     """No top-level folder in the zip: Windows "Extract All" already makes Mock_Test/, and a top-level folder gave
-    Mock_Test/Mock_Test/, where VS Code opened on the outer folder finds no .vscode/tasks.json (no Ctrl+Shift+B)."""
+    Mock_Test/Mock_Test/, where VS Code opened on the outer folder finds no .vscode/tasks.json (no Ctrl+Shift+B).
+    Entries in sorted order."""
     path = root + ".zip"
+    names = []
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames.sort()
+        for name in sorted(filenames):
+            if name != MARKER:
+                names.append(os.path.relpath(os.path.join(dirpath, name), root).replace(os.sep, "/"))
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
-        for dirpath, dirnames, filenames in os.walk(root):
-            dirnames.sort()
-            for name in sorted(filenames):
-                if name == MARKER:
-                    continue
-                full = os.path.join(dirpath, name)
-                z.write(full, os.path.relpath(full, root).replace(os.sep, "/"))
+        for rel in names:
+            z.write(os.path.join(root, *rel.split("/")), rel)
     return path
 
 

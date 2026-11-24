@@ -10,35 +10,35 @@
   "title": "จำนวนเฉพาะ palindrome",
   "en": "Palindromic Primes",
   "tier": 1,
-  "dir": "Mock_4/1",
+  "dir": "Mock_04/1",
   "samples": 6
  },
  "3": {
   "title": "จำนวนเฉพาะแฝด ญาติ และ sexy",
   "en": "Twin, Cousin and Sexy Primes",
   "tier": 1,
-  "dir": "Mock_1/3",
+  "dir": "Mock_01/3",
   "samples": 6
  },
  "4": {
   "title": "จำนวนเฉพาะรอบตัว",
   "en": "Primes Around N",
   "tier": 1,
-  "dir": "Mock_8/2",
+  "dir": "Mock_08/2",
   "samples": 6
  },
  "5": {
   "title": "แยกตัวประกอบ",
   "en": "Prime Factorization",
   "tier": 2,
-  "dir": "Mock_5/5",
+  "dir": "Mock_05/5",
   "samples": 5
  },
  "6": {
   "title": "จำนวนสมบูรณ์และจำนวนคู่มิตร",
   "en": "Perfect and Amicable Numbers",
   "tier": 1,
-  "dir": "Mock_1/5",
+  "dir": "Mock_01/5",
   "samples": 6
  },
  "8": {
@@ -59,21 +59,21 @@
   "title": "วงจรกำลังของหลัก",
   "en": "Digit Power Cycle",
   "tier": 2,
-  "dir": "Mock_2/8",
+  "dir": "Mock_02/8",
   "samples": 6
  },
  "100": {
   "title": "เขาวงกต",
   "en": "Maze",
   "tier": 3,
-  "dir": "Mock_6/7",
+  "dir": "Mock_06/7",
   "samples": 6
  },
  "101": {
   "title": "หลักหน่วยของเลขยกกำลัง",
   "en": "Last Digit of Powers",
   "tier": 2,
-  "dir": "Mock_2/4",
+  "dir": "Mock_02/4",
   "samples": 5,
   "subtasks": [
    {
@@ -175,7 +175,7 @@
   "title": "วงกลมตัดทีละคน",
   "en": "Every Second Person",
   "tier": 3,
-  "dir": "Mock_7/7",
+  "dir": "Mock_07/7",
   "samples": 5,
   "subtasks": [
    {
@@ -209,7 +209,7 @@
   "title": "นับสี่เหลี่ยมในตาราง",
   "en": "Counting Squares and Rectangles",
   "tier": 2,
-  "dir": "Mock_3/6",
+  "dir": "Mock_03/6",
   "samples": 5,
   "subtasks": [
    {
@@ -243,7 +243,7 @@
   "title": "ตารางเลขทแยง",
   "en": "Diagonal Numbering",
   "tier": 2,
-  "dir": "Mock_9/7",
+  "dir": "Mock_09/7",
   "samples": 6,
   "subtasks": [
    {
@@ -313,7 +313,7 @@
   "title": "Fibonacci modulo",
   "en": "Fibonacci Modulo",
   "tier": 2,
-  "dir": "Mock_5/7",
+  "dir": "Mock_05/7",
   "samples": 6,
   "subtasks": [
    {
@@ -383,14 +383,14 @@
   "title": "กระบวนการ Kaprekar",
   "en": "Kaprekar's Routine",
   "tier": 2,
-  "dir": "Mock_4/6",
+  "dir": "Mock_04/6",
   "samples": 5
  },
  "110": {
   "title": "ตู้ locker",
   "en": "Lockers",
   "tier": 2,
-  "dir": "Mock_4/4",
+  "dir": "Mock_04/4",
   "samples": 6,
   "subtasks": [
    {
@@ -425,7 +425,7 @@
   "title": "จุดบนส่วนของเส้นตรง",
   "en": "Lattice Points on a Segment",
   "tier": 2,
-  "dir": "Mock_6/5",
+  "dir": "Mock_06/5",
   "samples": 6,
   "subtasks": [
    {
@@ -528,7 +528,7 @@
   "title": "ตัด cake",
   "en": "Cutting Cakes",
   "tier": 1,
-  "dir": "Mock_1/7",
+  "dir": "Mock_01/7",
   "samples": 5,
   "subtasks": [
    {
@@ -562,7 +562,7 @@
   "title": "เกรดเฉลี่ย",
   "en": "GPA",
   "tier": 1,
-  "dir": "Mock_9/2",
+  "dir": "Mock_09/2",
   "samples": 6
  },
  "117": {
@@ -576,7 +576,7 @@
   "title": "ส่งข้อความด้วย parity bit",
   "en": "Parity Bit",
   "tier": 2,
-  "dir": "Mock_7/3",
+  "dir": "Mock_07/3",
   "samples": 6
  },
  "119": {
@@ -590,14 +590,14 @@
   "title": "ลำดับอ่านออกเสียง",
   "en": "Look-and-Say",
   "tier": 2,
-  "dir": "Mock_3/3",
+  "dir": "Mock_03/3",
   "samples": 5
  },
  "120": {
   "title": "รหัสสี",
   "en": "Hex Color",
   "tier": 1,
-  "dir": "Mock_6/3",
+  "dir": "Mock_06/3",
   "samples": 6
  },
  "121": {
@@ -611,7 +611,7 @@
   "title": "หุ่นยนต์เดินวน",
   "en": "Robot Loop",
   "tier": 2,
-  "dir": "Mock_8/5",
+  "dir": "Mock_08/5",
   "samples": 5,
   "subtasks": [
    {
@@ -645,14 +645,14 @@
   "title": "จัตุรัสกล",
   "en": "Magic Square",
   "tier": 2,
-  "dir": "Mock_4/8",
+  "dir": "Mock_04/8",
   "samples": 6
  },
  "124": {
   "title": "รหัส Vigenère",
   "en": "Vigenère Cipher",
   "tier": 1,
-  "dir": "Mock_9/3",
+  "dir": "Mock_09/3",
   "samples": 6
  },
  "125": {
@@ -666,14 +666,14 @@
   "title": "ตารางแข่งพบกันหมด",
   "en": "Round-Robin Schedule",
   "tier": 3,
-  "dir": "Mock_6/6",
+  "dir": "Mock_06/6",
   "samples": 6
  },
  "127": {
   "title": "มวลของ molecule",
   "en": "Molar Mass",
   "tier": 3,
-  "dir": "Mock_6/8",
+  "dir": "Mock_06/8",
   "samples": 6
  },
  "128": {
@@ -687,7 +687,7 @@
   "title": "สามเหลี่ยม Pascal คู่คี่",
   "en": "Pascal's Triangle Mod 2",
   "tier": 2,
-  "dir": "Mock_3/5",
+  "dir": "Mock_03/5",
   "samples": 6
  },
  "15": {
@@ -701,14 +701,14 @@
   "title": "แปลงเลขฐาน",
   "en": "Base Conversion",
   "tier": 1,
-  "dir": "Mock_3/1",
+  "dir": "Mock_03/1",
   "samples": 5
  },
  "17": {
   "title": "บวกเลขฐาน",
   "en": "Base-b Addition",
   "tier": 2,
-  "dir": "Mock_8/3",
+  "dir": "Mock_08/3",
   "samples": 6
  },
  "18": {
@@ -722,21 +722,21 @@
   "title": "เลข Roman",
   "en": "Roman Numerals",
   "tier": 2,
-  "dir": "Mock_2/5",
+  "dir": "Mock_02/5",
   "samples": 6
  },
  "20": {
   "title": "ตรวจเลข credit card",
   "en": "Luhn Check",
   "tier": 1,
-  "dir": "Mock_2/1",
+  "dir": "Mock_02/1",
   "samples": 6
  },
  "21": {
   "title": "เลขประจำตัวประชาชน",
   "en": "Thai ID Check Digit",
   "tier": 2,
-  "dir": "Mock_5/1",
+  "dir": "Mock_05/1",
   "samples": 5
  },
  "22": {
@@ -750,21 +750,21 @@
   "title": "การดำเนินการของ set",
   "en": "Set Operations",
   "tier": 1,
-  "dir": "Mock_1/6",
+  "dir": "Mock_01/6",
   "samples": 6
  },
  "24": {
   "title": "function หรือไม่",
   "en": "Is It a Function?",
   "tier": 1,
-  "dir": "Mock_3/2",
+  "dir": "Mock_03/2",
   "samples": 6
  },
  "25": {
   "title": "สมบัติความสัมพันธ์",
   "en": "Properties of a Relation",
   "tier": 2,
-  "dir": "Mock_5/2",
+  "dir": "Mock_05/2",
   "samples": 6
  },
  "26": {
@@ -778,7 +778,7 @@
   "title": "คนพูดจริงคนพูดเท็จ",
   "en": "Knights and Knaves",
   "tier": 3,
-  "dir": "Mock_7/8",
+  "dir": "Mock_07/8",
   "samples": 6
  },
  "28": {
@@ -813,7 +813,7 @@
   "title": "เส้นตรงสองเส้น",
   "en": "Two Lines",
   "tier": 2,
-  "dir": "Mock_9/8",
+  "dir": "Mock_09/8",
   "samples": 6
  },
  "33": {
@@ -827,7 +827,7 @@
   "title": "สี่เหลี่ยมสองรูป",
   "en": "Two Rectangles",
   "tier": 2,
-  "dir": "Mock_8/7",
+  "dir": "Mock_08/7",
   "samples": 6
  },
  "35": {
@@ -841,7 +841,7 @@
   "title": "Determinant",
   "en": "Determinant",
   "tier": 2,
-  "dir": "Mock_9/5",
+  "dir": "Mock_09/5",
   "samples": 6
  },
  "37": {
@@ -855,7 +855,7 @@
   "title": "วันแม่",
   "en": "Mother's Day",
   "tier": 1,
-  "dir": "Mock_1/2",
+  "dir": "Mock_01/2",
   "samples": 6
  },
  "39": {
@@ -869,49 +869,49 @@
   "title": "ภาษีเงินได้ขั้นบันได",
   "en": "Progressive Income Tax",
   "tier": 1,
-  "dir": "Mock_1/8",
+  "dir": "Mock_01/8",
   "samples": 5
  },
  "41": {
   "title": "คำนำหน้าชื่อ",
   "en": "Name Title",
   "tier": 1,
-  "dir": "Mock_7/1",
+  "dir": "Mock_07/1",
   "samples": 6
  },
  "42": {
   "title": "ประมูลการกุศล",
   "en": "Charity Auction",
   "tier": 1,
-  "dir": "Mock_2/2",
+  "dir": "Mock_02/2",
   "samples": 6
  },
  "43": {
   "title": "ค่าจอดรถ",
   "en": "Parking Fee",
   "tier": 2,
-  "dir": "Mock_4/2",
+  "dir": "Mock_04/2",
   "samples": 6
  },
  "44": {
   "title": "มุมเข็มนาฬิกา",
   "en": "Clock Angle",
   "tier": 2,
-  "dir": "Mock_7/2",
+  "dir": "Mock_07/2",
   "samples": 5
  },
  "46": {
   "title": "ตู้ขายน้ำ",
   "en": "Vending Machine",
   "tier": 2,
-  "dir": "Mock_3/8",
+  "dir": "Mock_03/8",
   "samples": 6
  },
  "47": {
   "title": "นับแต้ม badminton",
   "en": "Badminton Scoring",
   "tier": 2,
-  "dir": "Mock_8/4",
+  "dir": "Mock_08/4",
   "samples": 6
  },
  "48": {
@@ -925,14 +925,14 @@
   "title": "ลูกเต๋า",
   "en": "Dice Faces",
   "tier": 1,
-  "dir": "Mock_2/3",
+  "dir": "Mock_02/3",
   "samples": 6
  },
  "51": {
   "title": "ข้าวหลามตัดตัวอักษร",
   "en": "Letter Diamonds",
   "tier": 2,
-  "dir": "Mock_3/7",
+  "dir": "Mock_03/7",
   "samples": 6
  },
  "52": {
@@ -946,28 +946,28 @@
   "title": "graph สัญญาณ digital",
   "en": "Digital Signal Graph",
   "tier": 2,
-  "dir": "Mock_5/6",
+  "dir": "Mock_05/6",
   "samples": 6
  },
  "54": {
   "title": "ติดตามการเรียงลำดับ",
   "en": "Sort Trace",
   "tier": 2,
-  "dir": "Mock_7/4",
+  "dir": "Mock_07/4",
   "samples": 6
  },
  "55": {
   "title": "สถิติคะแนน",
   "en": "Score Statistics",
   "tier": 1,
-  "dir": "Mock_7/5",
+  "dir": "Mock_07/5",
   "samples": 6
  },
  "56": {
   "title": "จับคู่เลขมงคล",
   "en": "Lucky Pair",
   "tier": 1,
-  "dir": "Mock_8/1",
+  "dir": "Mock_08/1",
   "samples": 6
  },
  "57": {
@@ -981,7 +981,7 @@
   "title": "หมุนตาราง",
   "en": "Rotate the Grid",
   "tier": 1,
-  "dir": "Mock_7/6",
+  "dir": "Mock_07/6",
   "samples": 6
  },
  "59": {
@@ -995,7 +995,7 @@
   "title": "กวาดระเบิด",
   "en": "Minesweeper",
   "tier": 1,
-  "dir": "Mock_6/1",
+  "dir": "Mock_06/1",
   "samples": 6
  },
  "62": {
@@ -1009,14 +1009,14 @@
   "title": "ตรวจ Sudoku",
   "en": "Sudoku Checker",
   "tier": 1,
-  "dir": "Mock_5/4",
+  "dir": "Mock_05/4",
   "samples": 6
  },
  "64": {
   "title": "ตรวจกระดาน XO",
   "en": "Tic-Tac-Toe Checker",
   "tier": 2,
-  "dir": "Mock_9/6",
+  "dir": "Mock_09/6",
   "samples": 6
  },
  "65": {
@@ -1058,7 +1058,7 @@
   "title": "Anagram อนุโลม",
   "en": "Almost Anagram",
   "tier": 1,
-  "dir": "Mock_1/1",
+  "dir": "Mock_01/1",
   "samples": 6
  },
  "72": {
@@ -1086,7 +1086,7 @@
   "title": "Palindrome ยาวสุด",
   "en": "Longest Palindromic Substring",
   "tier": 2,
-  "dir": "Mock_6/4",
+  "dir": "Mock_06/4",
   "samples": 6
  },
  "77": {
@@ -1100,14 +1100,14 @@
   "title": "จัดย่อหน้า",
   "en": "Text Justification",
   "tier": 3,
-  "dir": "Mock_5/8",
+  "dir": "Mock_05/8",
   "samples": 6
  },
  "79": {
   "title": "อ่านตัวเลขเป็นภาษาไทย",
   "en": "Thai Number Words",
   "tier": 3,
-  "dir": "Mock_8/6",
+  "dir": "Mock_08/6",
   "samples": 6
  },
  "80": {
@@ -1121,14 +1121,14 @@
   "title": "เลขกลับหัว",
   "en": "Strobogrammatic Numbers",
   "tier": 2,
-  "dir": "Mock_4/3",
+  "dir": "Mock_04/3",
   "samples": 6
  },
  "82": {
   "title": "ลำดับที่ของการเรียงสับเปลี่ยน",
   "en": "Permutation Rank",
   "tier": 2,
-  "dir": "Mock_2/6",
+  "dir": "Mock_02/6",
   "samples": 6
  },
  "83": {
@@ -1142,14 +1142,14 @@
   "title": "ถังสี",
   "en": "Paint Bucket",
   "tier": 2,
-  "dir": "Mock_4/5",
+  "dir": "Mock_04/5",
   "samples": 6
  },
  "85": {
   "title": "เติมเครื่องหมายให้ได้เป้าหมาย",
   "en": "Digits to Target",
   "tier": 3,
-  "dir": "Mock_8/8",
+  "dir": "Mock_08/8",
   "samples": 6
  },
  "86": {
@@ -1163,14 +1163,14 @@
   "title": "ตารางคะแนน football",
   "en": "League Table",
   "tier": 2,
-  "dir": "Mock_3/4",
+  "dir": "Mock_03/4",
   "samples": 6
  },
  "88": {
   "title": "ตารางเรียนชน",
   "en": "Timetable Clash",
   "tier": 2,
-  "dir": "Mock_9/4",
+  "dir": "Mock_09/4",
   "samples": 6
  },
  "89": {
@@ -1184,21 +1184,21 @@
   "title": "บันทึกการมาเรียน",
   "en": "Attendance",
   "tier": 1,
-  "dir": "Mock_6/2",
+  "dir": "Mock_06/2",
   "samples": 6
  },
  "91": {
   "title": "บัญชีธนาคาร",
   "en": "Bank Accounts",
   "tier": 2,
-  "dir": "Mock_4/7",
+  "dir": "Mock_04/7",
   "samples": 5
  },
  "92": {
   "title": "ขบวนรถไฟ",
   "en": "Train Cars",
   "tier": 2,
-  "dir": "Mock_5/3",
+  "dir": "Mock_05/3",
   "samples": 6
  },
  "93": {
@@ -1212,7 +1212,7 @@
   "title": "คำนวณนิพจน์ postfix",
   "en": "Postfix Evaluation",
   "tier": 2,
-  "dir": "Mock_2/7",
+  "dir": "Mock_02/7",
   "samples": 6
  },
  "95": {
@@ -1233,14 +1233,14 @@
   "title": "queue ร้านข้าวมันไก่",
   "en": "Two Cooks Queue",
   "tier": 2,
-  "dir": "Mock_9/1",
+  "dir": "Mock_09/1",
   "samples": 5
  },
  "98": {
   "title": "queue ของเครื่องพิมพ์",
   "en": "Printer Queue",
   "tier": 2,
-  "dir": "Mock_1/4",
+  "dir": "Mock_01/4",
   "samples": 6
  },
  "99": {

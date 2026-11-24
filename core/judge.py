@@ -3,13 +3,19 @@
 POSN Camp 1 Practice Judge
 ==========================
 
-Usage (inside a Mock_K folder, e.g. Mock_3, with the judge in ../Judge)
-  python3 ../Judge/judge.py                    judge the whole set (1.cpp ... 8.cpp in this folder)
-  python3 ../Judge/judge.py 5.cpp              judge problem 5 of this set   (or just: python3 ../Judge/judge.py 5)
+Layout of the package: one folder per problem, holding its code file and its statement PDF
+  Mock_04/5/M04-5.cpp      set 4, problem 5
+
+Usage (the judge is in Judge/ next to the set folders)
+  python3 ../../Judge/judge.py                 inside a problem folder (Mock_04/5): judge that problem
+  python3 ../Judge/judge.py                    inside a set folder: judge the whole set
+  python3 ../Judge/judge.py 5                  inside a set folder: judge problem 5
+  python3 <path>/Judge/judge.py FILE.cpp       anywhere: the problem comes from the file's name (M04-5.cpp) or from
+                                               its folder (Mock_04/5/)
 
 Usage (anywhere)
   python3 judge.py SOLUTION.cpp K-P            judge one solution for set K, problem P   (e.g. 3-5)
-  python3 judge.py --set K FOLDER              judge a whole mock exam set (files 1.cpp ... 8.cpp in FOLDER)
+  python3 judge.py --set K FOLDER              judge a whole mock exam set (FOLDER laid out like a set folder)
   python3 judge.py --set K                     show the problems of mock exam set K
   python3 judge.py --list                      list all sets and problems
 
@@ -26,8 +32,10 @@ Options
 Requirements: Python 3.7+ and g++ in PATH (Linux / macOS / Windows).
 Output comparison: line by line, ignoring trailing spaces and trailing empty lines.
 Score: share of tests passed (with subtasks: each subtask's points x share of its tests passed).
+Compiled programs go to Judge/.build/ (removed after the run), never into a set or problem folder.
 """
 import glob
+import hashlib
 import json
 import locale
 import os
@@ -135,6 +143,8 @@ def bar(st, frac, width=24):
 
 def stars(st, tier):
     ch = st.chars
+    if not tier:                        # a Mixed set shows no level
+        return "   "
     return st.yellow(ch["star"] * tier) + st.dim(ch["nostar"] * (3 - tier))
 
 
@@ -193,7 +203,7 @@ class AsciiOut:
 
 
 # ----------------------------------------------------------------------------- data
-# test data folders Mock_K/P, first found wins: Judge/problems/batch (student package), ../problems/batch
+# test data folders <set>/P, first found wins: Judge/problems/batch (student package), ../problems/batch
 # (judge.py run from core/ in the repo), Judge/tests (older student packages)
 DATA_DIRS = (os.path.join(ROOT, "problems", "batch"),
              os.path.normpath(os.path.join(ROOT, os.pardir, "problems", "batch")),
@@ -214,6 +224,30 @@ def load_meta():
     return {}
 
 
+def set_of(k, sets=None):
+    """The set numbered k in sets.json ("set": k), else None. Older packages list sets 1..K in order."""
+    sets = load_sets() if sets is None else sets
+    for s in sets:
+        if s.get("set") == k:
+            return s
+    return None
+
+
+def is_mixed(s):
+    """C2_PRACTICE has "Mixed sets"; C1_MOCK has none (kept so the code stays in step with C1_PRACTICE / C2)."""
+    return False
+
+
+def set_folder(s):
+    """The package folder of a set: Mock_04 (sets.json "dir"; tools/layout.py folder)."""
+    return str(s.get("dir", f"Mock_{s['set']:02d}"))
+
+
+def set_label(s):
+    """"Set 4"."""
+    return f"Set {s['set']}"
+
+
 def load_sets():
     p = data_file("sets.json")
     if os.path.exists(p):
@@ -222,8 +256,56 @@ def load_sets():
     return []
 
 
+# One folder per problem (v3.0): <set folder>/<slot>/M<set>-<slot>.cpp, e.g. Mock_04/5/M04-5.cpp. The slot is the
+# problem's number in the set (one digit). tools/layout.py in the repo builds the package with the same names (the
+# regression test compares them).
+CODE_NAME = re.compile(r"^[Mm]([0-9]{1,2})-([0-9])\.cpp$")
+
+
+def set_prefix(s):
+    """The first part of a code file's name: "M04" for set 4."""
+    return f"M{s['set']:02d}"
+
+
+def slot_name(s, i):
+    """The folder of problem i inside its set folder: "5"."""
+    return str(i)
+
+
+def code_name(s, i):
+    """The code file of problem i: M04-5.cpp."""
+    return f"{set_prefix(s)}-{slot_name(s, i)}.cpp"
+
+
+def code_path(folder, s, i):
+    """Where problem i's code file is inside the set folder `folder`."""
+    return os.path.join(folder, slot_name(s, i), code_name(s, i))
+
+
+def problem_of_name(name):
+    """(set, i) for a code file name such as M04-5.cpp (m4-5.cpp too), else None."""
+    m = CODE_NAME.match(name)
+    if not m:
+        return None
+    s, i = set_of(int(m.group(1))), int(m.group(2))
+    return (s, i) if s is not None and 1 <= i <= len(s["problems"]) else None
+
+
+def problem_of_folder(folder):
+    """(set, i) when folder is a problem folder (Mock_04/5), else None."""
+    d = os.path.abspath(folder).rstrip("/\\")
+    base = os.path.basename(d)
+    if not base.isdecimal():
+        return None
+    k = topic_set_of(os.path.dirname(d))
+    s = set_of(k) if k is not None else None
+    if s is None or not 1 <= int(base) <= len(s["problems"]):
+        return None
+    return s, int(base)
+
+
 def student_layout():
-    """True when the test data is in Mock_K/P folders (student package or repo), not the source tree's work/."""
+    """True when the test data is in <set>/P folders (student package or repo), not the source tree's work/."""
     return any(os.path.isdir(d) for d in DATA_DIRS)
 
 
@@ -247,11 +329,15 @@ def has_tests(d):
 
 def find_problem(arg, meta):
     parts = arg.split("-")
+    m = re.match(r"^[Mm]([0-9]{1,2})$", parts[0]) if len(parts) == 2 else None
+    if m and parts[1].isdecimal():      # M03-5 (the code file's name) = 3-5
+        return find_problem(f"{int(m.group(1))}-{parts[1]}", meta)
     if len(parts) == 2 and all(x.isdecimal() for x in parts):
         k, p = int(parts[0]), int(parts[1])
         sets = load_sets()
-        if 1 <= k <= len(sets) and 1 <= p <= len(sets[k - 1]["problems"]):
-            return find_problem(str(sets[k - 1]["problems"][p - 1]), meta)
+        s = set_of(k, sets)
+        if s is not None and 1 <= p <= len(s["problems"]):
+            return find_problem(str(s["problems"][p - 1]), meta)
         return None, None
     if arg.isdecimal():                 # a bank id: never a folder of the current directory
         n = int(arg)
@@ -287,10 +373,90 @@ def find_problem(arg, meta):
     return None, None
 
 
+# ----------------------------------------------------------------------------- compact test data
+# The all-in-one package ships small tests as files; big inputs are rebuilt on this computer by the problem's
+# gen.py the first time the problem is judged, and checked against the sha256 in manifest.json. Expected outputs
+# that are too big to ship are compared by the sha256 of the normalized output.
+def load_manifest(pdir):
+    p = os.path.join(tests_dir(pdir), "manifest.json")
+    try:
+        with open(p, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
+
+
+def sha256_file(path):
+    with open(path, "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()
+
+
+def generated_ok(path, want):
+    """True if the input gen.py wrote matches its sha256. gen.py writes in text mode, so on Windows the lines end
+    in CRLF while the sha256 is of the LF file: change them back to LF, then check again."""
+    if sha256_file(path) == want:
+        return True
+    with open(path, "rb") as f:
+        data = f.read()
+    if b"\r\n" not in data:
+        return False
+    with open(path, "wb") as f:
+        f.write(data.replace(b"\r\n", b"\n"))
+    return sha256_file(path) == want
+
+
+def output_hash(b):
+    return hashlib.sha256("\n".join(normalize(b)).encode("utf-8")).hexdigest()
+
+
+def ensure_tests(pdir, st):
+    """Build missing big inputs with gen.py (first run only). Returns False if the test data is not usable.
+    A big input left over from an older version of the problem (sha256 differs) is rebuilt too."""
+    man = load_manifest(pdir)
+    if not man:
+        return True
+    td = tests_dir(pdir)
+    missing = [t for t in man["tests"] if not os.path.isfile(os.path.join(td, t["name"] + ".in"))
+               or (not t["in_file"] and sha256_file(os.path.join(td, t["name"] + ".in")) != t["in"])]
+    if not missing:
+        return True
+    print("  " + st.dim(f"Preparing {len(missing)} big test files (first run of this problem only, a few seconds) ..."),
+          flush=True)
+    tmp = tempfile.mkdtemp(prefix="judge_gen_")
+    try:
+        shutil.copy(os.path.join(td, "gen.py"), tmp)
+        r = subprocess.run([sys.executable, "-I", "gen.py"], cwd=tmp, stdout=subprocess.DEVNULL,
+                           stderr=subprocess.PIPE)
+        bad = []
+        for t in missing:
+            src = os.path.join(tmp, "tests", t["name"] + ".in")
+            if r.returncode == 0 and os.path.isfile(src) and generated_ok(src, t["in"]):
+                shutil.move(src, os.path.join(td, t["name"] + ".in"))
+            else:
+                bad.append(t["name"])
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    if bad:
+        print("  " + st.red(f"Could not rebuild test(s) {', '.join(bad)} on this computer."))
+        print("  " + st.dim("Please tell your teacher (Python version: " + sys.version.split()[0] + ")."))
+        return False
+    return True
+
+
+def expected_matches(fin, got, man_out):
+    """True if the program output got equals the expected output of test fin. A test whose output is checked by
+    sha256 only ignores a .out file left over from an older version of the problem."""
+    fout = fin[:-3] + ".out"
+    if os.path.isfile(fout) and os.path.basename(fin)[:-3] not in HASH_ONLY[0]:
+        with open(fout, "rb") as f:
+            return normalize(got) == normalize(f.read())
+    return man_out is not None and output_hash(got) == man_out
+
+
 def where_in_sets(num):
     for s in load_sets():
         if num in s["problems"]:
-            return f"Set {s['set']} · #{s['problems'].index(num) + 1}"
+            return f"{set_label(s)} · #{s['problems'].index(num) + 1}"
     return f"{num:02d}" if num is not None else "?"
 
 
@@ -317,6 +483,7 @@ SAMPLE_COUNT = [6]  # number of statement samples of the problem being judged (t
 
 SUBTASKS = [None]  # [{"points": 40, "tests": ["01", ...]}, ...] or None (score = share of tests passed)
 TEST_NAMES = [[]]  # names of all tests of the problem being judged (also those --stop did not run)
+HASH_ONLY = [set()]  # names of its tests whose expected output is checked by sha256 only (out_file false)
 
 
 MEM_LIMIT = [MEMORY_LIMIT_MB]   # MB, of the problem being judged
@@ -429,6 +596,24 @@ def compile_source(src, outdir):
                    "(<iostream>, <vector>, ...) or install GNU g++.", ""] + msg
         return None, dt, msg or [f"g++ exited with code {p.returncode}"], []
     return exe, dt, [], [ln for ln in text.splitlines() if ": warning:" in ln]
+
+
+BUILD_DIR = os.path.join(ROOT, ".build")    # Judge/.build/: compiled programs of the run in progress
+BUILD_KEEP = 24 * 3600                      # seconds; an older sub-folder was left by a run that was killed
+
+
+def make_build_dir():
+    """A fresh folder for this run's compiled program: Judge/.build/<new>, or one in the system temp folder when
+    Judge/ cannot be written. Nothing is ever compiled into a set or problem folder."""
+    try:
+        os.makedirs(BUILD_DIR, exist_ok=True)
+        for name in os.listdir(BUILD_DIR):          # left-overs of a run that was killed
+            d = os.path.join(BUILD_DIR, name)
+            if time.time() - os.path.getmtime(d) > BUILD_KEEP:
+                shutil.rmtree(d, ignore_errors=True)
+        return tempfile.mkdtemp(prefix="run_", dir=BUILD_DIR)
+    except OSError:
+        return tempfile.mkdtemp(prefix="judge_")
 
 
 def compiler_text(out, src_abs):
@@ -717,10 +902,17 @@ def run_program(exe, data, hard_limit):
 def run_tests(exe, pdir, st, tl, show_diff, stop, quiet=False):
     ch = st.chars
     # glob.escape: the judge folder may contain [ ] (e.g. "POSN [2026]"), which glob would read as a pattern
-    ins = sorted((f for f in glob.glob(os.path.join(glob.escape(tests_dir(pdir)), "*.in"))
-                  if os.path.exists(f[:-3] + ".out")),
-                 key=test_key)
+    man = load_manifest(pdir)
+    out_hash = {}
+    if man:
+        out_hash = {t["name"]: t["out"] for t in man["tests"]}
+        ins = sorted((os.path.join(tests_dir(pdir), n + ".in") for n in out_hash), key=test_key)
+    else:
+        ins = sorted((f for f in glob.glob(os.path.join(glob.escape(tests_dir(pdir)), "*.in"))
+                      if os.path.exists(f[:-3] + ".out")),
+                     key=test_key)
     TEST_NAMES[0] = [os.path.basename(f)[:-3] for f in ins]
+    HASH_ONLY[0] = {t["name"] for t in man["tests"] if not t["out_file"]} if man else set()
     hard = tl * 2 + 0.5
     results = []
     first_fail = None
@@ -743,8 +935,7 @@ def run_tests(exe, pdir, st, tl, show_diff, stop, quiet=False):
             elif dt > tl:
                 v = "TLE"
             else:
-                with open(fin[:-3] + ".out", "rb") as f:
-                    v = "AC" if normalize(got) == normalize(f.read()) else "WA"
+                v = "AC" if expected_matches(fin, got, out_hash.get(name)) else "WA"
             # a run that finished but was a little slow is measured once more (system noise,
             # antivirus scanning a fresh .exe, ...); a killed run is not repeated
             if not (v == "TLE" and code is not None):
@@ -774,7 +965,7 @@ COL = 26            # width of the "expected" and "your output" columns
 
 
 def rel_path(p):
-    """p relative to the current folder when that is shorter (e.g. ../Judge/tests/Mock_3/5/01.in)."""
+    """p relative to the current folder when that is shorter (e.g. ../../Judge/problems/batch/Mock_04/5/01.in)."""
     try:
         r = os.path.relpath(p)
     except ValueError:          # Windows: another drive
@@ -921,6 +1112,8 @@ def show_failure(st, first_fail, show_diff):
     exp = out = diffs = None
     if v == "WA" and overflow:
         summary = f"printed over {OUTPUT_LIMIT // (1024 * 1024)} MB and was stopped"
+    elif v == "WA" and (name in HASH_ONLY[0] or not os.path.isfile(fin[:-3] + ".out")):
+        summary = "wrong answer on a big hidden test (its expected output is checked by checksum only)"
     elif v == "WA":
         with open(fin[:-3] + ".out", "rb") as f:
             exp = normalize(f.read())
@@ -1026,7 +1219,7 @@ def judge_one(src, pdir, num, meta, st, tl, show_diff, stop):
         print()
         return 0
     print("  " + st.dim("Compiling ..."), end="" if st.tty else "\n", flush=True)
-    tmp = tempfile.mkdtemp(prefix="judge_")
+    tmp = make_build_dir()
     try:
         exe, ct, msg, warns = compile_source(src, tmp)
         print("\r  " if st.tty else "  ", end="")
@@ -1039,6 +1232,8 @@ def judge_one(src, pdir, num, meta, st, tl, show_diff, stop):
             return 0
         print(st.green("Compiled") + st.dim(f" in {ct:.2f} s"))
         print_warnings(st, warns)
+        if not ensure_tests(pdir, st):
+            return 0
         print()
         results, first_fail, total = run_tests(exe, pdir, st, tl, show_diff, stop)
     finally:
@@ -1096,14 +1291,17 @@ def summary(st, passed, total, results, tl):
 
 def cmd_list(meta, st):
     sets = load_sets()
+    mixed = sum(1 for s in sets if is_mixed(s))
     box(st, [st.bold(st.cyan("POSN Camp 1 · Mock exam sets")),
-             f"{len(sets)} sets · {sum(len(s['problems']) for s in sets)} problems"], st.dim)
+             f"{len(sets) - mixed} sets" + (f" · {mixed} mixed sets" if mixed else "")
+             + f" · {sum(len(s['problems']) for s in sets)} problems"], st.dim)
     for s in sets:
         print()
-        print("  " + st.bold(f"Set {s['set']}") + st.dim(f"  {s.get('level_en', '')}"))
+        print("  " + st.bold(set_label(s)) + st.dim(f"  {s.get('level_en', '')}")
+              + st.dim(f"   {set_folder(s)}/{slot_name(s, 1)} ... {slot_name(s, len(s['problems']))}"))
         for i, n in enumerate(s["problems"], 1):
             m = meta.get(n, {})
-            print(f"    {s['set']}-{i:<3} {stars(st, m.get('tier', 0))}  {m.get('en', '?')}")
+            print(f"    {code_name(s, i)[:-4]:<6} {stars(st, m.get('tier', 0))}  {m.get('en', '?')}")
 
 
 TEMPLATE_WORDS = ("#include <bits/stdc++.h> using namespace std; int32_t main() { "
@@ -1122,7 +1320,7 @@ def is_empty_source(src):
 
 
 def is_template(src):
-    """True if src is still the untouched 1.cpp ... 8.cpp starter: empty, or the main() template of older versions
+    """True if src is still the untouched N.cpp starter: empty, or the main() template of older versions
     (whitespace ignored)."""
     if is_empty_source(src):
         return True
@@ -1135,28 +1333,30 @@ def is_template(src):
 
 
 def cmd_set(k, folder, meta, sets, st, tl, show_diff):
-    if not (1 <= k <= len(sets)):
-        print(st.red(f"Set {k} does not exist (1-{len(sets)})."))
+    if set_of(k, sets) is None:
+        print(st.red(f"Set {k} does not exist (1-{max_topic(sets)}; see --list)."))
         return 1
     if folder is not None and not os.path.isdir(folder):
         print(st.red(f"Folder not found: {folder}"))
         return 1
-    s = sets[k - 1]
+    s = set_of(k, sets)
     probs = s["problems"]
-    head = [title(st, f"POSN Camp 1 · Mock Exam Set {k}"),
+    head = [title(st, f"POSN Camp 1 · Mock Exam {set_label(s)}"),
             f"{s.get('level_en', '')}",
-            f"{len(probs)} problems · 3 hours · {100 * len(probs)} points"]
+            f"{len(probs)} problems · {100 * len(probs)} points · easy to hard"]
     box(st, head, st.dim)
+    w = len(str(len(probs)))            # 'Problem 1 ' lines up with 'Problem 10' in a 20-problem set
     for i, n in enumerate(probs, 1):
         m = meta.get(n, {})
-        print(f"  Problem {i}   {stars(st, m.get('tier', 0))}  " + st.bold(m.get("en", "?")))
+        print(f"  Problem {i:<{w}}   {stars(st, m.get('tier', 0))}  " + st.bold(m.get("en", "?")))
     if folder is None:
         print()
         if student_layout():
-            print(st.dim(f"  Save your solutions as 1.cpp ... {len(probs)}.cpp in folder Mock_{k}, then run there:"))
-            print(f"  {PY} ../Judge/judge.py")
+            print(st.dim(f"  Each problem has its folder: write problem 1 in {topic_folder(k)}/{slot_name(s, 1)}/{code_name(s, 1)}"))
+            print(st.dim(f"  (... {code_name(s, len(probs))}), then run in the folder {topic_folder(k)}:"))
+            print(f"  {PY} {'../' * len(topic_folder(k).split('/'))}Judge/judge.py")
         else:
-            print(st.dim(f"  Save your solutions as 1.cpp ... {len(probs)}.cpp in one folder, then run:"))
+            print(st.dim(f"  Lay FOLDER out like a set folder ({slot_name(s, 1)}/{code_name(s, 1)} ...), then run:"))
             print(f"  {PY} judge.py --set {k} FOLDER")
         return 0
     scores = []
@@ -1164,15 +1364,16 @@ def cmd_set(k, folder, meta, sets, st, tl, show_diff):
     print("  " + st.dim("legend  ") + st.green(st.chars["ok"]) + st.dim(" accepted   ") + st.red("W") + st.dim(" wrong answer   ")
           + st.yellow("T") + st.dim(" time limit   ") + st.magenta("R") + st.dim(" runtime error   ") + st.blue("M") + st.dim(" memory"))
     for i, n in enumerate(probs, 1):
-        src = os.path.join(folder, f"{i}.cpp")
+        src = code_path(folder, s, i)
+        where = f"{slot_name(s, i)}/{code_name(s, i)}"
         print()
         rule(st, f"Problem {i} · {meta.get(n, {}).get('en', '?')}")
         if not os.path.isfile(src):
-            print("  " + st.dim(f"{i}.cpp not found - skipped (0 points)"))
+            print("  " + st.dim(f"{where} not found - skipped (0 points)"))
             scores.append(0)
             continue
         if is_template(src):
-            print("  " + st.dim(f"{i}.cpp is still empty - skipped (0 points)"))
+            print("  " + st.dim(f"{where} is still empty - skipped (0 points)"))
             scores.append(0)
             continue
         pdir, _ = find_problem(str(n), meta)
@@ -1181,13 +1382,16 @@ def cmd_set(k, folder, meta, sets, st, tl, show_diff):
             print("  " + st.red(f"Test data for problem {n} not found - skipped"))
             scores.append(0)
             continue
-        tmp = tempfile.mkdtemp(prefix="judge_")
+        tmp = make_build_dir()
         try:
             exe, _, msg, warns = compile_source(src, tmp)
             if not exe:
                 print("  ", end="")
                 print_compile_error(st, msg)
                 print(f"  {bar(st, 0)}  {st.bold('0')} / 100")
+                scores.append(0)
+                continue
+            if not ensure_tests(pdir, st):
                 scores.append(0)
                 continue
             print("  ", end="", flush=True)
@@ -1201,9 +1405,10 @@ def cmd_set(k, folder, meta, sets, st, tl, show_diff):
         print(f"  {bar(st, sc / 100)}  {st.bold(str(sc))} / 100")
     print()
     rule(st, "Scoreboard")
+    w = len(str(len(probs)))
     for i, (n, sc) in enumerate(zip(probs, scores), 1):
         name = clip(meta.get(n, {}).get("en", "?"), 28)
-        print(f"  Problem {i}  " + st.dim(name) + " " * (30 - len(name)) + f"{bar(st, sc / 100, 16)} {sc:>4}")
+        print(f"  Problem {i:<{w}}  " + st.dim(name) + " " * (30 - len(name)) + f"{bar(st, sc / 100, 16)} {sc:>4}")
     total = sum(scores)
     print()
     full = 100 * len(probs)
@@ -1212,13 +1417,28 @@ def cmd_set(k, folder, meta, sets, st, tl, show_diff):
     return 0
 
 
-MOCK_DIR = re.compile(r"^mock[ _-]?0*([0-9]+)$", re.IGNORECASE)
+TOPIC_DIR = re.compile(r"^Mock_([0-9]{2})(?![0-9])")     # v3 set folders: Mock_04 (also "Mock_04 - Copy")
 
 
-def mock_set_of(folder):
-    """Set number K of a folder named Mock_K (Mock_3, mock-03, ...), else None."""
-    m = MOCK_DIR.match(os.path.basename(os.path.abspath(folder).rstrip("/\\")))
-    return int(m.group(1)) if m else None
+def max_topic(sets):
+    """The largest set number."""
+    return max([x.get("set", 0) for x in sets] or [0])
+
+
+def topic_folder(k):
+    """The package folder of set k (Mock_04)."""
+    s = set_of(k)
+    return set_folder(s) if s is not None else f"Mock_{k:02d}"
+
+
+def topic_set_of(folder):
+    """Set number K of a set folder (Mock_04 -> 4), else None. The old folders Mock_1 ... Mock_9 (before 3.0) are not
+    set folders any more; Mock_10 ... Mock_15 kept their names."""
+    m = TOPIC_DIR.match(os.path.basename(os.path.abspath(folder).rstrip("/\\")))
+    if not m:
+        return None
+    k = int(m.group(1))
+    return k if set_of(k) is not None else None
 
 
 def prog_name():
@@ -1226,15 +1446,24 @@ def prog_name():
     return rel_path(sys.argv[0]) if sys.argv[0] else "judge.py"
 
 
-def not_a_mock_folder(st, folder, name):
-    """The set number comes from the folder name Mock_K; explain what to do when the folder has another name."""
+def not_a_topic_folder(st, folder, name):
+    """The problem comes from the file name (M04-5.cpp) or the folders (Mock_04/5); say what to do when
+    neither tells it."""
     base = os.path.basename(os.path.abspath(folder).rstrip("/\\"))
-    print(st.red(f"Cannot tell which set this is: the folder '{base}' is not named Mock_K (e.g. Mock_3)."))
-    print(st.dim("  Rename the folder to Mock_K (K = set number), or give the set yourself, e.g. for set 3:"))
+    old = re.match(r"^Mock_([1-9])$", base)
+    if old and set_of(int(old.group(1))) is not None and set_of(int(old.group(1))).get("dir"):
+        k = int(old.group(1))
+        print(st.yellow(f"Since v3.0 set {k} is the folder {topic_folder(k)}, with one folder per problem"))
+        print(st.yellow(f"  (problem 5: {topic_folder(k)}/{code_path('', set_of(k), 5).lstrip('/')}). "
+                        "Your written files moved there; this old folder is no longer used."))
+    print(st.red(f"Cannot tell which problem this is from the folder '{base}'" + (f" and the file '{name}'." if name else ".")))
+    print(st.dim("  A problem's code file is <set>/<problem>/<set no.>-<problem>.cpp, e.g. Mock_04/5/M04-5.cpp."))
+    print(st.dim("  Put the file back there (do not rename the folders or the .cpp files), or give the problem yourself,"))
+    print(st.dim("  e.g. set 4, problem 5:"))
     if name is None:
-        print(f"  {PY} {prog_name()} --set 3 .")
+        print(f"  {PY} {prog_name()} --set 4 .")
     else:
-        print(f"  {PY} {prog_name()} \"{name}\" 3-{name[:-4] if name[:-4].isdecimal() else 5}")
+        print(f"  {PY} {prog_name()} \"{name}\" 4-5")
     return 1
 
 
@@ -1294,6 +1523,51 @@ def self_update(st, argv):
         return None
 
 
+MOVED = []                              # [(from, to)] moved by show_moves in this run (paths from the package folder)
+
+
+def moved_to(path):
+    """Where this run's moves took the file at path, or None."""
+    rel = os.path.relpath(os.path.abspath(path), os.path.dirname(ROOT)).replace(os.sep, "/")
+    return next((dst for src, dst in MOVED if src == rel), None)
+
+
+def show_moves(st):
+    """After an update that moved or replaced problems, the student's written files follow their problems (once).
+    From the old layout (before 3.0, Mock_3/5.cpp): every written N.cpp goes to its problem's folder, and the old folders
+    are tidied (updater.tidy_old_folders)."""
+    if updater is None or not hasattr(updater, "follow_moves") or not student_layout():
+        return
+    moved = updater.follow_moves(ROOT)
+    tidied = list(getattr(updater, "TIDIED", []))
+    if not moved and not tidied:
+        return
+    if moved:
+        MOVED.extend((src, dst) for src, dst, _ in moved)
+        print("  " + st.yellow(st.bold("Problems changed in this update: your written files moved with their problems")))
+        w = max(len(src) for src, _, _ in moved)
+        for src, dst, clash in moved:
+            print("    " + f"{src:<{w}} -> {dst}" + (st.yellow("   (the planned place already held your code)") if clash else ""))
+    if tidied:
+        print("  " + st.yellow(st.bold("Since v3.0 every problem has its own folder, e.g. Mock_03/5/M03-5.cpp")))
+        for folder, what in tidied:
+            print("    " + f"{folder:<9} " + {"removed": "removed (nothing of yours was left in it)",
+                                             "empty": "now empty (the judge was running in it): you can delete it"}.get(
+                what, f"kept: it holds other files of yours (see {what})"))
+    print("  " + st.dim("(nothing you wrote was deleted or overwritten; a replaced problem's file is in <set>/old/)"))
+
+
+def finish_bootstrap(st):
+    """An updater before 3.0 could install only the judge itself (its path rules reject the new folders): this run's
+    updater adds the new set and problem folders at once, even right after the restart (JUDGE_NO_UPDATE) or a
+    recent check."""
+    if updater is None or not hasattr(updater, "bootstrapped") or not updater.bootstrapped(ROOT):
+        return
+    r = updater.check(ROOT, notify=lambda text: print("  " + st.dim(text), flush=True))
+    if r.status == "updated":
+        print("  " + st.dim(f"Judge {r.message}: the new set and problem folders are in place"))
+
+
 def main():
     argv = sys.argv[1:]
     original_argv = list(argv)
@@ -1340,6 +1614,8 @@ def main():
     code = self_update(st, original_argv)
     if code is not None:
         return code
+    finish_bootstrap(st)
+    show_moves(st)
     meta = load_meta()
     if os.name != "nt":
         raise_stack_limit()     # Windows: the stack size is set when linking (compile_source)
@@ -1378,40 +1654,52 @@ def main():
             return 1
         return cmd_set(int(opts["--set"]), pos[0] if pos else None, meta, load_sets(), st, tl, show_diff)
     if not pos:
-        k = mock_set_of(os.getcwd())
-        if k is None:
-            if glob.glob("[1-9].cpp"):  # a set folder that was copied or renamed, e.g. "Mock_3 - Copy"
-                return not_a_mock_folder(st, os.getcwd(), None)
+        here = problem_of_folder(os.getcwd())
+        if here is not None:            # inside a problem folder (Mock_04/5): judge its code file
+            pos = [code_name(*here)]
+        elif topic_set_of(os.getcwd()) is not None:
+            pos = ["."]                 # inside a set folder: judge the whole set
+        elif glob.glob("*.cpp"):        # e.g. a renamed folder
+            return not_a_topic_folder(st, os.getcwd(), None)
+        else:
             return usage()
-        pos = ["."]                     # run inside Mock_K: judge the whole set
     if len(pos) == 1:
         a = pos[0]
-        if a.isdecimal() and not os.path.exists(a) and mock_set_of(os.getcwd()) is not None:
-            a = pos[0] = f"{int(a)}.cpp"    # inside Mock_3: 'judge.py 5' = 'judge.py 5.cpp' (like make 5 / judge 5)
-        k = mock_set_of(a) if os.path.isdir(a) else None
-        if k is not None:               # judge.py Mock_3  ->  --set 3 Mock_3
+        cwd_set = set_of(topic_set_of(os.getcwd())) if topic_set_of(os.getcwd()) is not None else None
+        if a.isdecimal() and not os.path.exists(a) and cwd_set is not None and 1 <= int(a) <= len(cwd_set["problems"]):
+            a = pos[0] = code_path(".", cwd_set, int(a))    # inside Mock_04: 'judge.py 5' (like make 5)
+        elif a.isdecimal() and os.path.isdir(a) and cwd_set is not None and problem_of_folder(a) is not None:
+            a = pos[0] = code_path(".", *problem_of_folder(a))     # 'judge.py 05' inside the set folder
+        elif os.path.isdir(a) and problem_of_folder(a) is not None:
+            a = pos[0] = os.path.join(a, code_name(*problem_of_folder(a)))      # judge.py Mock_04/5
+        k = topic_set_of(a) if os.path.isdir(a) else None
+        if k is not None:               # judge.py Mock_04  ->  --set 4 Mock_04
             if not shutil.which("g++"):
                 print(st.red("g++ not found. Please install a C++ compiler and add it to PATH."))
                 return 1
             return cmd_set(k, a, meta, load_sets(), st, tl, show_diff)
-        k = mock_set_of(os.path.dirname(os.path.abspath(a))) if os.path.isfile(a) else None
         name = os.path.basename(a)
-        if k is not None and name.lower().endswith(".cpp") and name[:-4].isdecimal():
-            pos = [a, f"{k}-{int(name[:-4])}"]      # Mock_3/5.cpp  ->  5.cpp 3-5
-        elif not os.path.exists(a) and (a.lower().endswith(".cpp") or mock_set_of(os.getcwd()) is not None):
+        hit = None
+        if name.lower().endswith(".cpp"):       # the name first (M04-5.cpp), then the folder (Mock_04/5/)
+            hit = problem_of_name(name) or problem_of_folder(os.path.dirname(os.path.abspath(a)))
+        if hit is not None and os.path.isfile(a):
+            pos = [a, f"{hit[0]['set']}-{hit[1]}"]
+        elif not os.path.exists(a) and (a.lower().endswith(".cpp") or cwd_set is not None
+                                        or problem_of_folder(os.getcwd()) is not None):
             print(st.red(f"Source file not found: {a}"))
-            print(st.dim("  Check the file name (e.g. 5.cpp, not 5.cpp.txt) and that you are in the Mock_K folder."))
+            dst = moved_to(a)
+            if dst:
+                print(st.yellow(f"  It just moved with its problem to {dst}: open it there."))
+            else:
+                print(st.dim("  A problem's code file is <set>/<problem>/<set no.>-<problem>.cpp, e.g. "
+                             "Mock_04/5/M04-5.cpp"))
+                print(st.dim("  (check the name: M04-5.cpp, not M04-5.cpp.txt)."))
             return 1
         elif os.path.isfile(a) and name.lower().endswith(".cpp"):
-            if k is None:               # e.g. Mock_3 - Copy/5.cpp
-                return not_a_mock_folder(st, os.path.dirname(os.path.abspath(a)), name)
-            print(st.red(f"Cannot tell the problem number from the file name '{name}'."))   # e.g. 5_brute.cpp
-            print(st.dim(f"  Name it 1.cpp ... 8.cpp, or give the problem as K-P, e.g.:"))
-            print(f"  {PY} {prog_name()} \"{name}\" {k}-5")
-            return 1
+            return not_a_topic_folder(st, os.path.dirname(os.path.abspath(a)), name)
         else:
             return usage("expected SOLUTION.cpp and a problem (e.g. 3-5), "
-                         "or run it inside a Mock_K folder (files 1.cpp ... 8.cpp)")
+                         "or run it inside a problem folder such as Mock_04/5")
     if len(pos) != 2:
         return usage("expected SOLUTION.cpp and a problem (e.g. 3-5)")
     src, parg = pos
@@ -1420,17 +1708,22 @@ def main():
         src, parg = parg, src           # arguments given in the other order
     if not os.path.isfile(src):
         print(st.red(f"Source file not found: {src}"))
+        if moved_to(src):
+            print(st.yellow(f"  It just moved with its problem to {moved_to(src)}: open it there."))
         return 1
     if student_layout() and parg.isdecimal():
-        k = mock_set_of(os.path.dirname(os.path.abspath(src)))
+        d = os.path.dirname(os.path.abspath(src))
+        k = topic_set_of(d)
+        if k is None and problem_of_folder(d) is not None:
+            k = problem_of_folder(d)[0]["set"]
         if k is None:
             return usage(f"use K-P to name a problem (e.g. 3-{parg} for set 3, problem {parg})")
-        parg = f"{k}-{int(parg)}"         # inside Mock_3: '5.cpp 5' means problem 3-5
+        parg = f"{k}-{int(parg)}"         # inside Mock_04: 'x.cpp 5' means problem 4-5
     pdir, num = find_problem(parg, meta)
     if not pdir:
         sets = load_sets()
         print(st.red(f"Problem not found: {parg}"))
-        print(st.dim(f"  Use K-P with set K = 1-{len(sets)} and problem P = 1-8 (e.g. 3-5); see --list."))
+        print(st.dim(f"  Use K-P with set K = 1-{max_topic(sets)} and problem P = 1-{max(len(s['problems']) for s in sets)} (e.g. 3-5); see --list."))
         return 1
     if not shutil.which("g++"):
         print(st.red("g++ not found. Please install a C++ compiler and add it to PATH."))

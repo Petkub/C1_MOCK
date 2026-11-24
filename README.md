@@ -1,7 +1,8 @@
 # C1_MOCK — POSN Camp 1 Practice Judge (teacher's guide)
 
 This repo is the source of the judge that students run on their own computers for the Camp 1 mock exams
-(15 sets × 8 problems). Students never clone it: they download `Mock_Test.zip` once from
+(15 sets × 8 problems; since 3.0 one folder per problem, e.g. `Mock_03/5/M03-5.cpp` next to `5_<Title>.pdf`).
+Students never clone it: they download `Mock_Test.zip` once from
 [Releases](https://github.com/Petkub/C1_MOCK/releases/latest), and from then on their judge **updates itself from
 this repo** every time you push to `main`.
 
@@ -14,9 +15,14 @@ the differences). `CLAUDE.md` has the rules for working on the code with Claude 
 
 ```
 core/                  what students get inside Judge/   (judge.py, updater.py, include/, README.txt, CHANGELOG.txt)
-problems/batch/        test data: Mock_K/N/01.in, 01.out, ...   + problems.json (problem bank) + sets.json (sets)
-student/               the rest of the student package: README.txt, Guide.pdf, .vscode/, Mock_K/Mock_K.pdf,
-                       set_files/ (Makefile, judge.bat, template.cpp -> 1.cpp ... 8.cpp)
+problems/batch/        test data: Mock_KK/N/01.in, 01.out, ...   + problems.json (problem bank) + sets.json (sets)
+student/               the rest of the student package: README.txt, Guide.pdf, .vscode/, Mock_KK/Mock_KK.pdf,
+                       Mock_KK/<n>/<n>_<Title>.pdf, set_files/ (Makefile, judge.bat, template.cpp -> M<KK>-<n>.cpp)
+tools/layout.py           the package's names (one folder per problem); judge.py and updater.py hold the same rules
+tools/split_pdfs.py       cuts each problem's own PDF from its set PDF (run after a set PDF changes)
+tools/moves/              problems.json of earlier releases (students' files follow their problems by English title)
+tools/retired.json        every shipped version of the old Mock_1 ... Mock_9 files (Makefile, judge.bat, Mock_K.pdf)
+tools/legacy_manifest.json  the last manifest the updaters before 1.9 understood (never edit)
 samples/               known-verdict programs used by the tests (expected.json says which verdict each must get)
 tests/run_regression.py   the test suite: run before every push
 tools/build_manifest.py   writes manifest.json (hashes of everything students get)
@@ -26,8 +32,9 @@ manifest.json             generated, served to students by GitHub; never edit by
 bundles/                  generated zips of each problem folder (fast updates); commit them with manifest.json
 ```
 
-What a student has: `Mock_Test/Judge/` (= `core/` + `problems/` + `manifest.json`) and `Mock_Test/Mock_K/1.cpp ... 8.cpp`
-(their code, which the updater never touches).
+What a student has: `Mock_Test/Judge/` (= `core/` + `problems/` + `manifest.json`) and, per set, `Mock_03/` with
+`Mock_03.pdf`, `Makefile`, `judge.bat` and the problem folders `1/` ... `8/`, each holding exactly the student's code
+file (`M03-5.cpp`, never overwritten) and the problem's PDF.
 
 ## 2. One-time setup on a new computer
 
@@ -57,14 +64,14 @@ Linux and Python 3.7, and fails if `manifest.json` is stale).
 Students receive it automatically: their judge checks GitHub at most every 10 minutes, GitHub caches files for
 up to 5 minutes, so everyone who is judging gets the new version within ~15 minutes; a student who opens the judge
 later gets it on that first run. To see it immediately on any installed copy:
-`python3 ../Judge/judge.py --update` (inside a `Mock_K` folder).
+`python3 ../Judge/judge.py --update` (inside a set folder).
 
 Add one line to `core/CHANGELOG.txt` for each version; students can read it.
 
 ## 4. Common changes
 
 ### 4a. Add a test to a problem
-1. Find the folder: `problems/batch/Mock_K/N/` (set K, problem N of that set). Tests are `01.in/01.out`,
+1. Find the folder: `problems/batch/Mock_KK/N/` (set K in two digits, problem N of that set). Tests are `01.in/01.out`,
    `02.in/02.out`, ... Tests `01..samples` are the samples printed in the PDF (`"samples"` in `problems.json`);
    a new test goes at the end as a hidden test.
 2. Write the input, e.g. `17.in`. Create the output **with the official solution**, never by hand:
@@ -80,17 +87,32 @@ Add one line to `core/CHANGELOG.txt` for each version; students can read it.
 ### 4c. Add a new mock set (e.g. set 16)
 1. Test data: `problems/batch/Mock_16/1/ ... Mock_16/8/` with `NN.in`/`NN.out`.
 2. `problems/batch/problems.json`: one entry per new problem (`"en"`, `"title"`, `"tier"`, `"dir": "Mock_16/1"`,
-   `"samples"`, optional `"subtasks"`), with new ids.
-3. `problems/batch/sets.json`: append `{"set": 16, "stage": ..., "problems": [ids in order]}`.
-4. `student/Mock_16/Mock_16.pdf` (the statement).
-5. Release. Existing students get the test data, `Mock_16/Mock_16.pdf`, `Makefile`, `judge.bat`, and the
-   updater **creates** `Mock_16/1.cpp ... 8.cpp` (templates are only ever created, never overwritten).
+   `"samples"`, optional `"subtasks"`), with new ids (never reuse an id).
+3. `problems/batch/sets.json`: append `{"set": 16, "dir": "Mock_16", "stage": ..., "problems": [ids in order]}`.
+4. `student/Mock_16/Mock_16.pdf` (the statement, cover + one page per problem), then `python3 tools/split_pdfs.py`.
+5. Release. Existing students get the test data, the PDFs, `Makefile`, `judge.bat`, and the updater **creates**
+   `Mock_16/1/M16-1.cpp ... 8/M16-8.cpp` (code files are only ever created, never overwritten).
 
 ### 4d. Change something students see outside Judge/ (README, Makefile, judge.bat, template)
 Edit it under `student/` and release. These are *managed* files: the updater replaces them on every student's
 computer when they change (the old copy goes to `Judge/.backup/_package/`), because students do not edit them.
-The only files that are never replaced are the `Mock_K/N.cpp` templates (created once, then the student's own)
-and `Judge/progress.json`.
+The only files that are never replaced are the code files `Mock_KK/<n>/M<KK>-<n>.cpp` (created once, then the
+student's own) and `Judge/progress.json`.
+
+### 4f. Moving, replacing or re-titling problems (after 3.0)
+Before you change problems.json in a release that moves, replaces or re-titles problems, save the problems.json of
+the release students have as `tools/moves/problems_<that version>.json` (exact bytes:
+`git show <commit>:problems/batch/problems.json`), and list every re-titled problem in `RENAMED` in
+`tools/build_manifest.py` (otherwise a re-title counts as a replacement and the student's file goes to `old/`).
+
+### 4g. The 3.0 move to one folder per problem (what the updater does once on a 2.x / 1.x package)
+`manifest.json` has three views (format 3): the top level for the updaters before 1.9, `full` (a bootstrap view)
+for the 1.9 - 2.x updaters, and `full_v3`, the real manifest. An old judge installs its view, which brings the new
+judge.py and updater.py, restarts, and the new judge installs `full_v3` at once. Then every written `Mock_K/N.cpp`
+moves to its problem's folder (`tools/moves/problems_2.1.json`); an old `Mock_1` ... `Mock_9` folder is removed when
+nothing of the student's is left (its shipped Makefile, judge.bat and PDF go to `Judge/.backup/_package/`), else it
+stays with `README_MOVED.txt`; `Mock_10` ... `Mock_15` are set folders again and only lose their empty starters.
+The regression test "From the old layout" builds the 2.0 and 1.4 packages from git and updates them.
 
 ### 4e. A new zip for new students
 ```bash
@@ -106,8 +128,9 @@ release. You only need a new release for new students (or new sets); existing st
   SHA-256 of every file in `Judge/`, downloads the changed ones to a temp folder, verifies each hash, compiles
   the new `.py` files and test-runs the new `judge.py --help`, and only then swaps them in. The old file is kept
   in `Judge/.backup/`.
-- Outside `Judge/` it only replaces the managed files above and creates missing `Mock_K/N.cpp` templates; it
-  never deletes anything and never touches an existing `Mock_K/N.cpp`.
+- Outside `Judge/` it only replaces the managed files above and creates missing code files; it never deletes
+  a student's file and never overwrites one. It moves written code files only to follow their problems (4f, 4g).
+- It installs only a strictly newer version (an older or equal version on GitHub changes nothing).
 - No network, a slow network (> 2 s), a bad hash, a strange path: it keeps the current version and says nothing.
   A failed update never stops a student from judging.
 - Students with a zip from **before** the updater existed (before v1.2) must download the zip once; nothing can
