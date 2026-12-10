@@ -308,12 +308,22 @@ def test_judging(root, tmp):
         out = r.stdout.decode("utf-8", "replace")
         check(r.returncode == 0 and "Total" in out and " 100 / 800" in out, "make in the set folder (whole set)",
               out[-600:])
+        bad = []
+        for mk in sorted(glob.glob(os.path.join(root, "*", "Makefile")) + glob.glob(os.path.join(root, "00_Mixed", "*", "Makefile"))):
+            d = os.path.dirname(mk)
+            want = ("../../Judge/judge.py" if os.path.dirname(os.path.dirname(d)) == root else "../Judge/judge.py") + " --update"
+            r = subprocess.run(["make", "-n", "update"], cwd=d, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            if r.returncode != 0 or not r.stdout.decode("utf-8", "replace").rstrip().endswith(want):
+                bad.append(os.path.relpath(d, root))
+        check(not bad, "make -n update calls judge.py --update in every folder with a Makefile", ", ".join(bad[:8]))
     with open(os.path.join(set1, "judge.bat"), "rb") as f:
         topic_bat = f.read()
-    check(b'"%JUDGE%" %1' in topic_bat and b'set "JUDGE=..\\Judge\\judge.py"' in topic_bat
+    check(b'"%JUDGE%" %ARG%' in topic_bat and b'set "ARG=%1"' in topic_bat
+          and b'if /i "%~1"=="update" set "ARG=--update"' in topic_bat and b'set "JUDGE=..\\Judge\\judge.py"' in topic_bat
           and b'"..\\..\\Judge\\judge.py"' in topic_bat and b'cd /d "%~dp0"' in topic_bat
           and topic_bat.count(b"\r\n") == topic_bat.count(b"\n") > 5,
-          "judge.bat (topic / Mixed-set folder): finds ..\\Judge or ..\\..\\Judge, quoted, runs from its own folder, passes %1, CRLF")
+          "judge.bat (topic / Mixed-set folder): finds ..\\Judge or ..\\..\\Judge, quoted, runs from its own folder, passes %1 "
+          "(judge update = judge.py --update), CRLF")
     with open(os.path.join(root, ".vscode", "tasks.json"), encoding="utf-8") as f:
         tasks = json.load(f)["tasks"]
     check(tasks[0]["args"][-1] == "${file}" and tasks[0]["group"].get("isDefault") and "/.." in tasks[1]["options"]["cwd"],
@@ -417,6 +427,14 @@ def run_student(args, cwd, url, judge_path=None):
     return p.returncode, p.stdout.decode("utf-8", "replace"), time.time() - t0
 
 
+def run_make(args, cwd, url):
+    """Run make in a package folder (its Makefile calls the package's judge) with updates from url."""
+    env = dict(os.environ, PYTHON=sys.executable, NO_COLOR="1", JUDGE_UPDATE_URL=url)
+    env.pop("JUDGE_NO_UPDATE", None)
+    p = subprocess.run(["make"] + args, cwd=cwd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=300)
+    return p.returncode, p.stdout.decode("utf-8", "replace")
+
+
 def test_updater():
     print("Self-update")
     tmp = tempfile.mkdtemp(prefix="judge_upd_")
@@ -456,13 +474,23 @@ def test_updater():
         check(not os.path.exists(os.path.join(judge_dir, ".update_tmp")), "no temp folder left behind")
         code, out, _ = run_student(["--update", "--no-color"], set1, url)
         check(code == 0 and "up to date" in out, "--update: up to date", f"exit {code}\n{out}")
+        if os.name != "nt" and shutil.which("make"):
+            code, out = run_make(["update"], set1, url)
+            check(code == 0 and "Checking for updates" in out and "up to date" in out,
+                  "make update: judge.py --update (up to date)", f"exit {code}\n{out}")
 
         # b) a newer version appears: normal runs wait 10 minutes, --update takes it now
         repo2 = make_repo2(tmp, "9.11", "marker-v9.11")
         code, out, _ = run_student([one, "--no-color"], set1, url)
         check(code == 0 and "Judge v9.9" in out and "restarting" not in out, "checked recently: no update yet")
-        code, out, _ = run_student(["--update", "--no-color"], set1, url)
-        check(code == 0 and "updated to v9.11" in out, "--update: updated to v9.11", f"exit {code}\n{out}")
+        if os.name != "nt" and shutil.which("make"):
+            code, out = run_make(["update"], set1, url)
+            check(code == 0 and "updated to v9.11" in out and "marker-v9.11" in (read(os.path.join(set1, "Makefile")) or "")
+                  and sha(os.path.join(set1, one)) == student_hash,
+                  "make update: updated to v9.11 (new Makefile in place, the student's code untouched)", f"exit {code}\n{out}")
+        else:
+            code, out, _ = run_student(["--update", "--no-color"], set1, url)
+            check(code == 0 and "updated to v9.11" in out, "--update: updated to v9.11", f"exit {code}\n{out}")
 
         # c) served file does not match its hash: nothing changes
         edit_manifest(repo2, lambda m: m["files"].update({"README.txt": "1" * 64}) or m.update(version="9.12"))
