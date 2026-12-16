@@ -1,8 +1,5 @@
-7
-ADD 5
-ADD 5
-REMOVE 7
-INSERT 6 AFTER 9
-INSERT 5 AFTER 5
-MOVEFRONT 8
-PRINT
+4
+{[()()]}
+}
+(((
+a+b

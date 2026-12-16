@@ -1,8 +1,10 @@
-{7}
-{7}
-{}
-{}
-{}
-A subset B: yes
-B subset A: yes
-|P(A)| = 2
+14 -4 W YES
+1 20 S YES
+0 0 N YES
+0 0 N YES
+0 0 N YES
+0 0 N YES
+5 0 E YES
+-1 0 S YES
+0 0 N YES
+1 1 S YES

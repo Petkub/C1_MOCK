@@ -5,7 +5,9 @@ macOS: g++ is Apple clang without <bits/stdc++.h>; the judge adds include/ (a fa
 
 One folder per problem (since 3.0): Mock_04/5/M04-5.cpp (your code) and 5_<Title>.pdf (the
 statement). A problem folder holds only these two files; Makefile and judge.bat are in the set folder.
-From the old layout (Mock_3/5.cpp, before 3.0) the update moved your written files to their problems' folders.
+Since 3.1 a set has 6 problems (3 hours, 600 points). From the old layout (Mock_3/5.cpp, 8 problems per set, before
+3.1) the update moved your written files to their problems' new folders; a problem that left the sets keeps your
+file in <set>/old/<n>_<Title>.cpp.
 Do not rename the folders or the .cpp files: the judge finds the problem from them.
 
 Inside a problem folder (e.g. Mock_04/5):
@@ -23,7 +25,8 @@ From the Judge folder (or use ../Judge/judge.py from a set folder):
   python3 judge.py --set 3 FOLDER         judge a whole set (FOLDER laid out like a set folder)
 
 Options: --tl SECONDS  --ml MB (default 64)  --diff N  --stop  --ascii  --no-color
-Test data: problems/batch/<set folder>/P/*.in|out (the first 5 or 6 tests are the samples shown in the statement).
+Test data: problems/batch/<set folder>/P/*.in|out (the first 3 to 6 tests are the samples shown in the statement);
+  P/manifest.json lists the tests of the problem (older test files left in the folder are not used).
 Windows: VS Code's Ctrl+Shift+B runs judge.cmd (uses the py launcher if installed, else python).
 Programs are compiled in Judge/.build/ (removed after the run), never in the set or problem folder.
 Updates: the judge updates itself from GitHub when online (checked at most once every 10 minutes; your .cpp files

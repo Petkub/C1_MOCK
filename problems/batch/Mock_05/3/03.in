@@ -1,8 +1,5 @@
-7
-ADD 1
-ADD 2
-ADD 3
-REVERSE
-ADD 4
-MOVEFRONT 2
-PRINT
+4
+(())()
+(()))
+((]
+#<>{}

@@ -1,0 +1,131 @@
+{
+ "version": 1,
+ "tests": [
+  {
+   "name": "01",
+   "in": "90813ab98767573bf35eafeba8776c23de8fd252b9356d1f54a9cad06f4f1c79",
+   "out": "4f765478f0119a790c2e9420fd6cb9cbad728ea7e2db33c2867ac79cbf4ae977",
+   "in_file": true,
+   "out_file": true
+  },
+  {
+   "name": "02",
+   "in": "cbc40eab8d1391ad799e90804a7b2bb0d426691517b275c46a6ee891795e9227",
+   "out": "fe595fd1309bcd1860413b05ea1cbb68ef4400d883547c1e1d8457fc44dddfee",
+   "in_file": true,
+   "out_file": true
+  },
+  {
+   "name": "03",
+   "in": "b17f7b3c0b4d6b414da8f05d897c267b89d2acb2aa202641f36af0c7220a7539",
+   "out": "c4e76445cf194389b9c756f506b0f8fcfd04184df840c9d46548ce9dc442d660",
+   "in_file": true,
+   "out_file": true
+  },
+  {
+   "name": "04",
+   "in": "c55cdb7d4cde8c0748f206bbaa4811cba8c935c6550c834451c9af5c4d22472e",
+   "out": "2aa794d1d68899bc3c70c65158e503251bac534868ca143fb3127d4335d3a5a6",
+   "in_file": true,
+   "out_file": true
+  },
+  {
+   "name": "05",
+   "in": "03dc6d2397e7f7700343a47160f2ff7511090436ada3897912e219333ac25aaf",
+   "out": "a08f46fd31cbcc676bd30cab2ca3aa7217cb5d1daf938b74534dfcbb58129106",
+   "in_file": true,
+   "out_file": true
+  },
+  {
+   "name": "06",
+   "in": "6a51e67c975c3659509b7fc9025eb09e243c99cf5a77a4567bb4cdc8636d49e4",
+   "out": "c4e76445cf194389b9c756f506b0f8fcfd04184df840c9d46548ce9dc442d660",
+   "in_file": true,
+   "out_file": true
+  },
+  {
+   "name": "07",
+   "in": "5d90ef7fc0d040fd56a1e48697cfa99e0dfaf4fd803aefefc3b5053ec1d36aea",
+   "out": "c4e76445cf194389b9c756f506b0f8fcfd04184df840c9d46548ce9dc442d660",
+   "in_file": true,
+   "out_file": true
+  },
+  {
+   "name": "08",
+   "in": "bc88ad687e6688bad6cbc58f774dc7a0a4c3b0a77f5b8110a7b179656f1ac183",
+   "out": "facb858a75ec66ba3ee1a9d53f1ee76935b1574e2f26e3f0e35226791907f5f1",
+   "in_file": true,
+   "out_file": true
+  },
+  {
+   "name": "09",
+   "in": "53004bff4c7530e2cb9de331344c7035408473e12e94ff944216d340a30f7a28",
+   "out": "21b4af37aba83aaeac9f78ba01672e44fcaf9bb7d2d3b1e04a39927ac54978d9",
+   "in_file": true,
+   "out_file": true
+  },
+  {
+   "name": "10",
+   "in": "b0f3217924d69d5839a2d94190b6878f20d543609893d0eac73cd770b7646794",
+   "out": "c4e76445cf194389b9c756f506b0f8fcfd04184df840c9d46548ce9dc442d660",
+   "in_file": true,
+   "out_file": true
+  },
+  {
+   "name": "11",
+   "in": "992e5f7a2abdeec68ad5e9e5c030816634fde82db7e27a79e60c6fb06e44cc22",
+   "out": "c4e76445cf194389b9c756f506b0f8fcfd04184df840c9d46548ce9dc442d660",
+   "in_file": true,
+   "out_file": true
+  },
+  {
+   "name": "12",
+   "in": "0fdccd11de69124f6f9abf4d9f54c3af171808f9e57503863430d75b8cddc73f",
+   "out": "f28118a3d609e3aa96498f7375906217fadb788ace2d5bdc4fb64ae43cd70847",
+   "in_file": true,
+   "out_file": true
+  },
+  {
+   "name": "13",
+   "in": "ec559351ba16e86cd85aadcd918574719736933c5c67e4be209d70008682d343",
+   "out": "23cf9308d065ac37188b0833bb161233cb0c7e6e115221cbc83fb949f73e0229",
+   "in_file": true,
+   "out_file": true
+  },
+  {
+   "name": "14",
+   "in": "d40c911f092178a95d9fd52c50ed6db3263e059fb30bf74cba1f0c0ebd12124a",
+   "out": "2195305b88af62a04283955989ff2bf0a459b26a6a6ca2ec38d37d4d2d953e17",
+   "in_file": true,
+   "out_file": true
+  },
+  {
+   "name": "15",
+   "in": "7b6e0aa12e104d088b3d7b3457788e1145da3365e0db668d37c9442536768736",
+   "out": "80da71261ee854672f1307048fc07500ec7e84ce51d4562d4c71300d42424ad7",
+   "in_file": true,
+   "out_file": true
+  },
+  {
+   "name": "16",
+   "in": "1ae29a0e28395c41978e1ac53821a19448c2f483163043aeae9567527a9c6cff",
+   "out": "8d093c83c002b32be04ff8914b5376e90195af8320076801f2a84c2377d6fd7c",
+   "in_file": true,
+   "out_file": true
+  },
+  {
+   "name": "17",
+   "in": "1f9ab64916139d831e0ac58158392f3e898009cac303cbaa58b7cdc51596b94a",
+   "out": "3c7d084cbbdef85b2270a3a464654a4e7c2277ecd5aa375a0e7edea37e09d8d2",
+   "in_file": true,
+   "out_file": true
+  },
+  {
+   "name": "18",
+   "in": "6e13e7568d7011352908bb172b9c8429363719723cd6ad4d31871f9ec4678838",
+   "out": "04b796cbfa136930dc3ac16d6c8253e8e24aabc2eeabf7e9402ecf78bdc5031d",
+   "in_file": true,
+   "out_file": true
+  }
+ ]
+}

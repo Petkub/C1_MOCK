@@ -1,5 +1,3 @@
-reflexive yes
-symmetric no
-antisymmetric yes
-transitive yes
-partial order
+2 5 7
+1 3 7
+0 -

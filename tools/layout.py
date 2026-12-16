@@ -7,7 +7,7 @@ the students' side (the regression test compares them).
   Mock_03/                               set folder: sets.json "dir" ("Mock_" + the set number in two digits)
     Mock_03.pdf                          the whole set with its cover (timed practice like the real exam)
     Makefile, judge.bat                  whole set; make 3 / judge 3 = problem 3
-    5/                                   problem 5 (1 ... 8)
+    5/                                   problem 5 (1 ... 6 since 3.1; 1 ... 8 in 3.0)
       M03-5.cpp                          the student's code (create-only: empty at first, never replaced)
       5_Base_Conversion.pdf              the statement of this problem alone (managed: replaced when it changes)
                                          nothing else: no Makefile / judge.bat in a problem folder

@@ -1,11 +1,15 @@
 # C1_MOCK: POSN Camp 1 Practice Judge
 
-A terminal judge that students run on their own machines to practice for the POSN Computer Olympiad (Camp 1, fundamental contest: 15 sets x 8 problems).
+A terminal judge that students run on their own machines to practice for the POSN Computer Olympiad (Camp 1, fundamental
+contest: since 3.1 15 sets x 6 problems, 3 hours, 600 points; 15 x 8 up to 2.0).
 Since 3.0 the student package has one folder per problem, like C2_MOCK / C2_PRACTICE: `Mock_03/5/M03-5.cpp` + `5_<EnglishTitle>.pdf`
-(names in `tools/layout.py`). There is no source repo: the teacher keeps the statement Typst, solutions, brute and gen
-of these 120 problems outside this public repo (the teacher-only `Mock_Test_Solutions.zip`, `Source/`); the set PDFs
-here were built from it, and
-`tools/split_pdfs.py` cuts each problem's own PDF from its set PDF.
+(names in `tools/layout.py`). Sources: the private, local-only `../C1_MOCK_SRC` (never push it to a public repo) holds
+all 128 problems (statement.typ, sol, brute, naive, gen, editorials; 90 in the sets, 38 `"bank": true`, not shipped).
+`python3 build.py all` there verifies every output and exports into this repo: `problems/batch/` (tests, each problem's
+tests `manifest.json`, problems.json, sets.json; the set folders are rewritten from scratch) and `student/Mock_KK/`
+(set PDF with cover, problem PDFs; stale slot folders removed). Never edit test data or PDFs here by hand.
+`tools/split_pdfs.py` (cut each problem's page from the set PDF) was removed in 3.1: problems now span several pages
+and their PDFs come from C1_MOCK_SRC.
 Sibling repo `C2_MOCK` is the Camp 2 judge (same structure); fix shared bugs in both.
 Today it judges batch problems (`judge.py`). We are adding interactive and communication problems,
 and it updates itself from this GitHub repo so bugs can be fixed without re-sending zip files.
@@ -39,26 +43,31 @@ C1_MOCK/
     updater.py                  # self-update from GitHub (manifest + SHA-256), see below
     include/bits/stdc++.h       # macOS fallback header
   problems/
-    batch/Mock_KK/N/*.in|out    # Mock_01 ... Mock_15
-    batch/problems.json         # problem bank: id -> title, en, tier, dir (Mock_KK/N), samples, subtasks, optional ml (MB)
-    batch/sets.json             # set K -> dir (Mock_KK), level, ..., list of 8 problem ids (bank ids, not 100*K+N)
+    batch/Mock_KK/N/*.in|out    # Mock_01 ... Mock_15, N = 1 ... 6
+    batch/Mock_KK/N/manifest.json   # the problem's tests (C1_PRACTICE format, all shipped): the judge runs exactly these,
+                                    # so old test files the updater left in a reused folder are ignored (3.1)
+    batch/problems.json         # the 90 set problems: id -> title, en, dir (Mock_KK/N), samples (no tier, no subtasks
+                                # since 3.1; the judge still reads optional tier / subtasks / ml)
+    batch/sets.json             # set K -> dir (Mock_KK), list of 6 problem ids (bank ids, not 100*K+N); no cover fields
     interactive/<name>/{problem.json, interactor.cpp, tests/NN.in}
     communication/<name>/{problem.json, manager.cpp, stub/, tests/}
   student/                      # student-side files outside Judge/ (copied by build_dist.py)
-    README.txt, Guide.pdf, .vscode/, Mock_KK/Mock_KK.pdf, Mock_KK/<n>/<n>_<Title>.pdf (tools/split_pdfs.py)
+    README.txt, Guide.pdf, .vscode/, Mock_KK/Mock_KK.pdf, Mock_KK/<n>/<n>_<Title>.pdf (both from C1_MOCK_SRC)
     set_files/{Makefile, judge.bat, template.cpp}   # Makefile, judge.bat in every set folder; template.cpp (empty)
                                                     # -> Mock_KK/<n>/M<KK>-<n>.cpp
   samples/                      # known-verdict programs used as regression tests
     batch/primes_ok.cpp, primes_offbyone.cpp, primes_loop.cpp, primes_crash.cpp, primes_syntax.cpp
     interactive/guess_ok.cpp, guess_noflush.cpp, guess_linear.cpp, guess_crash.cpp
-    expected.json               # {"batch/primes_ok.cpp": {"problem": "1-3", "verdict": "AC", "score": 100}, ...}
+    expected.json               # {"batch/primes_ok.cpp": {"problem": "5-2", "verdict": "AC", "score": 100}, ...}
+                                # (5-2 = Twin, Cousin and Sexy Primes since 3.1; 1-3 before)
                                 # verdict: AC/WA/TLE/RE/MLE/CE (first failing test); "score" optional (runs all tests)
   tools/
     build_manifest.py           # writes manifest.json (VERSION + SHA-256 of every file in Judge/); --check for CI
     build_dist.py               # builds the student zip (Mock_Test/ layout with Judge/ and the problem folders)
     layout.py                   # the package's names; judge.py / updater.py hold the same rules (regression compares)
-    split_pdfs.py               # each problem's own PDF = its page of the set PDF (deterministic; --check)
-    moves/problems_2.1.json     # problems.json of every release before 3.0 (it never changed); files follow by title
+    moves/problems_2.1.json     # problems.json of every release before 3.0 (1.0 - 2.1, it never changed); files follow
+                                # by title. 2.1 and 3.0.0 were never released (origin/main went 2.0 -> 3.1.0), so
+                                # 3.1 needs no moves file of its own; save the 3.1 problems.json before the next regroup
     retired.json                # every shipped version of Mock_K/{Makefile, judge.bat, Mock_K.pdf}, K = 1-9
     legacy_manifest.json        # the last manifest the updaters before 1.9 read (never edit)
   tests/
@@ -69,7 +78,7 @@ C1_MOCK/
 ```
 
 Student-side layout (what `build_dist.py` produces): `Mock_Test/Judge/` = `core/` + `problems/`, and per set
-`Mock_Test/Mock_03/{Mock_03.pdf, Makefile, judge.bat, 1/ ... 8/}`; a problem folder holds exactly its code file
+`Mock_Test/Mock_03/{Mock_03.pdf, Makefile, judge.bat, 1/ ... 6/}`; a problem folder holds exactly its code file
 (`5/M03-5.cpp`, the student's) and its PDF. Programs compile in `Judge/.build/`. The judge finds the problem from the
 file name (`M03-5.cpp`) or its folder. The repo layout is **not** the student layout.
 `judge.py` finds batch data in the first existing of `Judge/problems/batch/` (student package),
@@ -136,7 +145,13 @@ Propose the design and wait for approval before writing it.
   files (`tools/moves/`) and `tidy_old_folders()` tidies the old folders: `Mock_1` ... `Mock_9` are removed only when
   nothing of the student's is left (shipped files, by `retired` hashes, go to `Judge/.backup/_package/`), else they
   get `README_MOVED.txt`; `Mock_10` ... `Mock_15` are set folders again and lose only their empty starters.
-  Regression "From the old layout" updates real 2.0 and 1.4 packages built from git (CI checks out the full history).
+  Regression "From the old layout" updates real 2.0, 1.4 and 1.2 packages built from git (CI checks out the full
+  history), with written files in kept, moved and removed problems (pinned targets `PINNED_31`) and a 2.0 package with
+  all 120 files written (each ends at its new place or in `old/`, byte for byte).
+- 3.1 (C1_EASY Phase 2: 15 sets x 6, regrouped): the same format 3 manifest; the moves from 1.x / 2.0 go straight to the
+  3.1 places (`moves` by English title from `problems_2.1.json`; the 30 problems that left the sets park the written
+  file in `Mock_<old K, 2 digits>/old/<n>_<Title>.cpp`). Slots 7 and 8 no longer exist: their old empty starters go,
+  their old test folders in `Judge/problems/batch/Mock_1x/7|8/` stay unused (the updater never deletes).
 - Only an installed package updates (`Judge/judge.py` and `Judge/manifest.json` exist); `core/` in the repo never.
 - `--update` forces a check and prints the result; `--no-update` skips it; the header box shows `Judge vX.Y`
   (from `Judge/manifest.json`). Recovery when `judge.py` itself is broken: `python3 ../Judge/updater.py`.
@@ -153,7 +168,7 @@ Propose the design and wait for approval before writing it.
   updaters understood. The top level of `manifest.json` is a legacy view (that release's unchanged entries plus
   the new `judge.py` and `updater.py`). Since 3.0 the real manifest is `full_v3` and `full` is a bootstrap view
   (format 3, below/above); the updater writes the `full_v3` part as `Judge/manifest.json`. Keep `legacy_manifest.json`; never edit
-  it. The regression test "From the old layout" updates real 2.0 and 1.4 packages built from git (their own old updaters).
+  it. The regression test "From the old layout" updates real 2.0, 1.4 and 1.2 packages built from git (their own old updaters).
 
 ## Releasing a change to students
 
@@ -170,8 +185,8 @@ python3 tests/run_regression.py          # must pass before every commit
 python3 tools/build_manifest.py          # after changing anything under core/, problems/ or student/ (and bump VERSION)
 python3 tools/build_manifest.py --check  # CI: fails if manifest.json is stale
 python3 tools/build_dist.py              # build dist/Mock_Test/ + dist/Mock_Test.zip (--out DIR, --no-zip)
-python3 core/judge.py samples/batch/primes_ok.cpp 1-3      # judge one file from the repo (set 1, problem 3)
-python3 tools/split_pdfs.py              # after a set PDF changes: rewrite the problem PDFs (--check in CI-like use)
+python3 core/judge.py samples/batch/primes_ok.cpp 5-2      # judge one file from the repo (set 5, problem 2)
+cd ../C1_MOCK_SRC && python3 build.py all  # re-export test data, problems.json, sets.json and the PDFs (teacher side)
 python3 core/interactive_judge.py guess samples/interactive/guess_ok.cpp
 ```
 

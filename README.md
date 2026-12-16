@@ -1,7 +1,9 @@
 # C1_MOCK — POSN Camp 1 Practice Judge (teacher's guide)
 
 This repo is the source of the judge that students run on their own computers for the Camp 1 mock exams
-(15 sets × 8 problems; since 3.0 one folder per problem, e.g. `Mock_03/5/M03-5.cpp` next to `5_<Title>.pdf`).
+(15 sets × 6 problems, 3 hours, 600 points since 3.1; one folder per problem, e.g. `Mock_03/5/M03-5.cpp` next to
+`5_<Title>.pdf`). The test data and PDFs are exported from the private sources `../C1_MOCK_SRC` (`python3 build.py all`
+there); never edit them here by hand.
 Students never clone it: they download `Mock_Test.zip` once from
 [Releases](https://github.com/Petkub/C1_MOCK/releases/latest), and from then on their judge **updates itself from
 this repo** every time you push to `main`.
@@ -15,11 +17,10 @@ the differences). `CLAUDE.md` has the rules for working on the code with Claude 
 
 ```
 core/                  what students get inside Judge/   (judge.py, updater.py, include/, README.txt, CHANGELOG.txt)
-problems/batch/        test data: Mock_KK/N/01.in, 01.out, ...   + problems.json (problem bank) + sets.json (sets)
+problems/batch/        test data: Mock_KK/N/01.in, 01.out, ..., manifest.json (the problem's tests) + problems.json + sets.json
 student/               the rest of the student package: README.txt, Guide.pdf, .vscode/, Mock_KK/Mock_KK.pdf,
                        Mock_KK/<n>/<n>_<Title>.pdf, set_files/ (Makefile, judge.bat, template.cpp -> M<KK>-<n>.cpp)
 tools/layout.py           the package's names (one folder per problem); judge.py and updater.py hold the same rules
-tools/split_pdfs.py       cuts each problem's own PDF from its set PDF (run after a set PDF changes)
 tools/moves/              problems.json of earlier releases (students' files follow their problems by English title)
 tools/retired.json        every shipped version of the old Mock_1 ... Mock_9 files (Makefile, judge.bat, Mock_K.pdf)
 tools/legacy_manifest.json  the last manifest the updaters before 1.9 understood (never edit)
@@ -33,7 +34,7 @@ bundles/                  generated zips of each problem folder (fast updates); 
 ```
 
 What a student has: `Mock_Test/Judge/` (= `core/` + `problems/` + `manifest.json`) and, per set, `Mock_03/` with
-`Mock_03.pdf`, `Makefile`, `judge.bat` and the problem folders `1/` ... `8/`, each holding exactly the student's code
+`Mock_03.pdf`, `Makefile`, `judge.bat` and the problem folders `1/` ... `6/`, each holding exactly the student's code
 file (`M03-5.cpp`, never overwritten) and the problem's PDF.
 
 ## 2. One-time setup on a new computer
@@ -71,11 +72,10 @@ Add one line to `core/CHANGELOG.txt` for each version; students can read it.
 ## 4. Common changes
 
 ### 4a. Add a test to a problem
-1. Find the folder: `problems/batch/Mock_KK/N/` (set K in two digits, problem N of that set). Tests are `01.in/01.out`,
-   `02.in/02.out`, ... Tests `01..samples` are the samples printed in the PDF (`"samples"` in `problems.json`);
-   a new test goes at the end as a hidden test.
-2. Write the input, e.g. `17.in`. Create the output **with the official solution**, never by hand:
-   `g++ -O2 -std=c++17 -o sol solution.cpp && ./sol < 17.in > 17.out`
+1. Since 3.1 every test comes from `../C1_MOCK_SRC`: add it to the problem's `gen.py` there (a new test goes at the
+   end as a hidden test; tests `01..samples` are the samples printed in the PDF), `python3 build.py check <id>`.
+2. `python3 build.py all` there: it writes the tests, their outputs (from the official solution, never by hand) and
+   the problem's `manifest.json` here. The judge runs exactly the tests that `manifest.json` lists.
 3. Release (section 3). The test suite refuses an `.in` without its `.out`.
 
 ### 4b. Fix a bug in the judge
@@ -85,13 +85,12 @@ Add one line to `core/CHANGELOG.txt` for each version; students can read it.
 3. Run the tests, release. If it cannot be tested on Linux (a Windows-only problem), rely on CI's Windows job.
 
 ### 4c. Add a new mock set (e.g. set 16)
-1. Test data: `problems/batch/Mock_16/1/ ... Mock_16/8/` with `NN.in`/`NN.out`.
-2. `problems/batch/problems.json`: one entry per new problem (`"en"`, `"title"`, `"tier"`, `"dir": "Mock_16/1"`,
-   `"samples"`, optional `"subtasks"`), with new ids (never reuse an id).
-3. `problems/batch/sets.json`: append `{"set": 16, "dir": "Mock_16", "stage": ..., "problems": [ids in order]}`.
-4. `student/Mock_16/Mock_16.pdf` (the statement, cover + one page per problem), then `python3 tools/split_pdfs.py`.
-5. Release. Existing students get the test data, the PDFs, `Makefile`, `judge.bat`, and the updater **creates**
-   `Mock_16/1/M16-1.cpp ... 8/M16-8.cpp` (code files are only ever created, never overwritten).
+1. In `../C1_MOCK_SRC`: the problems (meta.json, statement.typ, sol.cpp, gen.py, ...; new ids, never reuse one) and
+   `{"set": 16, "dir": "Mock_16", "problems": [6 ids in order]}` in its `sets.json`; `python3 build.py check M16`.
+2. `python3 build.py all` there: it writes `problems/batch/Mock_16/1/ ... 6/` (tests + manifest.json), problems.json,
+   sets.json, `student/Mock_16/Mock_16.pdf` and the problem PDFs here.
+3. Release. Existing students get the test data, the PDFs, `Makefile`, `judge.bat`, and the updater **creates**
+   `Mock_16/1/M16-1.cpp ... 6/M16-6.cpp` (code files are only ever created, never overwritten).
 
 ### 4d. Change something students see outside Judge/ (README, Makefile, judge.bat, template)
 Edit it under `student/` and release. These are *managed* files: the updater replaces them on every student's
@@ -112,7 +111,10 @@ judge.py and updater.py, restarts, and the new judge installs `full_v3` at once.
 moves to its problem's folder (`tools/moves/problems_2.1.json`); an old `Mock_1` ... `Mock_9` folder is removed when
 nothing of the student's is left (its shipped Makefile, judge.bat and PDF go to `Judge/.backup/_package/`), else it
 stays with `README_MOVED.txt`; `Mock_10` ... `Mock_15` are set folders again and only lose their empty starters.
-The regression test "From the old layout" builds the 2.0 and 1.4 packages from git and updates them.
+The regression test "From the old layout" builds the 2.0, 1.4 and 1.2 packages from git and updates them.
+3.1 regrouped the problems (15 sets × 6; 30 of the 120 left the sets): the same update moves each written file straight
+to its 3.1 place by English title, or to `Mock_KK/old/<n>_<Title>.cpp` (KK, n = its old set and number) when its
+problem left the sets. 2.1 and 3.0.0 were never released, so `tools/moves/problems_2.1.json` is the only moves file.
 
 ### 4e. A new zip for new students
 ```bash

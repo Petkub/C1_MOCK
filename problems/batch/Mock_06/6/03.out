@@ -1,2 +1,6 @@
-1: 1-2
-1
+p r result
+T T F
+T F F
+F T F
+F F F
+contradiction

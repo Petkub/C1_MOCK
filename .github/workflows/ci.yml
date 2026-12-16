@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0          # the regression test builds the 2.0 and 1.4 packages from git history
+          fetch-depth: 0          # the regression test builds the 2.0, 1.4 and 1.2 packages from git history
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}

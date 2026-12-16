@@ -1,5 +1,8 @@
-subtotal 1052.63
-promo 0.00
-member 52.63
-coupon 100.00
-total 900.00
+{-10, -2, 0, 7, 100}
+{-10, -2, 7}
+{}
+{0, 100}
+{0, 100}
+A subset B: yes
+B subset A: no
+|P(A)| = 8

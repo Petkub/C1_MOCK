@@ -1,5 +1,3 @@
-reflexive yes
-symmetric yes
-antisymmetric no
-transitive yes
-equivalence
+4 17 19
+3 13 17
+4 13 19

@@ -1,4 +1,9 @@
-2 3
-B end
-A next B
-B before A
+6 B
+......
+..B...
+..BB..
+BBBBB.
+....W.
+...WWW
+4
+PASS e3 f4 b3

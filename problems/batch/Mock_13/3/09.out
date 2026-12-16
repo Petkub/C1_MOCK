@@ -1,5 +1,8 @@
-subtotal 1554.17
-promo 310.58
-member 62.17
-coupon 100.00
-total 1081.42
+{-1000, 1000}
+{-1000, 1000}
+{}
+{}
+{}
+A subset B: yes
+B subset A: yes
+|P(A)| = 4

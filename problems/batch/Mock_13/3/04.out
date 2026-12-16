@@ -1,5 +1,8 @@
-subtotal 1059.00
-promo 20.00
-member 51.95
-coupon 0.00
-total 987.05
+{2, 9}
+{2, 9}
+{}
+{}
+{}
+A subset B: yes
+B subset A: yes
+|P(A)| = 4

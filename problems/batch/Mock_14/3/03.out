@@ -1,5 +1,8 @@
-disk 1: B -> C
-disk 2: B -> A
-disk 1: C -> A
-TOTAL 3
-DISK 1 MOVES 2
+4 = 2^2
+3
+6 = 2 * 3
+4
+30 = 2 * 3 * 5
+8
+1024 = 2^10
+11

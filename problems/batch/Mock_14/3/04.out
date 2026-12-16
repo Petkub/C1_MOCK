@@ -1,9 +1,6 @@
-disk 1: A -> C
-disk 2: A -> B
-disk 1: C -> B
-disk 3: A -> C
-disk 1: B -> A
-disk 2: B -> C
-disk 1: A -> C
-TOTAL 7
-DISK 1 MOVES 4
+999999986 = 2 * 499999993
+4
+999999999 = 3^4 * 37 * 333667
+20
+536870912 = 2^29
+30

@@ -1,8 +1,6 @@
-7
-ADD 1
-ADD 2
-ADD 3
-INSERT 4 AFTER 1
-PRINT
-REMOVE 2
-PRINT
+5
+(a[b]{c})
+([)]
+x)y
+((a)
+abc

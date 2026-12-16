@@ -1,8 +1,10 @@
-{}
-{}
-{}
-{}
-{}
-A subset B: yes
-B subset A: yes
-|P(A)| = 1
+0 0 S YES
+0 0 N YES
+3 3 S YES
+0 0 N YES
+-2 4 S YES
+-112 -35 N NO
+0 0 N YES
+1 5 E YES
+0 0 N YES
+-15 -40 N NO

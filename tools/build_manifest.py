@@ -132,7 +132,7 @@ def problem_pdfs():
         for i, pid in enumerate(s["problems"], 1):
             rel = layout.pdf_path(s, i, meta[str(pid)]["en"])
             if not os.path.exists(os.path.join(REPO, "student", *rel.split("/"))):
-                raise SystemExit(f"missing student/{rel}: run  python3 tools/split_pdfs.py")
+                raise SystemExit(f"missing student/{rel}: run  python3 build.py all  in ../C1_MOCK_SRC")
             out.append((rel, "student/" + rel))
     return out
 
