@@ -599,7 +599,11 @@ def checked_recently(judge_dir):
 
 # ----------------------------------------------------------------------------- moves (student files follow problems)
 def is_starter(path):
-    """True for an empty file or the untouched main() template (same test as judge.py)."""
+    """True for an empty file or the untouched main() template: besides #include and `using namespace std;` lines,
+    nothing but the template's main(). Stricter than judge.py's is_template (which only asks whether main() is still
+    the template): a file with the student's comments or functions above an untouched main() is the student's code,
+    so it moves with its problem and is never deleted (found 2026-12-17: the old "ends with main()" test let
+    tidy_old_folders delete such a Topic_K/N.cpp)."""
     try:
         with open(path, "rb") as f:
             data = f.read(65537)
@@ -607,8 +611,11 @@ def is_starter(path):
         return False
     if len(data) > 65536:
         return False
-    text = "".join(data.decode("utf-8", "replace").lstrip("\ufeff").split())
-    return not text or text.endswith("intmain(){" + STARTER_BODY) or text.endswith("int32_tmain(){" + STARTER_BODY)
+    lines = data.decode("utf-8", "replace").lstrip("\ufeff").splitlines()
+    rest = [l for l in (x.strip() for x in lines)
+            if l and not l.startswith("#include") and "".join(l.split()) != "usingnamespacestd;"]
+    text = "".join("".join(rest).split())
+    return not text or text in ("intmain(){" + STARTER_BODY, "int32_tmain(){" + STARTER_BODY)
 
 
 def good_moves(pairs):
