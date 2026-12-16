@@ -52,7 +52,7 @@ C1_MOCK/
     interactive/<name>/{problem.json, interactor.cpp, tests/NN.in}
     communication/<name>/{problem.json, manager.cpp, stub/, tests/}
   student/                      # student-side files outside Judge/ (copied by build_dist.py)
-    README.txt, Guide.pdf, .vscode/, Mock_KK/Mock_KK.pdf, Mock_KK/<n>/<n>_<Title>.pdf (both from C1_MOCK_SRC)
+    README.txt, .vscode/, Mock_KK/Mock_KK.pdf, Mock_KK/<n>/<n>_<Title>.pdf (both from C1_MOCK_SRC)
     set_files/{Makefile, judge.bat, template.cpp}   # Makefile, judge.bat in every set folder; template.cpp (empty)
                                                     # -> Mock_KK/<n>/M<KK>-<n>.cpp
   samples/                      # known-verdict programs used as regression tests
@@ -133,7 +133,7 @@ Propose the design and wait for approval before writing it.
 - Paths: only `Judge/`-relative, no absolute, no `..`, no `\`, no leading `.`, never `manifest.json` /
   `progress.json`. Outside `Judge/` only two kinds, each matched by a strict regex in `updater.py`:
   *managed* files students do not edit (`Mock_KK/Mock_KK.pdf`, `Mock_KK/<n>/<n>_<Title>.pdf`, the set folder's
-  `Makefile` and `judge.bat`, `README.txt`, `Guide.pdf`, `Progress.md`, `.vscode/*.json`) are replaced when their
+  `Makefile` and `judge.bat`, `README.txt`, `Progress.md`, `.vscode/*.json`) are replaced when their
   hash changes (old copy in `Judge/.backup/_package/`); *create-only* files (`Mock_KK/<n>/M<KK>-<n>.cpp`) are added
   only when missing. A `.cpp` can never be managed. Nothing is ever deleted (a re-titled problem's old PDF is
   retired to `Judge/.backup/_package/` only when its bytes are the installed ones).

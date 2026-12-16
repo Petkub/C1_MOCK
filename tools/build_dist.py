@@ -7,7 +7,7 @@ Build the student package.
   python3 tools/build_dist.py --no-zip         folder only
 
 Layout produced (one folder per problem, tools/layout.py):
-  Mock_Test/README.txt, Guide.pdf, .vscode/      from student/
+  Mock_Test/README.txt, .vscode/                 from student/
   Mock_Test/Judge/                               exactly the files listed in manifest.json (core/ + problems/),
                                                  plus manifest.json itself (the installed version)
   Mock_Test/Mock_03/Mock_03.pdf                  from student/Mock_03/ (the whole set with its cover)

@@ -16,11 +16,11 @@
 },
 "bundles/Mock_02.zip": {
 "prefix": "problems/batch/Mock_02/",
-"sha256": "7758bb808031e8a324beefe84965c27a377a97e27cb4701020d12708d1993331"
+"sha256": "4636020261c6a637266d0fd078eb92f770acab464e8bef4c5826dbdd0c94f824"
 },
 "bundles/Mock_03.zip": {
 "prefix": "problems/batch/Mock_03/",
-"sha256": "9b2cdc7130d5bcf1163040820de73957c919d061c368341c4261a156eaba2a20"
+"sha256": "c279938503fddab20df949b2920f067d1aa36312de60d3b6d9c62954e1b46bc9"
 },
 "bundles/Mock_04.zip": {
 "prefix": "problems/batch/Mock_04/",
@@ -52,7 +52,7 @@
 },
 "bundles/Mock_11.zip": {
 "prefix": "problems/batch/Mock_11/",
-"sha256": "49b3817469f040e5692d3dc934eb9997c2a767aadfc84457c0d00071587ae9de"
+"sha256": "b1526c490ecb78b072f3af9db5cd24092c796090b5ccac551cc4a698d490d747"
 },
 "bundles/Mock_12.zip": {
 "prefix": "problems/batch/Mock_12/",
@@ -64,7 +64,7 @@
 },
 "bundles/Mock_14.zip": {
 "prefix": "problems/batch/Mock_14/",
-"sha256": "48df767590d98852b39e4b3fe30d33f7c7ec150ebe8b365b39234d69ec97dc9f"
+"sha256": "bf12299b0bdf660bdca248c9f9ce4b2f450266d6e6c64a051ea586b081da9c0e"
 },
 "bundles/Mock_15.zip": {
 "prefix": "problems/batch/Mock_15/",
@@ -73,7 +73,7 @@
 },
 "create_only": {},
 "files": {
-"CHANGELOG.txt": "fde10d34cb8201b9c21354d557222d30ec292aec69546cfafbc8e0bfef4d6545",
+"CHANGELOG.txt": "15de2d0d3e424e735d30a4f533f9b238b9e2840e701d497c652756a37555cb39",
 "README.txt": "93a16eee49326158d254b2c58b1ce52499141b8d40179fe18e20cdc9fb4ab8e4",
 "include/bits/stdc++.h": "1545f1f4b55b3acb866effca73203f3a9131773f147331cbf4e983ebf36d6cc9",
 "judge.cmd": "84038f11038804a85edc6df3e3c64f10a72891fad6b98ac7a7ae08e358ed7f44",
@@ -368,11 +368,7 @@
 "problems/batch/Mock_02/3/16.out": "2fdd81494ea35cfab09729790fefb03457dd6f9194c8a71f30a1cf4dd1ef3a6b",
 "problems/batch/Mock_02/3/17.in": "7dd9fcb26c1e91f70bf5c2a63daa99219153533f7b3919a9e89efce58a82c1e5",
 "problems/batch/Mock_02/3/17.out": "10d5a69081e0e1eddc37804fc6efa4e82ef7c7192fb17f4cc920138a014bcd57",
-"problems/batch/Mock_02/3/18.in": "90a75fdf7818a712c5ab9529efcc19166086c0684e6cbd6e147aa2f2e5a1fd6d",
-"problems/batch/Mock_02/3/18.out": "c7709e7bf3e3089b4bb52fce2bb03c8c7a03b51ab19fe9ec96dd596ce706d456",
-"problems/batch/Mock_02/3/19.in": "dab352fc4536b7028f9e043efc88ceeac1868d6a0c451fc735b75df082becf40",
-"problems/batch/Mock_02/3/19.out": "1cfbbf0195dff38b92206e31b0853bfc3e651b2a8e3e482cd163c03f734a447c",
-"problems/batch/Mock_02/3/manifest.json": "eb185c6a036a2166cc3d5210c22149d930a79099046f5c8496ae86c31533f0c1",
+"problems/batch/Mock_02/3/manifest.json": "2af6fd4c5b5d84b9a09bc5a82e77a9099f0bf1092e1680d12aca29142e77cc59",
 "problems/batch/Mock_02/4/01.in": "07ba20dc7ebc33d20d56a483bdc95f77e5b3d32dfbe44922f1fbcbb8c8a8c7ee",
 "problems/batch/Mock_02/4/01.out": "020f0fee58f0f2665dead134d1c6980afd984218bf9914e699c8b5a8798553fa",
 "problems/batch/Mock_02/4/02.in": "956ccf74ec3cb18de1f084aab828538b0fb698d1d7f9e4c6cb52ec82b0a5c94f",
@@ -559,33 +555,33 @@
 "problems/batch/Mock_03/4/02.out": "e9215f1a3b2d580870b055ada71799bfbbd77ce309a81ed22ff4ecc598620c8c",
 "problems/batch/Mock_03/4/03.in": "1e4d6aed01c3e2bc1aab46783c36a3bfa8730ce54615009dd6182c555efc69b7",
 "problems/batch/Mock_03/4/03.out": "884fa31e6661388c13e88eb1f26063442ec0a91dd770321d3d359e63786ff091",
-"problems/batch/Mock_03/4/04.in": "3e15a095ac830cac6d30c8d558e3d88290f3612df3a6513ba3063e617c7aef70",
-"problems/batch/Mock_03/4/04.out": "8e79290b76e99bee81c299098db46984fb1616f6b70aff6e7a6cc0f392bd852d",
-"problems/batch/Mock_03/4/05.in": "f46faec079ab6f567f60a877a5e0eb39d1e47528ce3ef1c5c2869f0526c6f812",
-"problems/batch/Mock_03/4/05.out": "f9386159e6d2b93fef21d49eb00c39a6522c06cc5c77df4676dbc7bca458f945",
+"problems/batch/Mock_03/4/04.in": "2fd0828f49391aba94db5184fa23bcdffc82ce72d9ea498a6f8f4b5a129c8bbd",
+"problems/batch/Mock_03/4/04.out": "a8c0e909d9ac0e643d1b942c285453837dfd77636a51a9a907890f369545d67d",
+"problems/batch/Mock_03/4/05.in": "aa9e9c0e72908f7eedec178f8eea62b474621899cb46755b752ee62d388e02f0",
+"problems/batch/Mock_03/4/05.out": "478409702387ffe944447bf7ae17a5b5290aad8ab27a02d19653b4a050b51b10",
 "problems/batch/Mock_03/4/06.in": "568fea4d56834e880871ffe03b557393a2f041b65301ec0300d5b49b3900d2a4",
 "problems/batch/Mock_03/4/06.out": "f1c6214c74c6eb4244727e90fbc3a950e7c18ffc7b75e8d56c222c50b4f22efc",
 "problems/batch/Mock_03/4/07.in": "3ac3d469731c9aaec1b474368dd6f759e95ec4f3013e4246e51d06308068eabd",
 "problems/batch/Mock_03/4/07.out": "54c816e4152b20262171ddd8b39620184939b352fb6c13d28ef56db669241ef0",
 "problems/batch/Mock_03/4/08.in": "163b55fc4223cc09e8d3b6b5bdd8c3651e1a9f5d52c8949d70b6c754962193e2",
 "problems/batch/Mock_03/4/08.out": "cf5c86a500338a0e541c54249518936f18f8693bd1deab95c926470d4849b6a3",
-"problems/batch/Mock_03/4/09.in": "2a4b598c6478c60cc3b95a24934fb9368218be7a34cfb6f4ccbaf643124813ec",
-"problems/batch/Mock_03/4/09.out": "3845ffd4d2a5654c42ead1d20c30b2e563f68d5b56da305b4ad68adfd8e47109",
-"problems/batch/Mock_03/4/10.in": "d85b04bea75e8a4a133b49272f8b58a872db19293de74a940a336565f166467d",
-"problems/batch/Mock_03/4/10.out": "4c27e498c4b753fa962ca146a4afbb04aeeabffb7d14554e97b2e0b69256373e",
-"problems/batch/Mock_03/4/11.in": "2149fe64d2392338b0636464572cd8b1174d4174c7d843d768d44c107a00c3b2",
-"problems/batch/Mock_03/4/11.out": "d4281089064d280d28401bbaba8d5ede64ab19efaaa012da386f1a3ea8b2ee93",
-"problems/batch/Mock_03/4/12.in": "6cbfc9db13556795c17957b8b02b737be8f7e0ec7c0101a7b396a2b4c0c86486",
-"problems/batch/Mock_03/4/12.out": "edc35590a1897c7d6823d8107833e09ddd3045d84e9323fbe09a7a02b0bac335",
-"problems/batch/Mock_03/4/13.in": "5f1ee902f351bc22fe8cfa3dbabf7873abd190298c6e03a2bdd782efc03fea9f",
-"problems/batch/Mock_03/4/13.out": "bb9ce8ae4eb4141fd63491407b61ca05f1467eabbb1d81d292c4f169a78637bc",
-"problems/batch/Mock_03/4/14.in": "f4c18377eb5b883d807db2799d418db9c3c5157bae5fe3e0061d03c75aed74e4",
-"problems/batch/Mock_03/4/14.out": "da4bcd9009ddf06979ad4f4056113f97f0e728c644694862aae64a5684328772",
-"problems/batch/Mock_03/4/15.in": "847ec96197860efaf321135f03478d0e8d4f0eaf8b9757803deee226514e3b71",
-"problems/batch/Mock_03/4/15.out": "19ec52c6a6adba1ce9feb2ee3e5d71806ccc8d180fc04c102f2086fa818549c9",
-"problems/batch/Mock_03/4/16.in": "a0e8d1e5d9d7591466056317d28a80016e7b8b8f788f919905be12a10e15bcf9",
-"problems/batch/Mock_03/4/16.out": "7f4d33179620224f7199dcf4430a7d063a9cd0f0d6ae495c3512f59067be75cc",
-"problems/batch/Mock_03/4/manifest.json": "04610af4fe7c8c5ad0f6e625b356ea6feb75ac9403aed6455ef09a56053529ff",
+"problems/batch/Mock_03/4/09.in": "38c432a0a691d27ca8b304fe17a6babea02221ffdffadf88cfe506341ccca366",
+"problems/batch/Mock_03/4/09.out": "29840db6a9b7e97e527b74b0bd3322e632f971e91cc3a6f08d7a9afd2b99437b",
+"problems/batch/Mock_03/4/10.in": "5359c4cd9e07b80710b8091088885977be78ab93828365d3c5137fc42bec95ab",
+"problems/batch/Mock_03/4/10.out": "74ef38e94de3e586fbd775f66662c8bb4607b2c9448d23b45584407ff811c18e",
+"problems/batch/Mock_03/4/11.in": "d55522622ba878f59bf8db33920bb12ecac705fd42a381778510dfd26c816fdd",
+"problems/batch/Mock_03/4/11.out": "d5ef7195d2ef3e39990e778b042e6bbcca477ebcb62e3af1b534a60610be3c58",
+"problems/batch/Mock_03/4/12.in": "b4e361e23c3b5bfd37bc439f0761662475156c1a4005e14687c63b9747b35f20",
+"problems/batch/Mock_03/4/12.out": "2777340ff13f979b853e4b0a7e3ef85f43bb6472de6d4ec1c5be44e4ba387d40",
+"problems/batch/Mock_03/4/13.in": "6932fb934179426131f846eb184b776d0925a92b1062f46d2909413730d8f5d8",
+"problems/batch/Mock_03/4/13.out": "c040df58a3ae019d58f474ab5eddaaf2a6479642cf0e216ff5766a85a360d04a",
+"problems/batch/Mock_03/4/14.in": "1d816ea21c28092b15b9b853995d978cf3c29c02b1e417dc50f5a9ba9db275f1",
+"problems/batch/Mock_03/4/14.out": "346ed190c5a64dec425e069c5a74e92e14c4e2571d27811abf0f4c1d3a88e682",
+"problems/batch/Mock_03/4/15.in": "94fa598d56e679c2b0bc6e940484229f0a4860ef023d73fb849e6ae2c7d1e24f",
+"problems/batch/Mock_03/4/15.out": "376d61f250ffcb154986f71afc8887cfea80076dcae7ee482f6b632b8fb9ce94",
+"problems/batch/Mock_03/4/16.in": "8714e876574213120bbb6fda3b6aa518f665de74327ed8f3b5c2257f0c45c8d6",
+"problems/batch/Mock_03/4/16.out": "4db0828c1c71df62ba58d6fcb37763e39d04b7ba78413341b3e020074d15bc4d",
+"problems/batch/Mock_03/4/manifest.json": "3ca82f1b96ca14e80340856b283c2d0f202466a3af110a5af367151ed1e0566e",
 "problems/batch/Mock_03/5/01.in": "496c8328d56915bd7e1fa82c9d52673e0fa864f69e357f54e08590f34219478d",
 "problems/batch/Mock_03/5/01.out": "1966318cac5e9d01549cbb1b0eb9983260fe4ac461df74d27319f8a534509f22",
 "problems/batch/Mock_03/5/02.in": "467be897ac3167fcb0838d9bf8c86a116bf56cb346b814762bea9180992e4b6e",
@@ -2130,27 +2126,27 @@
 "problems/batch/Mock_11/5/03.out": "32fb973e03a6c4c9d07513d18563930d950e842abcce005ed7efdae4d332793a",
 "problems/batch/Mock_11/5/04.in": "bd513a1a70c51892fe971e6c69669ec07ecc36b9368bc6402043b9c5c47b585c",
 "problems/batch/Mock_11/5/04.out": "2818a6ec4acc0717578d5ba23a136bc91e2ba9d4fe5e6e5c1d658c3aea9b3432",
-"problems/batch/Mock_11/5/05.in": "18025dbfff6f9e4983be31037d8d22798bb8e797c42de4396e96325807b86dde",
-"problems/batch/Mock_11/5/05.out": "5629aa37001bcd475cc161f7748f933e3e292411168b3edfd28ad96c202aeec1",
+"problems/batch/Mock_11/5/05.in": "c52515be818bda28cc3cec6701e341d6b55bf356bc9751a6a93c0d8acf185e13",
+"problems/batch/Mock_11/5/05.out": "99819e3b4e9cdd1471cded07d3cf0202eb5a2f442e9bbd13c3250728fc206aaa",
 "problems/batch/Mock_11/5/06.in": "b872897bc8f1a199342103ec5ad083fdd9faf15e494cf20fad0bbf82d30c704a",
 "problems/batch/Mock_11/5/06.out": "18871e870240971b66566bd4fdf04ec447523c4f3014b3214bc66e08deb68075",
-"problems/batch/Mock_11/5/07.in": "b78ea7767055744339617d44c17b2b2540538d491dcfc0441ed68d0e91c9c561",
-"problems/batch/Mock_11/5/07.out": "67cdb76cd4ce112d0a6a5ae81939be976b12a80fcedbcb12013ef8076f1302a5",
-"problems/batch/Mock_11/5/08.in": "c40793497916781a2bcd2437ae0d0176a242905d93853ae30f84d93c10d3ceb8",
-"problems/batch/Mock_11/5/08.out": "bbe17f756cd1e7b58969baa160d238ffc987ceb40e8ddc90760d3029927635d5",
-"problems/batch/Mock_11/5/09.in": "7942c082b109a8bd6767193310182fd6f0ccb3e20c617a7d40fc8d914e23ca1f",
-"problems/batch/Mock_11/5/09.out": "cd9cffcd0eb3238c4c1a0011ff1743fd306cd5b0167ef97979d37f2aaf310df0",
-"problems/batch/Mock_11/5/10.in": "70a88d215a1e456922772464cdb06f6aec705d024f53351b9a10ce27e2313968",
-"problems/batch/Mock_11/5/10.out": "75fa9bdcc13ef64c32cd78105444ac87d40437ec4377144994e2da98325f3be2",
+"problems/batch/Mock_11/5/07.in": "87785ce0d6a89a09505cdfae0bb0a3bee58dc383075afc238a883591313563ad",
+"problems/batch/Mock_11/5/07.out": "16ddf178653564ec530f1aed15958d9f4deda39426b2227b14e8005d74a730b5",
+"problems/batch/Mock_11/5/08.in": "a08c2e00b6e23a16dc2a46d690a79e57a7094cf1a1365d610dccf2f64afabd8b",
+"problems/batch/Mock_11/5/08.out": "ae8c1e4a3a1f79881780eb6959a47646858b0b208dc7a45e1c63f7c0a66dbe43",
+"problems/batch/Mock_11/5/09.in": "94e884fc76497cdeff1ac833f0bb250e0bb4d83bded13a49d7cf577a40bd1f2d",
+"problems/batch/Mock_11/5/09.out": "2d9863dbcad0b1f527ac745be092a97d269f8c1917aea76d80ffb610ddd15399",
+"problems/batch/Mock_11/5/10.in": "f830b27e6f2a26953eb1f5ab22fcf9a4061b32b67be27061436b5200e113a793",
+"problems/batch/Mock_11/5/10.out": "437c3b6300a85b7f8834034fc9fa9584c897056af0b7ce0be8d25110bdbba429",
 "problems/batch/Mock_11/5/11.in": "57565a060fa3d999073b7c461586a018e01d85916742db4f19aa7df99f736e8f",
 "problems/batch/Mock_11/5/11.out": "faa1ca0815e5637eb07bb6386c0f1892084bed2d5c91a7581b2b81bfcaeb6c59",
-"problems/batch/Mock_11/5/12.in": "c73f104a8fb85471e7b964d407de19972ea7d353cdc6909e6c7906f9d2716661",
-"problems/batch/Mock_11/5/12.out": "8080af113ecac8266d9e1199eabdb2b031bd5c2d628bf992429815fcdf7718ea",
-"problems/batch/Mock_11/5/13.in": "1626931db57e5a384f423ce5165e1c3d3cb78eac591b6611c1ac248f78a64f33",
-"problems/batch/Mock_11/5/13.out": "704c9159181738e81b80dd7506ff8551257ab632d0bc62079864aa3ed980958b",
-"problems/batch/Mock_11/5/14.in": "84f25109ce9d0f69ad6fbb2bef61f689a1b3892af992a4e58e61bf6f2f5a1669",
-"problems/batch/Mock_11/5/14.out": "708d862d99e34e24f5bb7e24d4221ddd5ca584648d5cfec747dfb1b23f2b3303",
-"problems/batch/Mock_11/5/manifest.json": "12fc5b1dd7391033a33221ee12c95df4d2738a06eebb259fa040562df09284fd",
+"problems/batch/Mock_11/5/12.in": "4add2ecccd8217a274912e39a9616c682755f9758d851d83ed0f18730d93bb47",
+"problems/batch/Mock_11/5/12.out": "9caecdfbcec5e6d187a03c9bc79b6e7cd6566fa084b3325a7da2e813c850732c",
+"problems/batch/Mock_11/5/13.in": "f544c2be723e42be4270e91b7099cb4223de4cc2075e1d9a5d46959f2da5b175",
+"problems/batch/Mock_11/5/13.out": "52ed9376cf57027708f5b15d1c4b3182cff779876d2315126b94ef562c79e75c",
+"problems/batch/Mock_11/5/14.in": "0d4509f32940bf2858e843a864ae411cf49d4b136e38f84cc81afbf1c37185b9",
+"problems/batch/Mock_11/5/14.out": "2671051aa19fcf5f014415edb271ed1a9c9f433e01355e91dac25637e2aa7aad",
+"problems/batch/Mock_11/5/manifest.json": "32d99a4597d0d49fbbe0f38465b65c7f3c7106021358c427b37b106cc6ef5ce0",
 "problems/batch/Mock_11/6/01.in": "93da9dd1b24c034d91cb9480257eefbd96a5eca96fee438eb08b5d4c63241a81",
 "problems/batch/Mock_11/6/01.out": "46ceb76c6f01c358320417976553d3b22159d0dfb076c2337efd614c06ce08e5",
 "problems/batch/Mock_11/6/02.in": "c6983789b63905d26103c9b593940dc2331a780e42a7681cd7395e45ba4d12d5",
@@ -2593,33 +2589,33 @@
 "problems/batch/Mock_14/2/02.out": "753f2a841d269f2c1c03e76fe9f0dcfbc6a1cc51080f63620225fd26c8d07b8d",
 "problems/batch/Mock_14/2/03.in": "aa4f0609ca441421b22dcaf50c82b10b433b5a6de47bbeefe62cb99539ea20e0",
 "problems/batch/Mock_14/2/03.out": "c8ab6494c376d198e4eeb7a6f3b00b61e958cd350da7302de0450e173af99fa3",
-"problems/batch/Mock_14/2/04.in": "fc7913e105b1e3865a31f0ae7b9ac2b4ac7b4e5975393fdcf10678a92793f3ac",
-"problems/batch/Mock_14/2/04.out": "ec02c12c4033e903e38d1dfc975072ad7174783b4ee85a47973a1cb80054e6ce",
-"problems/batch/Mock_14/2/05.in": "0f4c84c7085eba727a5756eb385086fbab74fd5a1a9ea1a842b467f3690faf71",
-"problems/batch/Mock_14/2/05.out": "9665efbb06a18d459a83e0f3ccd3b2813e0fa1c8dea56dffe3b9904a7d9232b7",
-"problems/batch/Mock_14/2/06.in": "cda986071b0d69b15397fc34489a8623d4070d30f192747758a5e59e743830eb",
-"problems/batch/Mock_14/2/06.out": "38efba2adce14b1467fa7e49c6d91c95e7a7fa1d55bf36d6c8cf75c73aa04217",
+"problems/batch/Mock_14/2/04.in": "da012e8f971cae956be479292963fe7af0f10cea5082519ea9c3534b1924dbb3",
+"problems/batch/Mock_14/2/04.out": "a254546fae41d9501a996799f3b6ce76070f8f422312ccc749d1230d532b9bf9",
+"problems/batch/Mock_14/2/05.in": "72c4b06042c3504c705489debc313f999045f772bd64cd0d5f757610e99121c7",
+"problems/batch/Mock_14/2/05.out": "03f01225a0fcae5264b103845305db755f47d85a9d036f081d98862d4a955967",
+"problems/batch/Mock_14/2/06.in": "fbd1479f615f746a5c5d98f60e35ede195a603b93cb0838442a3ad2f9dd4bd75",
+"problems/batch/Mock_14/2/06.out": "7b37512815a258dc507ff37a3deeae893131657ebcb835b8faf8dc252b3c23d7",
 "problems/batch/Mock_14/2/07.in": "422e8dee00e9f08a04fbb376cad6fb59f0852e7af0031a35a5e821614baa71a9",
 "problems/batch/Mock_14/2/07.out": "6a33a504c8d16194914401f4f46532de96e1b63119fc5981341c6b65c6c27096",
-"problems/batch/Mock_14/2/08.in": "dc8973016c78f3be64a51d5a22eb95d98c04b21237fcceaf2332312221a440d8",
-"problems/batch/Mock_14/2/08.out": "122cc12f666f8f87fb69f6aa5584748d37f428c41418162fcc5c31597190ae6e",
+"problems/batch/Mock_14/2/08.in": "ac8ee0bfbe85c48cea1b37eadffd9ae53f28a66a65e599820b1f11f5f14e17b9",
+"problems/batch/Mock_14/2/08.out": "cdaafbb11c9e18e6545d8da68ae39b786dde906b5625dc040c612718fa2c6e37",
 "problems/batch/Mock_14/2/09.in": "2620268685bb4f147b3699fec14f251e5f3d8909af3865674c68c714564da68c",
 "problems/batch/Mock_14/2/09.out": "3d39f1cf5fcc01ee4e30355fb7601b0cfbf94e4f2d7e60b732cd88c4eb8b09a7",
 "problems/batch/Mock_14/2/10.in": "0763249b0575376292123a541e5a38cbc65a27146d5c2efcfa8279e15cd8ae68",
 "problems/batch/Mock_14/2/10.out": "3312dc672a2cbe76be62ffe9f3a116bc0419233937e57e1d8a107572e8f11e95",
-"problems/batch/Mock_14/2/11.in": "80407e05ea8841554e861ed4b4e2fd55b890fec8178fd92842ee6e3502863948",
-"problems/batch/Mock_14/2/11.out": "bf7d6e1002b91d9d3b5283107239b5d0fad042abdf6d4c6e77c29a942b1584d5",
-"problems/batch/Mock_14/2/12.in": "414c94ceee0c8285206872cdae012ebc0c3ad9a84de00bc5ae1fdd7c8de30abe",
-"problems/batch/Mock_14/2/12.out": "d4569f6580e7dbcfcca842fae65359654fd5070f5673308de62f9e3cd56b810b",
-"problems/batch/Mock_14/2/13.in": "0ac0c7ea648a606d52eafd6b0ea63d96720612416a3456b040e969ad7226e664",
-"problems/batch/Mock_14/2/13.out": "57c46befd59148ccb1c14bcb5f01d0bf8a35cecb2220a265f1fecfd7d5b3e275",
-"problems/batch/Mock_14/2/14.in": "d4c350ecb7ea3bfef449735c316bd0a6a82de03f23987f0a872889bc9b35dc16",
-"problems/batch/Mock_14/2/14.out": "84728183fbd87e600abef6972140afcb8e0ac5a679a853f70232738323a53f4f",
-"problems/batch/Mock_14/2/15.in": "c2a6b17db25a825a30f21ae51cba0ddeef76b6b708ecda4f2f8b1d4232bf0eee",
-"problems/batch/Mock_14/2/15.out": "2abcbd93edab9f60ffb2465fa82a4dbfbb00ce9a050819f139c865f39dd42e02",
-"problems/batch/Mock_14/2/16.in": "7a6905af464a31a5c73305f7a8da6f049a8095d12c488cec3a665514f8967176",
-"problems/batch/Mock_14/2/16.out": "5d6579ce08df4a5c2f8a89843d0e6a503a26e82ba6adb193afd9073f6392dca8",
-"problems/batch/Mock_14/2/manifest.json": "31ddc4825ee2b535aa2babae8fcaa3d9e108b0d1f790d124f9550a7a0155d380",
+"problems/batch/Mock_14/2/11.in": "0d53b686e3ea91d2a7632290e7a3019c6309f3fa1c14b433f865f0e8d44d1b00",
+"problems/batch/Mock_14/2/11.out": "a72411364e41d639c000022cde1ddecd5fc4c59f79963d77e903d43afa4e8ba5",
+"problems/batch/Mock_14/2/12.in": "eed920c2bd6a61e423f2e8e97cdbd48417ae2c642c486e25def9337d4d2545ea",
+"problems/batch/Mock_14/2/12.out": "348b96431dbad0336b533cb870024bcfdaa73973b1e0a009b089056270f2f735",
+"problems/batch/Mock_14/2/13.in": "5f79d65067ad4ef5a69ab87752fc5a55c8129158c2b6323b7f32fb36b790e724",
+"problems/batch/Mock_14/2/13.out": "97d3aa50157cbbe745f992b4291586d90faca49dfd415ea6f838278ddf7e4a7c",
+"problems/batch/Mock_14/2/14.in": "893ad3cc1ae1d8e5a4b471027c83bf7ccf7473e23eed911bfc28bec54ed2c582",
+"problems/batch/Mock_14/2/14.out": "57407ad465731d02aaf3c42d85c4e20efda181e1ab132782ddc8998aa1240a53",
+"problems/batch/Mock_14/2/15.in": "1e949108a849ab370f4adb9e36f69d55947f9da7b6251d58dfe5302e350e54e5",
+"problems/batch/Mock_14/2/15.out": "17956ab2eaa46a18408e30c8ce42a2c9fdbb78c748f504f38c504632983def16",
+"problems/batch/Mock_14/2/16.in": "c861bb4da7369bc9adda4b69c96deca8550897acfd4c4068751c8042ab8be387",
+"problems/batch/Mock_14/2/16.out": "d19b88d3bd0b229da45e6ac842127422954e57c4991d1613db8a8ea062c7a54a",
+"problems/batch/Mock_14/2/manifest.json": "63299c10c5300ac2bff561693b37137dc55b33a3ea01a70e5db8889c4f800616",
 "problems/batch/Mock_14/3/01.in": "5c787f1839a2df9acb401a52ac763c68db652cd61dd26c7d827b55cd87bcbb79",
 "problems/batch/Mock_14/3/01.out": "37caee191fcaa2ed949f69a936731fdbb7b31774769644b020dbaee7e1ad49f3",
 "problems/batch/Mock_14/3/02.in": "af657f795609ec9560f84fa59cc51b7b9e2a7c639e4503fc5776a31df20a2d7d",
@@ -2953,16 +2949,12 @@
 "ff3f51dc6d131c1c6f7a656a28108d640b9d3cb8c722a62ee361b9fadc037c09",
 "student/.vscode/tasks.json"
 ],
-"Guide.pdf": [
-"ee612e7b540989cfe89464ef9dc221b6a94327cfb761ef6bed8ead366a05f4c0",
-"student/Guide.pdf"
-],
 "Mock_01/Makefile": [
 "e89e788784342899e89a78bbc48c57c3cb9dc875923d420dd0847a84e161c715",
 "student/set_files/Makefile"
 ],
 "Mock_01/Mock_01.pdf": [
-"fbbb43260feafed7699b775aa0505c4ed5d763e125858c52a5a90a0ae00e210a",
+"5855508ff87e39fea83bf1a712597195dd74cb844bd778fd42334aea9007155c",
 "student/Mock_01/Mock_01.pdf"
 ],
 "Mock_01/judge.bat": [
@@ -2974,7 +2966,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_02/Mock_02.pdf": [
-"8a1018c465ce1a184e2aaa8fc59febbc9fcecb567cb3322dd739439482d9d809",
+"92ab2f62799e1dee04e00780d9aa638a44e37ab7c65fd0e34ecd433ce9d295cb",
 "student/Mock_02/Mock_02.pdf"
 ],
 "Mock_02/judge.bat": [
@@ -2986,7 +2978,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_03/Mock_03.pdf": [
-"1b0f8c2e1333289f5a8792ad1e99289e085523180139aef1aea40746757e3051",
+"215045d04d66a2c68a77bc4e908bd82aa2bdd88e7381b3ca053eaa6ae4c38d8b",
 "student/Mock_03/Mock_03.pdf"
 ],
 "Mock_03/judge.bat": [
@@ -2998,7 +2990,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_04/Mock_04.pdf": [
-"5fed2e1ac220ef0391c5edc991506ec94cb25aef98602c2d6cb1a6773dcd735f",
+"87a82d4a918043544932f857c54921e5564d37a1c80ca541786b951aa4ab2b0b",
 "student/Mock_04/Mock_04.pdf"
 ],
 "Mock_04/judge.bat": [
@@ -3010,7 +3002,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_05/Mock_05.pdf": [
-"46c0216041e3cfb78ab9eb6ceaeac42edd6c2fb450fea44b09a48aeca1b55442",
+"501f9c43101174d0501784ff7b7166a0551da786db4428934a4587978d931c2a",
 "student/Mock_05/Mock_05.pdf"
 ],
 "Mock_05/judge.bat": [
@@ -3022,7 +3014,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_06/Mock_06.pdf": [
-"c3c2bab1b75b82cb0469ac5f3c31941a0692dfd9fb7a63d52c357c2856274b58",
+"ec0a5059f17c96307e863d5a6dff404f0ae136409e81e4a693f0d598973b0a5d",
 "student/Mock_06/Mock_06.pdf"
 ],
 "Mock_06/judge.bat": [
@@ -3034,7 +3026,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_07/Mock_07.pdf": [
-"bc021c2072a1b7777982c8e8af18299bf3642d377345d57c81f75d39a28baff5",
+"4e86f90d9e883cc76a308c48ad0d035679eb66b99cffb776fe1e24100e607bbd",
 "student/Mock_07/Mock_07.pdf"
 ],
 "Mock_07/judge.bat": [
@@ -3046,7 +3038,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_08/Mock_08.pdf": [
-"cd1170ab0428f6dd55b8aeab1a801236161de9ea78bb74fa2a2793944fe68449",
+"2c2394c9c1ee9f14378a2d21fcf4fc923284a388de46b933dc394457e4b4de01",
 "student/Mock_08/Mock_08.pdf"
 ],
 "Mock_08/judge.bat": [
@@ -3058,7 +3050,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_09/Mock_09.pdf": [
-"85d8eb096dfb083bfa6aec7a55ffbe3698aa417744ed142b4249f4828d571394",
+"26ff42c7da26e21733088be200a216e991dc6670dab88632e5711fb363a17891",
 "student/Mock_09/Mock_09.pdf"
 ],
 "Mock_09/judge.bat": [
@@ -3070,7 +3062,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_10/Mock_10.pdf": [
-"4874290bd6a9d9bed8e695af0855ea7737c90d5fb229fcf559faff18cebd564f",
+"8e0260808aae5ff3e1c1060bee84ea3987ec687cffc102b0b01963f4618245de",
 "student/Mock_10/Mock_10.pdf"
 ],
 "Mock_10/judge.bat": [
@@ -3082,7 +3074,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_11/Mock_11.pdf": [
-"789fb575877517e264cf0d9c90453ae53ad0aec52b451c554c884cc3282a9560",
+"836ffb37b57bf256f89f8a44d76a03aef5ac65772765ff7b11b6766265127f99",
 "student/Mock_11/Mock_11.pdf"
 ],
 "Mock_11/judge.bat": [
@@ -3094,7 +3086,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_12/Mock_12.pdf": [
-"215bdbee0521c2edcf1c1612ce7d7d2d51a1e376943a2b0430e98ceda2dc6cc8",
+"cbc03283432e045afea9fb3514b617fb630ae8fac4f129c1e9521cb005ed2c65",
 "student/Mock_12/Mock_12.pdf"
 ],
 "Mock_12/judge.bat": [
@@ -3106,7 +3098,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_13/Mock_13.pdf": [
-"a6b7f0ef92ec6e52fbbb26eab93e291730a5408ccc7c4587399aacc67b7e26a6",
+"85aee25195b74df273e72c2054775a9dcdb10392bc4d1ad9e9eaa54b0b64b028",
 "student/Mock_13/Mock_13.pdf"
 ],
 "Mock_13/judge.bat": [
@@ -3118,7 +3110,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_14/Mock_14.pdf": [
-"0ac018bd9ebe196b81a33fdb450392504e900d9deeb93ba2564b68e6e5b01414",
+"66d25a483c94af87c2d4a1b5b00db01a3d4320c34d2755ee765364de65d8d07f",
 "student/Mock_14/Mock_14.pdf"
 ],
 "Mock_14/judge.bat": [
@@ -3130,7 +3122,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_15/Mock_15.pdf": [
-"ff48a451f1eafc145d439319ea446036bfd42e2241d064cbfe0aec7265cab8c8",
+"1921dca7b6e669893ea5615fac1590af26eeb96a07312c7e7b902dd963e412b6",
 "student/Mock_15/Mock_15.pdf"
 ],
 "Mock_15/judge.bat": [
@@ -3138,7 +3130,7 @@
 "student/set_files/judge.bat"
 ],
 "README.txt": [
-"8441421cac91dc586bd0c1f4245a9907d7f35e7136b29714a9a79f479d538b0e",
+"b85a0eb02a7d8d3840c44bb245a0ca754dd021a7c3e90e9f32a6e3d0c771df5d",
 "student/README.txt"
 ]
 },
@@ -3156,11 +3148,11 @@
 },
 "bundles/Mock_02.zip": {
 "prefix": "problems/batch/Mock_02/",
-"sha256": "7758bb808031e8a324beefe84965c27a377a97e27cb4701020d12708d1993331"
+"sha256": "4636020261c6a637266d0fd078eb92f770acab464e8bef4c5826dbdd0c94f824"
 },
 "bundles/Mock_03.zip": {
 "prefix": "problems/batch/Mock_03/",
-"sha256": "9b2cdc7130d5bcf1163040820de73957c919d061c368341c4261a156eaba2a20"
+"sha256": "c279938503fddab20df949b2920f067d1aa36312de60d3b6d9c62954e1b46bc9"
 },
 "bundles/Mock_04.zip": {
 "prefix": "problems/batch/Mock_04/",
@@ -3192,7 +3184,7 @@
 },
 "bundles/Mock_11.zip": {
 "prefix": "problems/batch/Mock_11/",
-"sha256": "49b3817469f040e5692d3dc934eb9997c2a767aadfc84457c0d00071587ae9de"
+"sha256": "b1526c490ecb78b072f3af9db5cd24092c796090b5ccac551cc4a698d490d747"
 },
 "bundles/Mock_12.zip": {
 "prefix": "problems/batch/Mock_12/",
@@ -3204,7 +3196,7 @@
 },
 "bundles/Mock_14.zip": {
 "prefix": "problems/batch/Mock_14/",
-"sha256": "48df767590d98852b39e4b3fe30d33f7c7ec150ebe8b365b39234d69ec97dc9f"
+"sha256": "bf12299b0bdf660bdca248c9f9ce4b2f450266d6e6c64a051ea586b081da9c0e"
 },
 "bundles/Mock_15.zip": {
 "prefix": "problems/batch/Mock_15/",
@@ -3574,7 +3566,7 @@
 ]
 },
 "files": {
-"CHANGELOG.txt": "fde10d34cb8201b9c21354d557222d30ec292aec69546cfafbc8e0bfef4d6545",
+"CHANGELOG.txt": "15de2d0d3e424e735d30a4f533f9b238b9e2840e701d497c652756a37555cb39",
 "README.txt": "93a16eee49326158d254b2c58b1ce52499141b8d40179fe18e20cdc9fb4ab8e4",
 "include/bits/stdc++.h": "1545f1f4b55b3acb866effca73203f3a9131773f147331cbf4e983ebf36d6cc9",
 "judge.cmd": "84038f11038804a85edc6df3e3c64f10a72891fad6b98ac7a7ae08e358ed7f44",
@@ -3869,11 +3861,7 @@
 "problems/batch/Mock_02/3/16.out": "2fdd81494ea35cfab09729790fefb03457dd6f9194c8a71f30a1cf4dd1ef3a6b",
 "problems/batch/Mock_02/3/17.in": "7dd9fcb26c1e91f70bf5c2a63daa99219153533f7b3919a9e89efce58a82c1e5",
 "problems/batch/Mock_02/3/17.out": "10d5a69081e0e1eddc37804fc6efa4e82ef7c7192fb17f4cc920138a014bcd57",
-"problems/batch/Mock_02/3/18.in": "90a75fdf7818a712c5ab9529efcc19166086c0684e6cbd6e147aa2f2e5a1fd6d",
-"problems/batch/Mock_02/3/18.out": "c7709e7bf3e3089b4bb52fce2bb03c8c7a03b51ab19fe9ec96dd596ce706d456",
-"problems/batch/Mock_02/3/19.in": "dab352fc4536b7028f9e043efc88ceeac1868d6a0c451fc735b75df082becf40",
-"problems/batch/Mock_02/3/19.out": "1cfbbf0195dff38b92206e31b0853bfc3e651b2a8e3e482cd163c03f734a447c",
-"problems/batch/Mock_02/3/manifest.json": "eb185c6a036a2166cc3d5210c22149d930a79099046f5c8496ae86c31533f0c1",
+"problems/batch/Mock_02/3/manifest.json": "2af6fd4c5b5d84b9a09bc5a82e77a9099f0bf1092e1680d12aca29142e77cc59",
 "problems/batch/Mock_02/4/01.in": "07ba20dc7ebc33d20d56a483bdc95f77e5b3d32dfbe44922f1fbcbb8c8a8c7ee",
 "problems/batch/Mock_02/4/01.out": "020f0fee58f0f2665dead134d1c6980afd984218bf9914e699c8b5a8798553fa",
 "problems/batch/Mock_02/4/02.in": "956ccf74ec3cb18de1f084aab828538b0fb698d1d7f9e4c6cb52ec82b0a5c94f",
@@ -4060,33 +4048,33 @@
 "problems/batch/Mock_03/4/02.out": "e9215f1a3b2d580870b055ada71799bfbbd77ce309a81ed22ff4ecc598620c8c",
 "problems/batch/Mock_03/4/03.in": "1e4d6aed01c3e2bc1aab46783c36a3bfa8730ce54615009dd6182c555efc69b7",
 "problems/batch/Mock_03/4/03.out": "884fa31e6661388c13e88eb1f26063442ec0a91dd770321d3d359e63786ff091",
-"problems/batch/Mock_03/4/04.in": "3e15a095ac830cac6d30c8d558e3d88290f3612df3a6513ba3063e617c7aef70",
-"problems/batch/Mock_03/4/04.out": "8e79290b76e99bee81c299098db46984fb1616f6b70aff6e7a6cc0f392bd852d",
-"problems/batch/Mock_03/4/05.in": "f46faec079ab6f567f60a877a5e0eb39d1e47528ce3ef1c5c2869f0526c6f812",
-"problems/batch/Mock_03/4/05.out": "f9386159e6d2b93fef21d49eb00c39a6522c06cc5c77df4676dbc7bca458f945",
+"problems/batch/Mock_03/4/04.in": "2fd0828f49391aba94db5184fa23bcdffc82ce72d9ea498a6f8f4b5a129c8bbd",
+"problems/batch/Mock_03/4/04.out": "a8c0e909d9ac0e643d1b942c285453837dfd77636a51a9a907890f369545d67d",
+"problems/batch/Mock_03/4/05.in": "aa9e9c0e72908f7eedec178f8eea62b474621899cb46755b752ee62d388e02f0",
+"problems/batch/Mock_03/4/05.out": "478409702387ffe944447bf7ae17a5b5290aad8ab27a02d19653b4a050b51b10",
 "problems/batch/Mock_03/4/06.in": "568fea4d56834e880871ffe03b557393a2f041b65301ec0300d5b49b3900d2a4",
 "problems/batch/Mock_03/4/06.out": "f1c6214c74c6eb4244727e90fbc3a950e7c18ffc7b75e8d56c222c50b4f22efc",
 "problems/batch/Mock_03/4/07.in": "3ac3d469731c9aaec1b474368dd6f759e95ec4f3013e4246e51d06308068eabd",
 "problems/batch/Mock_03/4/07.out": "54c816e4152b20262171ddd8b39620184939b352fb6c13d28ef56db669241ef0",
 "problems/batch/Mock_03/4/08.in": "163b55fc4223cc09e8d3b6b5bdd8c3651e1a9f5d52c8949d70b6c754962193e2",
 "problems/batch/Mock_03/4/08.out": "cf5c86a500338a0e541c54249518936f18f8693bd1deab95c926470d4849b6a3",
-"problems/batch/Mock_03/4/09.in": "2a4b598c6478c60cc3b95a24934fb9368218be7a34cfb6f4ccbaf643124813ec",
-"problems/batch/Mock_03/4/09.out": "3845ffd4d2a5654c42ead1d20c30b2e563f68d5b56da305b4ad68adfd8e47109",
-"problems/batch/Mock_03/4/10.in": "d85b04bea75e8a4a133b49272f8b58a872db19293de74a940a336565f166467d",
-"problems/batch/Mock_03/4/10.out": "4c27e498c4b753fa962ca146a4afbb04aeeabffb7d14554e97b2e0b69256373e",
-"problems/batch/Mock_03/4/11.in": "2149fe64d2392338b0636464572cd8b1174d4174c7d843d768d44c107a00c3b2",
-"problems/batch/Mock_03/4/11.out": "d4281089064d280d28401bbaba8d5ede64ab19efaaa012da386f1a3ea8b2ee93",
-"problems/batch/Mock_03/4/12.in": "6cbfc9db13556795c17957b8b02b737be8f7e0ec7c0101a7b396a2b4c0c86486",
-"problems/batch/Mock_03/4/12.out": "edc35590a1897c7d6823d8107833e09ddd3045d84e9323fbe09a7a02b0bac335",
-"problems/batch/Mock_03/4/13.in": "5f1ee902f351bc22fe8cfa3dbabf7873abd190298c6e03a2bdd782efc03fea9f",
-"problems/batch/Mock_03/4/13.out": "bb9ce8ae4eb4141fd63491407b61ca05f1467eabbb1d81d292c4f169a78637bc",
-"problems/batch/Mock_03/4/14.in": "f4c18377eb5b883d807db2799d418db9c3c5157bae5fe3e0061d03c75aed74e4",
-"problems/batch/Mock_03/4/14.out": "da4bcd9009ddf06979ad4f4056113f97f0e728c644694862aae64a5684328772",
-"problems/batch/Mock_03/4/15.in": "847ec96197860efaf321135f03478d0e8d4f0eaf8b9757803deee226514e3b71",
-"problems/batch/Mock_03/4/15.out": "19ec52c6a6adba1ce9feb2ee3e5d71806ccc8d180fc04c102f2086fa818549c9",
-"problems/batch/Mock_03/4/16.in": "a0e8d1e5d9d7591466056317d28a80016e7b8b8f788f919905be12a10e15bcf9",
-"problems/batch/Mock_03/4/16.out": "7f4d33179620224f7199dcf4430a7d063a9cd0f0d6ae495c3512f59067be75cc",
-"problems/batch/Mock_03/4/manifest.json": "04610af4fe7c8c5ad0f6e625b356ea6feb75ac9403aed6455ef09a56053529ff",
+"problems/batch/Mock_03/4/09.in": "38c432a0a691d27ca8b304fe17a6babea02221ffdffadf88cfe506341ccca366",
+"problems/batch/Mock_03/4/09.out": "29840db6a9b7e97e527b74b0bd3322e632f971e91cc3a6f08d7a9afd2b99437b",
+"problems/batch/Mock_03/4/10.in": "5359c4cd9e07b80710b8091088885977be78ab93828365d3c5137fc42bec95ab",
+"problems/batch/Mock_03/4/10.out": "74ef38e94de3e586fbd775f66662c8bb4607b2c9448d23b45584407ff811c18e",
+"problems/batch/Mock_03/4/11.in": "d55522622ba878f59bf8db33920bb12ecac705fd42a381778510dfd26c816fdd",
+"problems/batch/Mock_03/4/11.out": "d5ef7195d2ef3e39990e778b042e6bbcca477ebcb62e3af1b534a60610be3c58",
+"problems/batch/Mock_03/4/12.in": "b4e361e23c3b5bfd37bc439f0761662475156c1a4005e14687c63b9747b35f20",
+"problems/batch/Mock_03/4/12.out": "2777340ff13f979b853e4b0a7e3ef85f43bb6472de6d4ec1c5be44e4ba387d40",
+"problems/batch/Mock_03/4/13.in": "6932fb934179426131f846eb184b776d0925a92b1062f46d2909413730d8f5d8",
+"problems/batch/Mock_03/4/13.out": "c040df58a3ae019d58f474ab5eddaaf2a6479642cf0e216ff5766a85a360d04a",
+"problems/batch/Mock_03/4/14.in": "1d816ea21c28092b15b9b853995d978cf3c29c02b1e417dc50f5a9ba9db275f1",
+"problems/batch/Mock_03/4/14.out": "346ed190c5a64dec425e069c5a74e92e14c4e2571d27811abf0f4c1d3a88e682",
+"problems/batch/Mock_03/4/15.in": "94fa598d56e679c2b0bc6e940484229f0a4860ef023d73fb849e6ae2c7d1e24f",
+"problems/batch/Mock_03/4/15.out": "376d61f250ffcb154986f71afc8887cfea80076dcae7ee482f6b632b8fb9ce94",
+"problems/batch/Mock_03/4/16.in": "8714e876574213120bbb6fda3b6aa518f665de74327ed8f3b5c2257f0c45c8d6",
+"problems/batch/Mock_03/4/16.out": "4db0828c1c71df62ba58d6fcb37763e39d04b7ba78413341b3e020074d15bc4d",
+"problems/batch/Mock_03/4/manifest.json": "3ca82f1b96ca14e80340856b283c2d0f202466a3af110a5af367151ed1e0566e",
 "problems/batch/Mock_03/5/01.in": "496c8328d56915bd7e1fa82c9d52673e0fa864f69e357f54e08590f34219478d",
 "problems/batch/Mock_03/5/01.out": "1966318cac5e9d01549cbb1b0eb9983260fe4ac461df74d27319f8a534509f22",
 "problems/batch/Mock_03/5/02.in": "467be897ac3167fcb0838d9bf8c86a116bf56cb346b814762bea9180992e4b6e",
@@ -5631,27 +5619,27 @@
 "problems/batch/Mock_11/5/03.out": "32fb973e03a6c4c9d07513d18563930d950e842abcce005ed7efdae4d332793a",
 "problems/batch/Mock_11/5/04.in": "bd513a1a70c51892fe971e6c69669ec07ecc36b9368bc6402043b9c5c47b585c",
 "problems/batch/Mock_11/5/04.out": "2818a6ec4acc0717578d5ba23a136bc91e2ba9d4fe5e6e5c1d658c3aea9b3432",
-"problems/batch/Mock_11/5/05.in": "18025dbfff6f9e4983be31037d8d22798bb8e797c42de4396e96325807b86dde",
-"problems/batch/Mock_11/5/05.out": "5629aa37001bcd475cc161f7748f933e3e292411168b3edfd28ad96c202aeec1",
+"problems/batch/Mock_11/5/05.in": "c52515be818bda28cc3cec6701e341d6b55bf356bc9751a6a93c0d8acf185e13",
+"problems/batch/Mock_11/5/05.out": "99819e3b4e9cdd1471cded07d3cf0202eb5a2f442e9bbd13c3250728fc206aaa",
 "problems/batch/Mock_11/5/06.in": "b872897bc8f1a199342103ec5ad083fdd9faf15e494cf20fad0bbf82d30c704a",
 "problems/batch/Mock_11/5/06.out": "18871e870240971b66566bd4fdf04ec447523c4f3014b3214bc66e08deb68075",
-"problems/batch/Mock_11/5/07.in": "b78ea7767055744339617d44c17b2b2540538d491dcfc0441ed68d0e91c9c561",
-"problems/batch/Mock_11/5/07.out": "67cdb76cd4ce112d0a6a5ae81939be976b12a80fcedbcb12013ef8076f1302a5",
-"problems/batch/Mock_11/5/08.in": "c40793497916781a2bcd2437ae0d0176a242905d93853ae30f84d93c10d3ceb8",
-"problems/batch/Mock_11/5/08.out": "bbe17f756cd1e7b58969baa160d238ffc987ceb40e8ddc90760d3029927635d5",
-"problems/batch/Mock_11/5/09.in": "7942c082b109a8bd6767193310182fd6f0ccb3e20c617a7d40fc8d914e23ca1f",
-"problems/batch/Mock_11/5/09.out": "cd9cffcd0eb3238c4c1a0011ff1743fd306cd5b0167ef97979d37f2aaf310df0",
-"problems/batch/Mock_11/5/10.in": "70a88d215a1e456922772464cdb06f6aec705d024f53351b9a10ce27e2313968",
-"problems/batch/Mock_11/5/10.out": "75fa9bdcc13ef64c32cd78105444ac87d40437ec4377144994e2da98325f3be2",
+"problems/batch/Mock_11/5/07.in": "87785ce0d6a89a09505cdfae0bb0a3bee58dc383075afc238a883591313563ad",
+"problems/batch/Mock_11/5/07.out": "16ddf178653564ec530f1aed15958d9f4deda39426b2227b14e8005d74a730b5",
+"problems/batch/Mock_11/5/08.in": "a08c2e00b6e23a16dc2a46d690a79e57a7094cf1a1365d610dccf2f64afabd8b",
+"problems/batch/Mock_11/5/08.out": "ae8c1e4a3a1f79881780eb6959a47646858b0b208dc7a45e1c63f7c0a66dbe43",
+"problems/batch/Mock_11/5/09.in": "94e884fc76497cdeff1ac833f0bb250e0bb4d83bded13a49d7cf577a40bd1f2d",
+"problems/batch/Mock_11/5/09.out": "2d9863dbcad0b1f527ac745be092a97d269f8c1917aea76d80ffb610ddd15399",
+"problems/batch/Mock_11/5/10.in": "f830b27e6f2a26953eb1f5ab22fcf9a4061b32b67be27061436b5200e113a793",
+"problems/batch/Mock_11/5/10.out": "437c3b6300a85b7f8834034fc9fa9584c897056af0b7ce0be8d25110bdbba429",
 "problems/batch/Mock_11/5/11.in": "57565a060fa3d999073b7c461586a018e01d85916742db4f19aa7df99f736e8f",
 "problems/batch/Mock_11/5/11.out": "faa1ca0815e5637eb07bb6386c0f1892084bed2d5c91a7581b2b81bfcaeb6c59",
-"problems/batch/Mock_11/5/12.in": "c73f104a8fb85471e7b964d407de19972ea7d353cdc6909e6c7906f9d2716661",
-"problems/batch/Mock_11/5/12.out": "8080af113ecac8266d9e1199eabdb2b031bd5c2d628bf992429815fcdf7718ea",
-"problems/batch/Mock_11/5/13.in": "1626931db57e5a384f423ce5165e1c3d3cb78eac591b6611c1ac248f78a64f33",
-"problems/batch/Mock_11/5/13.out": "704c9159181738e81b80dd7506ff8551257ab632d0bc62079864aa3ed980958b",
-"problems/batch/Mock_11/5/14.in": "84f25109ce9d0f69ad6fbb2bef61f689a1b3892af992a4e58e61bf6f2f5a1669",
-"problems/batch/Mock_11/5/14.out": "708d862d99e34e24f5bb7e24d4221ddd5ca584648d5cfec747dfb1b23f2b3303",
-"problems/batch/Mock_11/5/manifest.json": "12fc5b1dd7391033a33221ee12c95df4d2738a06eebb259fa040562df09284fd",
+"problems/batch/Mock_11/5/12.in": "4add2ecccd8217a274912e39a9616c682755f9758d851d83ed0f18730d93bb47",
+"problems/batch/Mock_11/5/12.out": "9caecdfbcec5e6d187a03c9bc79b6e7cd6566fa084b3325a7da2e813c850732c",
+"problems/batch/Mock_11/5/13.in": "f544c2be723e42be4270e91b7099cb4223de4cc2075e1d9a5d46959f2da5b175",
+"problems/batch/Mock_11/5/13.out": "52ed9376cf57027708f5b15d1c4b3182cff779876d2315126b94ef562c79e75c",
+"problems/batch/Mock_11/5/14.in": "0d4509f32940bf2858e843a864ae411cf49d4b136e38f84cc81afbf1c37185b9",
+"problems/batch/Mock_11/5/14.out": "2671051aa19fcf5f014415edb271ed1a9c9f433e01355e91dac25637e2aa7aad",
+"problems/batch/Mock_11/5/manifest.json": "32d99a4597d0d49fbbe0f38465b65c7f3c7106021358c427b37b106cc6ef5ce0",
 "problems/batch/Mock_11/6/01.in": "93da9dd1b24c034d91cb9480257eefbd96a5eca96fee438eb08b5d4c63241a81",
 "problems/batch/Mock_11/6/01.out": "46ceb76c6f01c358320417976553d3b22159d0dfb076c2337efd614c06ce08e5",
 "problems/batch/Mock_11/6/02.in": "c6983789b63905d26103c9b593940dc2331a780e42a7681cd7395e45ba4d12d5",
@@ -6094,33 +6082,33 @@
 "problems/batch/Mock_14/2/02.out": "753f2a841d269f2c1c03e76fe9f0dcfbc6a1cc51080f63620225fd26c8d07b8d",
 "problems/batch/Mock_14/2/03.in": "aa4f0609ca441421b22dcaf50c82b10b433b5a6de47bbeefe62cb99539ea20e0",
 "problems/batch/Mock_14/2/03.out": "c8ab6494c376d198e4eeb7a6f3b00b61e958cd350da7302de0450e173af99fa3",
-"problems/batch/Mock_14/2/04.in": "fc7913e105b1e3865a31f0ae7b9ac2b4ac7b4e5975393fdcf10678a92793f3ac",
-"problems/batch/Mock_14/2/04.out": "ec02c12c4033e903e38d1dfc975072ad7174783b4ee85a47973a1cb80054e6ce",
-"problems/batch/Mock_14/2/05.in": "0f4c84c7085eba727a5756eb385086fbab74fd5a1a9ea1a842b467f3690faf71",
-"problems/batch/Mock_14/2/05.out": "9665efbb06a18d459a83e0f3ccd3b2813e0fa1c8dea56dffe3b9904a7d9232b7",
-"problems/batch/Mock_14/2/06.in": "cda986071b0d69b15397fc34489a8623d4070d30f192747758a5e59e743830eb",
-"problems/batch/Mock_14/2/06.out": "38efba2adce14b1467fa7e49c6d91c95e7a7fa1d55bf36d6c8cf75c73aa04217",
+"problems/batch/Mock_14/2/04.in": "da012e8f971cae956be479292963fe7af0f10cea5082519ea9c3534b1924dbb3",
+"problems/batch/Mock_14/2/04.out": "a254546fae41d9501a996799f3b6ce76070f8f422312ccc749d1230d532b9bf9",
+"problems/batch/Mock_14/2/05.in": "72c4b06042c3504c705489debc313f999045f772bd64cd0d5f757610e99121c7",
+"problems/batch/Mock_14/2/05.out": "03f01225a0fcae5264b103845305db755f47d85a9d036f081d98862d4a955967",
+"problems/batch/Mock_14/2/06.in": "fbd1479f615f746a5c5d98f60e35ede195a603b93cb0838442a3ad2f9dd4bd75",
+"problems/batch/Mock_14/2/06.out": "7b37512815a258dc507ff37a3deeae893131657ebcb835b8faf8dc252b3c23d7",
 "problems/batch/Mock_14/2/07.in": "422e8dee00e9f08a04fbb376cad6fb59f0852e7af0031a35a5e821614baa71a9",
 "problems/batch/Mock_14/2/07.out": "6a33a504c8d16194914401f4f46532de96e1b63119fc5981341c6b65c6c27096",
-"problems/batch/Mock_14/2/08.in": "dc8973016c78f3be64a51d5a22eb95d98c04b21237fcceaf2332312221a440d8",
-"problems/batch/Mock_14/2/08.out": "122cc12f666f8f87fb69f6aa5584748d37f428c41418162fcc5c31597190ae6e",
+"problems/batch/Mock_14/2/08.in": "ac8ee0bfbe85c48cea1b37eadffd9ae53f28a66a65e599820b1f11f5f14e17b9",
+"problems/batch/Mock_14/2/08.out": "cdaafbb11c9e18e6545d8da68ae39b786dde906b5625dc040c612718fa2c6e37",
 "problems/batch/Mock_14/2/09.in": "2620268685bb4f147b3699fec14f251e5f3d8909af3865674c68c714564da68c",
 "problems/batch/Mock_14/2/09.out": "3d39f1cf5fcc01ee4e30355fb7601b0cfbf94e4f2d7e60b732cd88c4eb8b09a7",
 "problems/batch/Mock_14/2/10.in": "0763249b0575376292123a541e5a38cbc65a27146d5c2efcfa8279e15cd8ae68",
 "problems/batch/Mock_14/2/10.out": "3312dc672a2cbe76be62ffe9f3a116bc0419233937e57e1d8a107572e8f11e95",
-"problems/batch/Mock_14/2/11.in": "80407e05ea8841554e861ed4b4e2fd55b890fec8178fd92842ee6e3502863948",
-"problems/batch/Mock_14/2/11.out": "bf7d6e1002b91d9d3b5283107239b5d0fad042abdf6d4c6e77c29a942b1584d5",
-"problems/batch/Mock_14/2/12.in": "414c94ceee0c8285206872cdae012ebc0c3ad9a84de00bc5ae1fdd7c8de30abe",
-"problems/batch/Mock_14/2/12.out": "d4569f6580e7dbcfcca842fae65359654fd5070f5673308de62f9e3cd56b810b",
-"problems/batch/Mock_14/2/13.in": "0ac0c7ea648a606d52eafd6b0ea63d96720612416a3456b040e969ad7226e664",
-"problems/batch/Mock_14/2/13.out": "57c46befd59148ccb1c14bcb5f01d0bf8a35cecb2220a265f1fecfd7d5b3e275",
-"problems/batch/Mock_14/2/14.in": "d4c350ecb7ea3bfef449735c316bd0a6a82de03f23987f0a872889bc9b35dc16",
-"problems/batch/Mock_14/2/14.out": "84728183fbd87e600abef6972140afcb8e0ac5a679a853f70232738323a53f4f",
-"problems/batch/Mock_14/2/15.in": "c2a6b17db25a825a30f21ae51cba0ddeef76b6b708ecda4f2f8b1d4232bf0eee",
-"problems/batch/Mock_14/2/15.out": "2abcbd93edab9f60ffb2465fa82a4dbfbb00ce9a050819f139c865f39dd42e02",
-"problems/batch/Mock_14/2/16.in": "7a6905af464a31a5c73305f7a8da6f049a8095d12c488cec3a665514f8967176",
-"problems/batch/Mock_14/2/16.out": "5d6579ce08df4a5c2f8a89843d0e6a503a26e82ba6adb193afd9073f6392dca8",
-"problems/batch/Mock_14/2/manifest.json": "31ddc4825ee2b535aa2babae8fcaa3d9e108b0d1f790d124f9550a7a0155d380",
+"problems/batch/Mock_14/2/11.in": "0d53b686e3ea91d2a7632290e7a3019c6309f3fa1c14b433f865f0e8d44d1b00",
+"problems/batch/Mock_14/2/11.out": "a72411364e41d639c000022cde1ddecd5fc4c59f79963d77e903d43afa4e8ba5",
+"problems/batch/Mock_14/2/12.in": "eed920c2bd6a61e423f2e8e97cdbd48417ae2c642c486e25def9337d4d2545ea",
+"problems/batch/Mock_14/2/12.out": "348b96431dbad0336b533cb870024bcfdaa73973b1e0a009b089056270f2f735",
+"problems/batch/Mock_14/2/13.in": "5f79d65067ad4ef5a69ab87752fc5a55c8129158c2b6323b7f32fb36b790e724",
+"problems/batch/Mock_14/2/13.out": "97d3aa50157cbbe745f992b4291586d90faca49dfd415ea6f838278ddf7e4a7c",
+"problems/batch/Mock_14/2/14.in": "893ad3cc1ae1d8e5a4b471027c83bf7ccf7473e23eed911bfc28bec54ed2c582",
+"problems/batch/Mock_14/2/14.out": "57407ad465731d02aaf3c42d85c4e20efda181e1ab132782ddc8998aa1240a53",
+"problems/batch/Mock_14/2/15.in": "1e949108a849ab370f4adb9e36f69d55947f9da7b6251d58dfe5302e350e54e5",
+"problems/batch/Mock_14/2/15.out": "17956ab2eaa46a18408e30c8ce42a2c9fdbb78c748f504f38c504632983def16",
+"problems/batch/Mock_14/2/16.in": "c861bb4da7369bc9adda4b69c96deca8550897acfd4c4068751c8042ab8be387",
+"problems/batch/Mock_14/2/16.out": "d19b88d3bd0b229da45e6ac842127422954e57c4991d1613db8a8ea062c7a54a",
+"problems/batch/Mock_14/2/manifest.json": "63299c10c5300ac2bff561693b37137dc55b33a3ea01a70e5db8889c4f800616",
 "problems/batch/Mock_14/3/01.in": "5c787f1839a2df9acb401a52ac763c68db652cd61dd26c7d827b55cd87bcbb79",
 "problems/batch/Mock_14/3/01.out": "37caee191fcaa2ed949f69a936731fdbb7b31774769644b020dbaee7e1ad49f3",
 "problems/batch/Mock_14/3/02.in": "af657f795609ec9560f84fa59cc51b7b9e2a7c639e4503fc5776a31df20a2d7d",
@@ -6454,10 +6442,6 @@
 "ff3f51dc6d131c1c6f7a656a28108d640b9d3cb8c722a62ee361b9fadc037c09",
 "student/.vscode/tasks.json"
 ],
-"Guide.pdf": [
-"ee612e7b540989cfe89464ef9dc221b6a94327cfb761ef6bed8ead366a05f4c0",
-"student/Guide.pdf"
-],
 "Mock_01/1/1_Counting_Digits.pdf": [
 "59e1c0d155ec6e879fb1fb0f605a00abf94b48c46fc8cb0c571c64601a4a9d94",
 "student/Mock_01/1/1_Counting_Digits.pdf"
@@ -6487,7 +6471,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_01/Mock_01.pdf": [
-"fbbb43260feafed7699b775aa0505c4ed5d763e125858c52a5a90a0ae00e210a",
+"5855508ff87e39fea83bf1a712597195dd74cb844bd778fd42334aea9007155c",
 "student/Mock_01/Mock_01.pdf"
 ],
 "Mock_01/judge.bat": [
@@ -6503,7 +6487,7 @@
 "student/Mock_02/2/2_Dice_Faces.pdf"
 ],
 "Mock_02/3/3_Score_Statistics.pdf": [
-"95b77e282ef6ac83e7af00cbdcfe54ffe8acf37dbcb916ded77ef75c307b7c9c",
+"54437e5bfae36d2810baacf7ddfe8b5bd7feb5dbe1ef65752235d7eeb73cfc7e",
 "student/Mock_02/3/3_Score_Statistics.pdf"
 ],
 "Mock_02/4/4_Twos_Complement.pdf": [
@@ -6523,7 +6507,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_02/Mock_02.pdf": [
-"8a1018c465ce1a184e2aaa8fc59febbc9fcecb567cb3322dd739439482d9d809",
+"92ab2f62799e1dee04e00780d9aa638a44e37ab7c65fd0e34ecd433ce9d295cb",
 "student/Mock_02/Mock_02.pdf"
 ],
 "Mock_02/judge.bat": [
@@ -6543,7 +6527,7 @@
 "student/Mock_03/3/3_Train_Cars.pdf"
 ],
 "Mock_03/4/4_Balanced_Ternary.pdf": [
-"27be9538c56b9b261f62776a6d05d37e736d9fee5083270c90e2d98e02bc41fa",
+"584737fc71ce02fc1a8cb6b16280dec7bac2d8b58dab1abf5bde2423c81dc1f8",
 "student/Mock_03/4/4_Balanced_Ternary.pdf"
 ],
 "Mock_03/5/5_Trailing_Zeros_of_Factorials.pdf": [
@@ -6559,7 +6543,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_03/Mock_03.pdf": [
-"1b0f8c2e1333289f5a8792ad1e99289e085523180139aef1aea40746757e3051",
+"215045d04d66a2c68a77bc4e908bd82aa2bdd88e7381b3ca053eaa6ae4c38d8b",
 "student/Mock_03/Mock_03.pdf"
 ],
 "Mock_03/judge.bat": [
@@ -6595,7 +6579,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_04/Mock_04.pdf": [
-"5fed2e1ac220ef0391c5edc991506ec94cb25aef98602c2d6cb1a6773dcd735f",
+"87a82d4a918043544932f857c54921e5564d37a1c80ca541786b951aa4ab2b0b",
 "student/Mock_04/Mock_04.pdf"
 ],
 "Mock_04/judge.bat": [
@@ -6631,7 +6615,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_05/Mock_05.pdf": [
-"46c0216041e3cfb78ab9eb6ceaeac42edd6c2fb450fea44b09a48aeca1b55442",
+"501f9c43101174d0501784ff7b7166a0551da786db4428934a4587978d931c2a",
 "student/Mock_05/Mock_05.pdf"
 ],
 "Mock_05/judge.bat": [
@@ -6651,7 +6635,7 @@
 "student/Mock_06/3/3_Sort_Trace.pdf"
 ],
 "Mock_06/4/4_Discount_Receipt.pdf": [
-"2850484395f3701ddbf0670517868868dc1658e86fe08c06a8308c5b70bad02a",
+"7f69641ec9a4deb1f97012ed2aa0fc6c655de528d6d7a0205032a8c4a2ff3073",
 "student/Mock_06/4/4_Discount_Receipt.pdf"
 ],
 "Mock_06/5/5_Seating_Arrangements.pdf": [
@@ -6667,7 +6651,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_06/Mock_06.pdf": [
-"c3c2bab1b75b82cb0469ac5f3c31941a0692dfd9fb7a63d52c357c2856274b58",
+"ec0a5059f17c96307e863d5a6dff404f0ae136409e81e4a693f0d598973b0a5d",
 "student/Mock_06/Mock_06.pdf"
 ],
 "Mock_06/judge.bat": [
@@ -6703,7 +6687,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_07/Mock_07.pdf": [
-"bc021c2072a1b7777982c8e8af18299bf3642d377345d57c81f75d39a28baff5",
+"4e86f90d9e883cc76a308c48ad0d035679eb66b99cffb776fe1e24100e607bbd",
 "student/Mock_07/Mock_07.pdf"
 ],
 "Mock_07/judge.bat": [
@@ -6739,7 +6723,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_08/Mock_08.pdf": [
-"cd1170ab0428f6dd55b8aeab1a801236161de9ea78bb74fa2a2793944fe68449",
+"2c2394c9c1ee9f14378a2d21fcf4fc923284a388de46b933dc394457e4b4de01",
 "student/Mock_08/Mock_08.pdf"
 ],
 "Mock_08/judge.bat": [
@@ -6747,7 +6731,7 @@
 "student/set_files/judge.bat"
 ],
 "Mock_09/1/1_Symmetric_Matrix.pdf": [
-"df177cd5a3cc5729724df8fc7574ab5f1be00bcda4215ad4575237170928600c",
+"df204e0b61688f1a2e11f53268a9c2f359f35c76f7454705b587b3313ef61604",
 "student/Mock_09/1/1_Symmetric_Matrix.pdf"
 ],
 "Mock_09/2/2_Kaprekars_Routine.pdf": [
@@ -6759,7 +6743,7 @@
 "student/Mock_09/3/3_LookandSay.pdf"
 ],
 "Mock_09/4/4_Big_Fibonacci.pdf": [
-"157d1ffcd5dfcfd69b1e32c43c7678a0b3821d92f20d27ac6ca9bd614840d22c",
+"66a06e97704d115dc3a9aab670060f3956ec431983f8ab1f98bea7a56f65e7cd",
 "student/Mock_09/4/4_Big_Fibonacci.pdf"
 ],
 "Mock_09/5/5_2048_Game.pdf": [
@@ -6775,7 +6759,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_09/Mock_09.pdf": [
-"85d8eb096dfb083bfa6aec7a55ffbe3698aa417744ed142b4249f4828d571394",
+"26ff42c7da26e21733088be200a216e991dc6670dab88632e5711fb363a17891",
 "student/Mock_09/Mock_09.pdf"
 ],
 "Mock_09/judge.bat": [
@@ -6795,7 +6779,7 @@
 "student/Mock_10/3/3_Digital_Signal_Graph.pdf"
 ],
 "Mock_10/4/4_Digit_Power_Cycle.pdf": [
-"2696de5508a50bd03f3187bd3a813a60b5e435ac2f5adeb3087a4d87da3f1bdf",
+"6e6d44da63c10897436c9dc2077d73e3af5ce532b57801464b802a68adff59e0",
 "student/Mock_10/4/4_Digit_Power_Cycle.pdf"
 ],
 "Mock_10/5/5_Permutation_Rank.pdf": [
@@ -6811,7 +6795,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_10/Mock_10.pdf": [
-"4874290bd6a9d9bed8e695af0855ea7737c90d5fb229fcf559faff18cebd564f",
+"8e0260808aae5ff3e1c1060bee84ea3987ec687cffc102b0b01963f4618245de",
 "student/Mock_10/Mock_10.pdf"
 ],
 "Mock_10/judge.bat": [
@@ -6835,7 +6819,7 @@
 "student/Mock_11/4/4_Triangles_from_Points.pdf"
 ],
 "Mock_11/5/5_Thai_Number_Words.pdf": [
-"709f48d44a0a3099e202a59aca75f8bba7f553069cbb61bc691435de6c563c27",
+"2938249019cc862b609add32bc83cab283292896bda5d626ed727422385967e1",
 "student/Mock_11/5/5_Thai_Number_Words.pdf"
 ],
 "Mock_11/6/6_Othello.pdf": [
@@ -6847,7 +6831,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_11/Mock_11.pdf": [
-"789fb575877517e264cf0d9c90453ae53ad0aec52b451c554c884cc3282a9560",
+"836ffb37b57bf256f89f8a44d76a03aef5ac65772765ff7b11b6766265127f99",
 "student/Mock_11/Mock_11.pdf"
 ],
 "Mock_11/judge.bat": [
@@ -6871,7 +6855,7 @@
 "student/Mock_12/4/4_Paint_Bucket.pdf"
 ],
 "Mock_12/5/5_Knights_and_Knaves.pdf": [
-"c708801381c1afbe42f3425541dad58f48712bb0796e354add7f4b0c9b59a6b5",
+"86b96a790733a6470d69e60a4bf83ce05eac68953481e3049864b1222d0f2ef7",
 "student/Mock_12/5/5_Knights_and_Knaves.pdf"
 ],
 "Mock_12/6/6_Diagonals_of_a_Polygon.pdf": [
@@ -6883,7 +6867,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_12/Mock_12.pdf": [
-"215bdbee0521c2edcf1c1612ce7d7d2d51a1e376943a2b0430e98ceda2dc6cc8",
+"cbc03283432e045afea9fb3514b617fb630ae8fac4f129c1e9521cb005ed2c65",
 "student/Mock_12/Mock_12.pdf"
 ],
 "Mock_12/judge.bat": [
@@ -6899,7 +6883,7 @@
 "student/Mock_13/2/2_Mothers_Day.pdf"
 ],
 "Mock_13/3/3_Set_Operations.pdf": [
-"3603b552dc4af1df1026bf2a5f674fa120fcdc3be479569c2002b30e7f327bd9",
+"5b90ee1ccfd0f5e1b882beb3fd6afbe1fabdb12b3323e530b166a40384860914",
 "student/Mock_13/3/3_Set_Operations.pdf"
 ],
 "Mock_13/4/4_Binary_Concatenation.pdf": [
@@ -6919,7 +6903,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_13/Mock_13.pdf": [
-"a6b7f0ef92ec6e52fbbb26eab93e291730a5408ccc7c4587399aacc67b7e26a6",
+"85aee25195b74df273e72c2054775a9dcdb10392bc4d1ad9e9eaa54b0b64b028",
 "student/Mock_13/Mock_13.pdf"
 ],
 "Mock_13/judge.bat": [
@@ -6931,7 +6915,7 @@
 "student/Mock_14/1/1_Almost_Anagram.pdf"
 ],
 "Mock_14/2/2_Base_Conversion.pdf": [
-"e8701b7aeb3d98058880ade278d794de0a4fe7367cd9abcfc9400f8155615504",
+"6cd52fe2f3c2d69b08adc8ad15f92a1e4c7375776f99f97beda20f80709a41b1",
 "student/Mock_14/2/2_Base_Conversion.pdf"
 ],
 "Mock_14/3/3_Prime_Factorization.pdf": [
@@ -6955,7 +6939,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_14/Mock_14.pdf": [
-"0ac018bd9ebe196b81a33fdb450392504e900d9deeb93ba2564b68e6e5b01414",
+"66d25a483c94af87c2d4a1b5b00db01a3d4320c34d2755ee765364de65d8d07f",
 "student/Mock_14/Mock_14.pdf"
 ],
 "Mock_14/judge.bat": [
@@ -6983,7 +6967,7 @@
 "student/Mock_15/5/5_Chain_Bombs.pdf"
 ],
 "Mock_15/6/6_Two_Lines.pdf": [
-"9796058020363641f7351a88dab8790b8efc75704fffb5a270fdca5658dfb579",
+"363235100e66589a15bf70dbb5d81e065e8e3209e7f60f489a10bdcfeb2864ee",
 "student/Mock_15/6/6_Two_Lines.pdf"
 ],
 "Mock_15/Makefile": [
@@ -6991,7 +6975,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_15/Mock_15.pdf": [
-"ff48a451f1eafc145d439319ea446036bfd42e2241d064cbfe0aec7265cab8c8",
+"1921dca7b6e669893ea5615fac1590af26eeb96a07312c7e7b902dd963e412b6",
 "student/Mock_15/Mock_15.pdf"
 ],
 "Mock_15/judge.bat": [
@@ -6999,7 +6983,7 @@
 "student/set_files/judge.bat"
 ],
 "README.txt": [
-"8441421cac91dc586bd0c1f4245a9907d7f35e7136b29714a9a79f479d538b0e",
+"b85a0eb02a7d8d3840c44bb245a0ca754dd021a7c3e90e9f32a6e3d0c771df5d",
 "student/README.txt"
 ]
 },
@@ -7580,10 +7564,6 @@
 ".vscode/settings.json": [
 "5d8743b2268dfb01fd096ff4678feb220284089f20509b099a153de1dbc948ed",
 "student/.vscode/settings.json"
-],
-"Guide.pdf": [
-"ee612e7b540989cfe89464ef9dc221b6a94327cfb761ef6bed8ead366a05f4c0",
-"student/Guide.pdf"
 ]
 },
 "sources": {

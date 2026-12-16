@@ -8,6 +8,7 @@ POSN Practice Judge - changes
      left the sets: your file of such a problem goes to Mock_KK/old/<n>_<Title>.cpp (KK, n = its old set and
      number); nothing is overwritten or deleted. make 1 ... make 6 / judge 1 ... judge 6 in a set folder.
      Each problem's test folder lists its tests (manifest.json), so old test files left there are not used.
+     Guide.pdf is no longer part of the package (it described the old 8-problem sets; a new guide will follow).
      Includes 3.0 (one folder per problem, below), which was never released on its own.
 3.0  (never released on its own; part of 3.1) One folder per problem: Mock_03/5/M03-5.cpp (your code) next to
      5_<Title>.pdf (that problem's statement alone); the whole set with its cover is still Mock_03/Mock_03.pdf. Set
