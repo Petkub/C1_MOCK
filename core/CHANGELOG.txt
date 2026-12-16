@@ -1,5 +1,8 @@
 POSN Practice Judge - changes
 
+3.1.1  Base Conversion (Mock_14/2): values up to 10^8 (was 10^9), so every way of solving it fits in int; new tests at
+       the new maximum. Guide.pdf is now a one-page notice: the old guide is out of date and a new one is coming
+       (your old copy is kept in Judge/.backup/_package/).
 3.1  New mock sets: 15 sets x 6 problems, 3 hours, 600 points (was 8 problems per set). Every statement is newly
      typeset (Mock_KK/Mock_KK.pdf and each problem's own PDF; the covers show only 6 problems, 3 hours, 600 points);
      some problems have easier limits (int only, no subtasks) and new tests; no levels (stars) any more. The 90
