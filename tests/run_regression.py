@@ -1450,6 +1450,8 @@ C2_SHARED = ("core/report.py", "tools/fake_report_server.py", "tests/report_test
 def test_reports():
     """The C2 report system (tests/report_tests.py, the same file in all four packages) on this package."""
     import report_tests
+    if not all(os.path.isdir(os.path.join(os.path.dirname(REPO), c2)) for c2 in ("C2_PRACTICE", "C2_MOCK")):
+        print("  ..    C2_PRACTICE / C2_MOCK are not next to this repo: shared files not compared (e.g. on CI)")
     for c2 in ("C2_PRACTICE", "C2_MOCK"):
         for rel in C2_SHARED:
             b = os.path.join(os.path.dirname(REPO), c2, rel)

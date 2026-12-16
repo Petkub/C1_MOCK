@@ -156,7 +156,7 @@ Propose the design and wait for approval before writing it.
   separate launcher: `judge.py` imports `updater.py`, calls `updater.check()` at start-up (at most once every 10 minutes,
   stamp file `Judge/.update_check`), and after an update re-runs itself with the same arguments.
 - `check()`: probe `VERSION` (a few bytes, `PROBE_TIMEOUT` 3 s, one try: offline ends here at once; an automatic
-  check of an up-to-date package ends here too, without the 2.8 MB manifest) -> fetch `manifest.json` (`TIMEOUT`
+  check of an up-to-date package ends here too, without the full manifest) -> fetch `manifest.json` (`TIMEOUT`
   15 s per network operation, `TRIES` 3, also for bundles and files) -> compare hashes (files whose hash equals the
   installed `Judge/manifest.json` entry are trusted without re-reading, also with `--update`; only `--repair` and
   `python3 updater.py` re-read every file; existence comes from one directory walk, `listing`) -> download the
@@ -165,15 +165,6 @@ Propose the design and wait for approval before writing it.
   to `Judge/.backup/` -> write the new `Judge/manifest.json` -> write the stamp. Any failure: keep the current version
   and the verified downloads in `Judge/.update_tmp/` (the next try goes on; removed after 7 days), no stamp, and
   `Result.message` says why in one line (`explain`), which the judge prints (also for Ctrl+Shift+B).
-- Paths: only `Judge/`-relative, no absolute, no `..`, no `\`, no leading `.`, never `manifest.json` /
-  `progress.json`. Outside `Judge/` only two kinds, each matched by a strict regex in `updater.py`:
-  *managed* files students do not edit (`<NN_Name>/Problems_<NN_Name>.pdf`, `<NN_Name>/<slot>/<slot>_<Title>.pdf`,
-  `Makefile` and `judge.bat` of a topic / Mixed-set folder (never of a problem folder), `README.txt`,
-  `00_Mixed/README.txt`, `Guide.pdf`, `Progress.md`, `.vscode/*.json`) are replaced when their hash changes (old copy
-  in `Judge/.backup/_package/`);
-  *create-only* files (`<NN_Name>/<slot>/<no.>-<slot>.cpp`, `00_Mixed/M01/3/M01-3.cpp`: the numbers in the name must
-  agree with the folders, `SET_FILE`) are added only when missing. Mixed paths only under `00_Mixed/` (`MIXED`;
-  `TOPIC` never matches `00_Mixed`); a root-level `M01/...` is refused. A `.cpp` can never be managed. Nothing is ever deleted.
 - Retired PDFs: a problem PDF is named after its English title, so a re-titled problem gets a new PDF name and
   the new manifest no longer lists the old one. The updater moves the old PDF to `Judge/.backup/_package/` only when
   its bytes are exactly what it installed (the hash in the installed `Judge/manifest.json`) and the new manifest
@@ -185,9 +176,8 @@ Propose the design and wait for approval before writing it.
   check of the same version only repairs missing or damaged files whose hash in the release is the installed one
   (`installed_view`). So every release must bump `VERSION`. Regression: `test_versions` (newer / same / older), and
   `test_future_update` serves `next_version(VERSION)`.
-- Only an installed package updates (`Judge/judge.py` and `Judge/manifest.json` exist); `core/` in the repo never.
 - Slow networks (field bug 2026-12-13, C2_PRACTICE students on 4.5.1 / C2_MOCK 7.x never updated; ported to C1 2026-12-17; regression `test_update_resilience`):
-  `--update` printed nothing while it re-hashed all ~23,000 files (about 50 s at 2 ms a file, minutes on Windows with
+  `--update` printed nothing while it re-hashed all ~23,000 files of C2_PRACTICE (about 50 s at 2 ms a file, minutes on Windows with
   Defender or WSL's /mnt/c); 2 s per network operation failed on slow links (5 of 6 tries at 2 Mbit/s with a
   router queue) and always when the manifest's first byte took > 2 s; the stamp was written before the check, so a
   Ctrl+C blocked the next 10 minutes; failures were silent. Now: progress lines through `progress(text, done)`

@@ -120,6 +120,7 @@ def served_build(tmp, version, name, touch=None):
         f.write(f"\n# release {version} (tests/windows_update.py)\n")        # a release changes judge.py
     if touch:
         m = json.load(open(os.path.join(repo2, "manifest.json"), encoding="utf-8"))
+        m = m.get("full_v4") or m.get("full_v3") or m      # C1: the top level is the legacy / bootstrap view
         with open(os.path.join(repo2, *m["managed"][touch][1].split("/")), "ab") as f:
             f.write(b"\n% " + version.encode() + b"\n")
     subprocess.run([sys.executable, os.path.join(repo2, "tools", "build_manifest.py")], check=True,
