@@ -1,0 +1,40 @@
+name: windows-update
+
+# Updates the way students run them on Windows (tests/windows_update.py): every published version of the one-folder-per-problem layout
+# through what Ctrl+Shift+B and judge.bat run, a PDF locked by a viewer, an interrupted run, the one-line recovery.
+# Live mode (workflow_dispatch, live: true): the release on GitHub, from the oldest and newest earlier versions.
+on:
+  push:
+    branches: [c1-phase3]
+  workflow_dispatch:
+    inputs:
+      live:
+        description: "test the release on GitHub instead of a local server"
+        type: boolean
+        default: false
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # every published version is built from git (commits in CONFIG)
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Tools
+        run: |
+          python --version
+          g++ --version
+          py -3 --version
+      - name: Defender status (real-time scanning cannot be forced)
+        continue-on-error: true
+        run: Get-MpComputerStatus | Select-Object AMServiceEnabled,RealTimeProtectionEnabled,OnAccessProtectionEnabled | Format-List
+      - name: Update tests (local server)
+        if: ${{ !inputs.live }}
+        run: python tests/windows_update.py
+      - name: Update tests (live GitHub)
+        if: ${{ inputs.live }}
+        run: python tests/windows_update.py --live

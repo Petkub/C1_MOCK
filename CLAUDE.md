@@ -25,8 +25,10 @@ and it updates itself from this GitHub repo so bugs can be fixed without re-send
    `progress.json`; the only thing it does with a written `.cpp` is move it once to follow its problem
    (`moves`, by English title; a replaced problem's file to `Mock_<KK>/old/`; the 3.0 move from `Mock_K/N.cpp`).
 4. **Never delete files the updater does not own.** No "wipe and reinstall" step, ever.
-5. **Fail safe.** If the network is down, slow (>2 s), or a hash does not match, keep the current
-   version and continue silently. A broken update must never stop a student from judging.
+5. **Fail safe.** If the network is down or too slow, a file is locked or a hash does not match, keep the current
+   version (what is already verified stays for the next try), say why in one line, and judge as usual. A broken
+   update must never stop a student from judging. (C1 before 4.3.0 / 3.2.0: 2 s per network operation and silent; in C2 this
+   kept C2_PRACTICE students on 4.5.1 from ever getting 4.6.1; see "Slow networks" below.)
 6. **Do not change the existing look.** New commands reuse `Style`, `box`, `rule`, `bar`, `compile_source`
    and the scoring functions from `judge.py` so everything feels the same (verdict table, score bar).
 7. **Output is English, ASCII-safe.** Keep the `--ascii` and `--no-color` fallbacks working.
@@ -41,6 +43,8 @@ C1_MOCK/
     interactive_judge.py        # interactive problems (prototype exists)
     communication_judge.py      # TODO: IOI-style manager + stub
     updater.py                  # self-update from GitHub (manifest + SHA-256), see below
+    report.py                   # results to the teacher, code copies (same file in all four packages)
+    config.json                 # report endpoint (DumbBot /api/report; empty = off)
     include/bits/stdc++.h       # macOS fallback header
   problems/
     batch/Mock_KK/N/*.in|out    # Mock_01 ... Mock_15, N = 1 ... 6
@@ -116,6 +120,32 @@ Manager process + one or more student processes linked by pipes, with a stub/gra
 student includes. Reuse the pipe relay and transcript code from `interactive_judge.py`.
 Propose the design and wait for approval before writing it.
 
+## Reports to the teacher (`core/report.py`; first design `C2_PRACTICE_SRC/plans/GRADER_DESIGN.md`, Apps Script era)
+
+- `core/report.py`, `tools/fake_report_server.py` and `tests/report_tests.py` are **the same file** in C1_PRACTICE,
+  C1_MOCK, C2_PRACTICE and C2_MOCK (the regression compares them when those repos are next to this one; so is
+  `tools/bot_index.py`): change all four. judge.py gives
+  report.py a `report.Package` (`report_package()`: pid -> problem label, slot path, title, set, set_kind).
+- Only an installed package reports (`Judge/manifest.json`, `report_ready()`), never `core/judge.py` in the repo.
+  Endpoint: `core/config.json` "endpoint" (empty = no reports, no question, until the release that turns C1 reports
+  on; then DumbBot `https://dumbgrader.petkub2543.workers.dev/api/report` as in C2);
+  `JUDGE_REPORT_URL` overrides it (`off`; `http://127.0.0.1:PORT/` for tests). The regression sets
+  `JUDGE_REPORT_URL=off` and `STUPIDGRADER_HOME` (a temp folder) so no test touches the real server or the real login file.
+- Login file shared by all four packages (one student code per person for C1 and C2): `~/.config/stupidgrader/student.json` (Windows `%APPDATA%\stupidgrader\`),
+  `Judge/.student` overrides it; `Judge/.outbox.jsonl`, `Judge/.report_state.json` (dot files: never shipped or
+  touched by the updater). The first judged run asks only in a terminal that can type (code, then two consents).
+- After the score (not with `--stop`, not for a CE or an empty file): one event to the outbox, then every waiting event
+  is POSTed, at most 3 s, after the result is printed. DumbBot answers the POST itself (the Apps Script server
+  answered with a 302, which urllib follows; report.py's comments still say so).
+  Every report entry point in judge.py catches its own errors: judging must never be slower or break.
+- `--pull` / `--restore` never overwrite written code: a different version goes to `<set folder>/old/<slot>_cloud_<date>.cpp`
+  (`_backup_`). The server is DumbBot (private repo C2_BOT, `POST /api/report` in `src/index.ts`, same protocol).
+  The old Apps Script server (Code.gs, its node tests, the setup guide) in `C2_PRACTICE_SRC/tools/apps_script/`
+  is history.
+
+- Package ids: `c1-practice` / `c1-mock` (C2: practice / mock). `bot_index.json` (tools/bot_index.py, written by
+  build_manifest.py) is the bot's problem list, never in the manifest; progress is in `Judge/progress.json`.
+
 ## Self-update (implemented: `core/updater.py`, hooks in `judge.py`)
 
 - Hosting is GitHub raw: `https://raw.githubusercontent.com/Petkub/C1_MOCK/main/` is the one
@@ -125,11 +155,46 @@ Propose the design and wait for approval before writing it.
 - `judge.py` is the entry point students already have (Makefile, judge.bat, VS Code tasks), so there is no
   separate launcher: `judge.py` imports `updater.py`, calls `updater.check()` at start-up (at most once every 10 minutes,
   stamp file `Judge/.update_check`), and after an update re-runs itself with the same arguments.
-- `check()`: fetch `manifest.json` (2 s timeout) -> compare hashes (files whose hash equals the installed
-  `Judge/manifest.json` entry are trusted without re-reading; `--update` re-hashes everything) -> download the
-  changed files into `Judge/.update_tmp/` -> verify every SHA-256, `compile()` every `.py`, run the new
-  `judge.py --help` -> only then `os.replace` them in (data first, `judge.py` last), old files to `Judge/.backup/`
-  -> write the new `Judge/manifest.json`. Any failure: remove the temp folder, keep the current version, silent.
+- `check()`: probe `VERSION` (a few bytes, `PROBE_TIMEOUT` 3 s, one try: offline ends here at once; an automatic
+  check of an up-to-date package ends here too, without the 2.8 MB manifest) -> fetch `manifest.json` (`TIMEOUT`
+  15 s per network operation, `TRIES` 3, also for bundles and files) -> compare hashes (files whose hash equals the
+  installed `Judge/manifest.json` entry are trusted without re-reading, also with `--update`; only `--repair` and
+  `python3 updater.py` re-read every file; existence comes from one directory walk, `listing`) -> download the
+  changed files into `Judge/.update_tmp/` (each saved as soon as it is verified) -> verify every SHA-256, `compile()`
+  every `.py`, run the new `judge.py --help` -> only then `os.replace` them in (data first, `judge.py` last), old files
+  to `Judge/.backup/` -> write the new `Judge/manifest.json` -> write the stamp. Any failure: keep the current version
+  and the verified downloads in `Judge/.update_tmp/` (the next try goes on; removed after 7 days), no stamp, and
+  `Result.message` says why in one line (`explain`), which the judge prints (also for Ctrl+Shift+B).
+- Paths: only `Judge/`-relative, no absolute, no `..`, no `\`, no leading `.`, never `manifest.json` /
+  `progress.json`. Outside `Judge/` only two kinds, each matched by a strict regex in `updater.py`:
+  *managed* files students do not edit (`<NN_Name>/Problems_<NN_Name>.pdf`, `<NN_Name>/<slot>/<slot>_<Title>.pdf`,
+  `Makefile` and `judge.bat` of a topic / Mixed-set folder (never of a problem folder), `README.txt`,
+  `00_Mixed/README.txt`, `Guide.pdf`, `Progress.md`, `.vscode/*.json`) are replaced when their hash changes (old copy
+  in `Judge/.backup/_package/`);
+  *create-only* files (`<NN_Name>/<slot>/<no.>-<slot>.cpp`, `00_Mixed/M01/3/M01-3.cpp`: the numbers in the name must
+  agree with the folders, `SET_FILE`) are added only when missing. Mixed paths only under `00_Mixed/` (`MIXED`;
+  `TOPIC` never matches `00_Mixed`); a root-level `M01/...` is refused. A `.cpp` can never be managed. Nothing is ever deleted.
+- Retired PDFs: a problem PDF is named after its English title, so a re-titled problem gets a new PDF name and
+  the new manifest no longer lists the old one. The updater moves the old PDF to `Judge/.backup/_package/` only when
+  its bytes are exactly what it installed (the hash in the installed `Judge/manifest.json`) and the new manifest
+  manages another PDF in the same problem folder (`plan_retired`, `retire`). No list of old names is needed; a file
+  with other bytes stays.
+- Versions: `check()` installs a release only when its `version` is **strictly newer** (`version_key`: numbers,
+  4.10 > 4.9, 4.1 = 4.1.0). An older release never replaces a newer package (e.g. a build from a branch: before this
+  rule a 4.0.0 on GitHub turned such a package back, retiring its PDFs), the same version is left alone, and a forced
+  check of the same version only repairs missing or damaged files whose hash in the release is the installed one
+  (`installed_view`). So every release must bump `VERSION`. Regression: `test_versions` (newer / same / older), and
+  `test_future_update` serves `next_version(VERSION)`.
+- Only an installed package updates (`Judge/judge.py` and `Judge/manifest.json` exist); `core/` in the repo never.
+- Slow networks (field bug 2026-12-13, C2_PRACTICE students on 4.5.1 / C2_MOCK 7.x never updated; ported to C1 2026-12-17; regression `test_update_resilience`):
+  `--update` printed nothing while it re-hashed all ~23,000 files (about 50 s at 2 ms a file, minutes on Windows with
+  Defender or WSL's /mnt/c); 2 s per network operation failed on slow links (5 of 6 tries at 2 Mbit/s with a
+  router queue) and always when the manifest's first byte took > 2 s; the stamp was written before the check, so a
+  Ctrl+C blocked the next 10 minutes; failures were silent. Now: progress lines through `progress(text, done)`
+  ("Comparing files ... n/N", "Downloading Judge vX ... MB (n/N)", one line rewritten in a terminal); a package file
+  another program holds open (Windows: a PDF in a viewer) is skipped (`Locked`): the rest is installed, the update
+  fails naming it and the next run finishes it; `move` retries a moment for virus scanners; downloads stop at once
+  on Ctrl+C or a failure (`STOP`, `each_done`). `check()` keeps working with an older judge.py (no `progress`).
 - Paths: only `Judge/`-relative, no absolute, no `..`, no `\`, no leading `.`, never `manifest.json` /
   `progress.json`. Outside `Judge/` only two kinds, each matched by a strict regex in `updater.py`:
   *managed* files students do not edit (`Mock_KK/Mock_KK.pdf`, `Mock_KK/<n>/<n>_<Title>.pdf`, the set folder's
@@ -153,7 +218,7 @@ Propose the design and wait for approval before writing it.
   file in `Mock_<old K, 2 digits>/old/<n>_<Title>.cpp`). Slots 7 and 8 no longer exist: their old empty starters go,
   their old test folders in `Judge/problems/batch/Mock_1x/7|8/` stay unused (the updater never deletes).
 - Only an installed package updates (`Judge/judge.py` and `Judge/manifest.json` exist); `core/` in the repo never.
-- `--update` forces a check and prints the result; `--no-update` skips it; the header box shows `Judge vX.Y`
+- `--update` forces a check and prints the result; `--repair` also re-reads every installed file; `--no-update` skips it; the header box shows `Judge vX.Y`
   (from `Judge/manifest.json`). Recovery when `judge.py` itself is broken: `python3 ../Judge/updater.py`.
 - Manifest format (version in `tools/build_manifest.py`): `version`, `sources` (Judge/ prefix -> repo folder),
   `files` (Judge/ path -> sha256), `managed` and `create_only` (package path -> [sha256, repo path]).

@@ -4,8 +4,8 @@
 "files": {
 "include/bits/stdc++.h": "1545f1f4b55b3acb866effca73203f3a9131773f147331cbf4e983ebf36d6cc9",
 "judge.cmd": "84038f11038804a85edc6df3e3c64f10a72891fad6b98ac7a7ae08e358ed7f44",
-"judge.py": "283597646b8833272a2d01ac5659c11a7e4cbdd5a56995f203effdd79cdf94c6",
-"updater.py": "df8e2c9793cc90a00e0ee410963f433ae32ac5d40d9b04e6b8fd4adb3c8e3600"
+"judge.py": "447aa103f17caedc378df680a4dedac393e3f912aa5e5c008a5e95e82d89c097",
+"updater.py": "5f1ea936f78c9a8e66c66d11c8a0eeeb9ccfe9e1c753c0aadbfb4474b27000db"
 },
 "full": {
 "bootstrap": true,
@@ -74,10 +74,11 @@
 "create_only": {},
 "files": {
 "CHANGELOG.txt": "739012bbd9bb4b6bac23917c2ac5407a96caee98c45410b87e1f02594fb6199b",
-"README.txt": "93a16eee49326158d254b2c58b1ce52499141b8d40179fe18e20cdc9fb4ab8e4",
+"README.txt": "c04e636586e0aa241e053a6334b6effb9a316f4e078faa9a4c78268c25b2faf1",
+"config.json": "97ec83b77a7a7eb13572508146f0ea20710eb8d5a5c46e2e7bde689a4d8374c5",
 "include/bits/stdc++.h": "1545f1f4b55b3acb866effca73203f3a9131773f147331cbf4e983ebf36d6cc9",
 "judge.cmd": "84038f11038804a85edc6df3e3c64f10a72891fad6b98ac7a7ae08e358ed7f44",
-"judge.py": "283597646b8833272a2d01ac5659c11a7e4cbdd5a56995f203effdd79cdf94c6",
+"judge.py": "447aa103f17caedc378df680a4dedac393e3f912aa5e5c008a5e95e82d89c097",
 "problems/batch/Mock_01/1/01.in": "3b088b8997462493c4a884b5bd7d719446f420fd759f1345eac61d30178c3af1",
 "problems/batch/Mock_01/1/01.out": "e77901caf0fe18ac14b2d1f72ed8932495bfc9c10c3e35ef97d3c09c86cf4fe1",
 "problems/batch/Mock_01/1/02.in": "07953646eadefe892125f74833fa26e6d5fd1eca6725e6640ac26ab4152c1342",
@@ -2942,7 +2943,8 @@
 "problems/batch/Mock_15/6/manifest.json": "0dd0b0ca4e80420f87da12ec8acaa7ec4ecf7a01ce50940e38120eb387236be4",
 "problems/batch/problems.json": "e904cd10ef1d63cc2f252179caa4b6162f48c1de364e3ec3247f4457108fae54",
 "problems/batch/sets.json": "a6af07b0ebe6908baea0eb6d86f4aab40f420cad1f28f8a939b282f7908ee351",
-"updater.py": "df8e2c9793cc90a00e0ee410963f433ae32ac5d40d9b04e6b8fd4adb3c8e3600"
+"report.py": "31a0b6ab4c4400ffaa944ef373eb1f1bce776a86dbe9c71b254854f7521f0c93",
+"updater.py": "5f1ea936f78c9a8e66c66d11c8a0eeeb9ccfe9e1c753c0aadbfb4474b27000db"
 },
 "managed": {
 ".vscode/settings.json": [
@@ -3138,7 +3140,7 @@
 "student/set_files/judge.bat"
 ],
 "README.txt": [
-"9fa7e508d60c8253a629f768d57a302ea77c268a09079e1bd218be3d7732df61",
+"2d43e6779a6426bf08316dec9e181ef4cfe9dcb61a731a2f92e08fd65fef27d3",
 "student/README.txt"
 ]
 },
@@ -3575,10 +3577,11 @@
 },
 "files": {
 "CHANGELOG.txt": "739012bbd9bb4b6bac23917c2ac5407a96caee98c45410b87e1f02594fb6199b",
-"README.txt": "93a16eee49326158d254b2c58b1ce52499141b8d40179fe18e20cdc9fb4ab8e4",
+"README.txt": "c04e636586e0aa241e053a6334b6effb9a316f4e078faa9a4c78268c25b2faf1",
+"config.json": "97ec83b77a7a7eb13572508146f0ea20710eb8d5a5c46e2e7bde689a4d8374c5",
 "include/bits/stdc++.h": "1545f1f4b55b3acb866effca73203f3a9131773f147331cbf4e983ebf36d6cc9",
 "judge.cmd": "84038f11038804a85edc6df3e3c64f10a72891fad6b98ac7a7ae08e358ed7f44",
-"judge.py": "283597646b8833272a2d01ac5659c11a7e4cbdd5a56995f203effdd79cdf94c6",
+"judge.py": "447aa103f17caedc378df680a4dedac393e3f912aa5e5c008a5e95e82d89c097",
 "problems/batch/Mock_01/1/01.in": "3b088b8997462493c4a884b5bd7d719446f420fd759f1345eac61d30178c3af1",
 "problems/batch/Mock_01/1/01.out": "e77901caf0fe18ac14b2d1f72ed8932495bfc9c10c3e35ef97d3c09c86cf4fe1",
 "problems/batch/Mock_01/1/02.in": "07953646eadefe892125f74833fa26e6d5fd1eca6725e6640ac26ab4152c1342",
@@ -6443,7 +6446,8 @@
 "problems/batch/Mock_15/6/manifest.json": "0dd0b0ca4e80420f87da12ec8acaa7ec4ecf7a01ce50940e38120eb387236be4",
 "problems/batch/problems.json": "e904cd10ef1d63cc2f252179caa4b6162f48c1de364e3ec3247f4457108fae54",
 "problems/batch/sets.json": "a6af07b0ebe6908baea0eb6d86f4aab40f420cad1f28f8a939b282f7908ee351",
-"updater.py": "df8e2c9793cc90a00e0ee410963f433ae32ac5d40d9b04e6b8fd4adb3c8e3600"
+"report.py": "31a0b6ab4c4400ffaa944ef373eb1f1bce776a86dbe9c71b254854f7521f0c93",
+"updater.py": "5f1ea936f78c9a8e66c66d11c8a0eeeb9ccfe9e1c753c0aadbfb4474b27000db"
 },
 "managed": {
 ".vscode/settings.json": [
@@ -6999,7 +7003,7 @@
 "student/set_files/judge.bat"
 ],
 "README.txt": [
-"9fa7e508d60c8253a629f768d57a302ea77c268a09079e1bd218be3d7732df61",
+"2d43e6779a6426bf08316dec9e181ef4cfe9dcb61a731a2f92e08fd65fef27d3",
 "student/README.txt"
 ]
 },

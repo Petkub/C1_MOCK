@@ -1,0 +1,4 @@
+{
+ "about": "endpoint = the teacher's report server (DumbBot /api/report, report.py); empty = no reports",
+ "endpoint": ""
+}

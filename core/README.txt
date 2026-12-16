@@ -34,3 +34,6 @@ are never changed or deleted). When an update moves a problem, your written file
 problem, your file goes to <set>/old/<n>_<OldTitle>.cpp; the judge prints every move.
 Force a check: make update (Windows: judge update) in a set folder,
   or the long form: python3 ../Judge/judge.py --update   (version shown in the header box)
+If an update fails, the judge says why in one line and judges with the installed version: run make update later
+(on a faster network, or after closing a PDF that is open). Files already downloaded are kept for the next try.
+  python3 ../Judge/judge.py --repair   like --update, and re-checks every installed file (slower: reads them all)

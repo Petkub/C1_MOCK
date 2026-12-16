@@ -59,6 +59,7 @@ import zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import layout  # noqa: E402
+import bot_index  # noqa: E402     tools/bot_index.py: the problem list of the teacher's bot
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANIFEST = os.path.join(REPO, "manifest.json")
@@ -311,6 +312,9 @@ def main():
             return 1
         full = installed(manifest)
         print(f"manifest.json is up to date (v{full['version']}, {len(full['files'])} files).")
+        if bot_index.stale():                   # the bot's problem list (bot_index.json, not in the manifest)
+            print("bot_index.json is stale: run  python3 tools/build_manifest.py  and commit it.")
+            return 1
         return 0
     with open(MANIFEST, "w", encoding="utf-8") as f:
         f.write(text)
@@ -318,6 +322,8 @@ def main():
     print(f"Wrote manifest.json: v{full['version']}, {len(full['files'])} files in Judge/, "
           f"{len(full['managed'])} managed and {len(full['create_only'])} create-only package files, "
           f"{len(full['bundles'])} bundles, moves from {len(full['moves'])} earlier releases.")
+    bot_index.write()                           # the bot's problem list, with this VERSION (tools/bot_index.py)
+    print("bot_index.json: up to date for v" + full["version"] + ".")
     return 0
 
 
