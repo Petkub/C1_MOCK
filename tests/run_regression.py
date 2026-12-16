@@ -1538,10 +1538,15 @@ def test_starter_rule():
         cases = {"empty": ("", True), "template": (head + main, True), "template, no includes": (main, True),
                  "helper above main": (head + "bool isPrime(int n) { return n > 1; }\n" + main, False),
                  "comment above main": ("// my notes\n" + head + main, False),
-                 "code in main": (head + main.replace("return 0;", "cout << 1;\n    return 0;"), False)}
+                 "code in main": (head + main.replace("return 0;", "cout << 1;\n    return 0;"), False),
+                 "CRLF template": ((head + main).replace("\n", "\r\n"), True),
+                 "BOM template": ("\ufeff" + head + main, True),
+                 "int main template": (head + main.replace("int32_t", "int"), True),
+                 "comment on the include line": (head.replace("<bits/stdc++.h>", "<bits/stdc++.h> // idea: sort") + main, False),
+                 "another include": ("#include <vector>\n" + head + main, False)}
         for name, (text, want) in cases.items():
             p = os.path.join(tmp, "x.cpp")
-            with open(p, "w", encoding="utf-8") as f:
+            with open(p, "w", encoding="utf-8", newline="") as f:
                 f.write(text)
             check(updater.is_starter(p) == want, f"is_starter: {name} -> {want}")
     finally:
