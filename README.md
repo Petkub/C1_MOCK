@@ -42,7 +42,7 @@ file (`M03-5.cpp`, never overwritten) and the problem's PDF.
 ```bash
 git clone https://github.com/Petkub/C1_MOCK.git
 cd C1_MOCK
-python3 tests/run_regression.py        # needs python3 and g++; ~20 s; must end with "All regression tests passed."
+python3 tests/run_regression.py        # needs python3 and g++; a few minutes; must end with "All regression tests passed."
 ```
 Optional: `gh auth login` (GitHub CLI) if you want to publish releases from the terminal.
 
