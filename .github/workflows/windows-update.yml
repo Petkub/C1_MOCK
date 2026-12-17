@@ -5,7 +5,7 @@ name: windows-update
 # Live mode (workflow_dispatch, live: true): the release on GitHub, from the oldest and newest earlier versions.
 on:
   push:
-    branches: [c1-phase3]
+    branches: [c1-phase3, release-r1]
   workflow_dispatch:
     inputs:
       live:

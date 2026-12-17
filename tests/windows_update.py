@@ -38,7 +38,7 @@ CONFIG = {      # versions: (version, commit on main) of every published release
                         versions=[("4.0.0", "3310f58"), ("4.1.0", "099ad6a"), ("4.2.0", "66c4f4e")]),
     "C1_MOCK": dict(name="Mock_Test", field="3.1.1", set_dir="Mock_01",
                     code="Mock_01/1/M01-1.cpp", bat_arg="1", gh="Petkub/C1_MOCK",
-                    versions=[("3.0.0", "ce35b88"), ("3.1.0", "96b76c4"), ("3.1.1", "79fcef9")]),
+                    versions=[("3.0.0", "ce35b88"), ("3.1.0", "96b76c4"), ("3.1.1", "79fcef9"), ("3.1.2", "1603b96")]),
 }[REPO_NAME if REPO_NAME in ("C1_PRACTICE", "C1_MOCK") else
   ("C1_MOCK" if os.path.isdir(os.path.join(REPO, "student", "Mock_01")) else "C1_PRACTICE")]
 WIN = os.name == "nt"

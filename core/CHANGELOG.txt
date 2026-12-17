@@ -1,5 +1,24 @@
 POSN Practice Judge - changes
 
+3.2  Reports to your teacher (DumbBot) and more reliable updates. Problems, limits, samples, tests and PDFs are
+     unchanged, and your code files are never changed.
+     - Reports to your teacher: the first time you judge on a computer, the judge asks for the student code your
+       teacher gave you (<name>-XXXX) and two yes/no questions (send your scores; keep a copy of your code). Then
+       every result goes to your teacher and to your own Discord channel. Press Enter to skip: judging works the
+       same without it. One login for every package on this computer (C1_Practice, C1_Mock, C2_Practice,
+       C2_Mock). --login, --logout, --report on|off|status, --sync on|off; --pull copies your saved code to
+       another computer, --backup / --restore make and read a ZIP without internet. Nothing ever overwrites code
+       you wrote (a different version goes to the set's old/ folder). Details in README.txt.
+     - Your best score on each problem is kept in Judge/progress.json ("First 100 on this problem!" the first
+       time you get 100).
+     - Updates are more reliable: a slow or patchy connection is fine, and the judge shows its progress while it
+       checks and downloads. Ctrl+C during an update no longer blocks the next one. A failed update says why in
+       one line, then judges with the installed version as usual. A PDF left open in a viewer no longer breaks the
+       update: everything else is installed, the judge names the file to close, and the next run finishes it.
+       New: --repair re-checks every judge file and repairs damaged ones (slower than --update).
+     - An update that stopped half-way (e.g. because of a PDF left open) no longer loses its file moves: in a later
+       update that moves problems, the next normal run still moves your files to their problems' new folders.
+       A damaged Judge/.moves_done file no longer blocks later updates.
 3.1.2  Safer update from the old Mock_K folders (before 3.0): a file with your own functions or comments above an
        untouched main() is your code, so it moves with its problem and is never removed with the old folder (only
        an empty file or the untouched template is left out).

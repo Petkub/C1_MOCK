@@ -128,8 +128,8 @@ Propose the design and wait for approval before writing it.
   `tools/bot_index.py`): change all four. judge.py gives
   report.py a `report.Package` (`report_package()`: pid -> problem label, slot path, title, set, set_kind).
 - Only an installed package reports (`Judge/manifest.json`, `report_ready()`), never `core/judge.py` in the repo.
-  Endpoint: `core/config.json` "endpoint" (empty = no reports, no question, until the release that turns C1 reports
-  on; then DumbBot `https://dumbgrader.petkub2543.workers.dev/api/report` as in C2);
+  Endpoint: `core/config.json` "endpoint" (DumbBot `https://dumbgrader.petkub2543.workers.dev/api/report` as in C2,
+  since C1_PRACTICE 4.3.0 / C1_MOCK 3.2.0; empty = no reports, no question);
   `JUDGE_REPORT_URL` overrides it (`off`; `http://127.0.0.1:PORT/` for tests). The regression sets
   `JUDGE_REPORT_URL=off` and `STUPIDGRADER_HOME` (a temp folder) so no test touches the real server or the real login file.
 - Login file shared by all four packages (one student code per person for C1 and C2): `~/.config/stupidgrader/student.json` (Windows `%APPDATA%\stupidgrader\`),
