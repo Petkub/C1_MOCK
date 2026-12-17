@@ -416,8 +416,12 @@ def zip_mode(url):
         print(f"{REPO_NAME}: fresh install from {url} ({os.path.getsize(z) / 1e6:.1f} MB, sha256 {sha(z)}) on {sys.platform}")
         root = os.path.join(tmp, CONFIG["name"])
         if WIN:                                                   # what Windows "Extract All" does
-            subprocess.run(["powershell", "-NoProfile", "-Command", f"Expand-Archive -LiteralPath '{z}' -DestinationPath '{root}'"],
-                           check=True)
+            # .NET's ZipFile (what Expand-Archive wraps; PowerShell 7's Expand-Archive fails on the CI runner); the
+            # paths go in by environment, and any error stops the script with a non-zero exit
+            ps = ("$ErrorActionPreference = 'Stop'; Add-Type -AssemblyName System.IO.Compression.FileSystem; "
+                  "[System.IO.Compression.ZipFile]::ExtractToDirectory($env:WIN_ZIP_FILE, $env:WIN_ZIP_DEST)")
+            subprocess.run(["powershell", "-NoProfile", "-Command", ps], check=True,
+                           env=dict(os.environ, WIN_ZIP_FILE=z, WIN_ZIP_DEST=root))
         else:
             zipfile.ZipFile(z).extractall(root)
         check(os.path.isfile(os.path.join(root, "Judge", "judge.py")), "the zip unpacks to the package (Judge/judge.py at its top)")
