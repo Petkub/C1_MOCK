@@ -1214,6 +1214,32 @@ def test_manifest():
     check(p.returncode == 0, "manifest.json is up to date", p.stdout.decode("utf-8", "replace"))
 
 
+def test_starter_rule():
+    """updater.is_starter decides which old Topic_K / Mock_K files may be deleted by the tidy: only an empty file or
+    the untouched template; the student's comments or functions above an untouched main() are code (2026-12-17)."""
+    print("Starter files (what the old-folder tidy may delete)")
+    tmp = tempfile.mkdtemp(prefix="judge_starter_")
+    try:
+        main = "int32_t main() {\n    cin.tie(0); ios::sync_with_stdio(0);\n\n    return 0;\n}\n"
+        head = "#include <bits/stdc++.h>\nusing namespace std;\n\n"
+        cases = {"empty": ("", True), "template": (head + main, True), "template, no includes": (main, True),
+                 "helper above main": (head + "bool isPrime(int n) { return n > 1; }\n" + main, False),
+                 "comment above main": ("// my notes\n" + head + main, False),
+                 "code in main": (head + main.replace("return 0;", "cout << 1;\n    return 0;"), False),
+                 "CRLF template": ((head + main).replace("\n", "\r\n"), True),
+                 "BOM template": ("\ufeff" + head + main, True),
+                 "int main template": (head + main.replace("int32_t", "int"), True),
+                 "comment on the include line": (head.replace("<bits/stdc++.h>", "<bits/stdc++.h> // idea: sort") + main, False),
+                 "another include": ("#include <vector>\n" + head + main, False)}
+        for name, (text, want) in cases.items():
+            p = os.path.join(tmp, "x.cpp")
+            with open(p, "w", encoding="utf-8", newline="") as f:
+                f.write(text)
+            check(updater.is_starter(p) == want, f"is_starter: {name} -> {want}")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def main():
     if not shutil.which("g++"):
         print("g++ not found: the regression tests need a C++ compiler in PATH.")
@@ -1245,6 +1271,7 @@ def main():
     test_old_layout_update()
     test_data()
     test_manifest()
+    test_starter_rule()
     print()
     if FAILED:
         print(f"{len(FAILED)} FAILED: " + ", ".join(FAILED))

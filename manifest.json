@@ -5,7 +5,7 @@
 "include/bits/stdc++.h": "1545f1f4b55b3acb866effca73203f3a9131773f147331cbf4e983ebf36d6cc9",
 "judge.cmd": "84038f11038804a85edc6df3e3c64f10a72891fad6b98ac7a7ae08e358ed7f44",
 "judge.py": "283597646b8833272a2d01ac5659c11a7e4cbdd5a56995f203effdd79cdf94c6",
-"updater.py": "df8e2c9793cc90a00e0ee410963f433ae32ac5d40d9b04e6b8fd4adb3c8e3600"
+"updater.py": "a173f8618d983d67a725e9478a808da2e9a6b0b57ab3f158b318a264fc21258a"
 },
 "full": {
 "bootstrap": true,
@@ -73,7 +73,7 @@
 },
 "create_only": {},
 "files": {
-"CHANGELOG.txt": "739012bbd9bb4b6bac23917c2ac5407a96caee98c45410b87e1f02594fb6199b",
+"CHANGELOG.txt": "13481d8f77a195455f53d4485da284bc3a2939934aff6418bc571ae3ecda5b20",
 "README.txt": "93a16eee49326158d254b2c58b1ce52499141b8d40179fe18e20cdc9fb4ab8e4",
 "include/bits/stdc++.h": "1545f1f4b55b3acb866effca73203f3a9131773f147331cbf4e983ebf36d6cc9",
 "judge.cmd": "84038f11038804a85edc6df3e3c64f10a72891fad6b98ac7a7ae08e358ed7f44",
@@ -2942,7 +2942,7 @@
 "problems/batch/Mock_15/6/manifest.json": "0dd0b0ca4e80420f87da12ec8acaa7ec4ecf7a01ce50940e38120eb387236be4",
 "problems/batch/problems.json": "e904cd10ef1d63cc2f252179caa4b6162f48c1de364e3ec3247f4457108fae54",
 "problems/batch/sets.json": "a6af07b0ebe6908baea0eb6d86f4aab40f420cad1f28f8a939b282f7908ee351",
-"updater.py": "df8e2c9793cc90a00e0ee410963f433ae32ac5d40d9b04e6b8fd4adb3c8e3600"
+"updater.py": "a173f8618d983d67a725e9478a808da2e9a6b0b57ab3f158b318a264fc21258a"
 },
 "managed": {
 ".vscode/settings.json": [
@@ -3146,7 +3146,7 @@
 "": "core/",
 "problems/": "problems/"
 },
-"version": "3.1.1"
+"version": "3.1.2"
 },
 "full_v3": {
 "bundles": {
@@ -3574,7 +3574,7 @@
 ]
 },
 "files": {
-"CHANGELOG.txt": "739012bbd9bb4b6bac23917c2ac5407a96caee98c45410b87e1f02594fb6199b",
+"CHANGELOG.txt": "13481d8f77a195455f53d4485da284bc3a2939934aff6418bc571ae3ecda5b20",
 "README.txt": "93a16eee49326158d254b2c58b1ce52499141b8d40179fe18e20cdc9fb4ab8e4",
 "include/bits/stdc++.h": "1545f1f4b55b3acb866effca73203f3a9131773f147331cbf4e983ebf36d6cc9",
 "judge.cmd": "84038f11038804a85edc6df3e3c64f10a72891fad6b98ac7a7ae08e358ed7f44",
@@ -6443,7 +6443,7 @@
 "problems/batch/Mock_15/6/manifest.json": "0dd0b0ca4e80420f87da12ec8acaa7ec4ecf7a01ce50940e38120eb387236be4",
 "problems/batch/problems.json": "e904cd10ef1d63cc2f252179caa4b6162f48c1de364e3ec3247f4457108fae54",
 "problems/batch/sets.json": "a6af07b0ebe6908baea0eb6d86f4aab40f420cad1f28f8a939b282f7908ee351",
-"updater.py": "df8e2c9793cc90a00e0ee410963f433ae32ac5d40d9b04e6b8fd4adb3c8e3600"
+"updater.py": "a173f8618d983d67a725e9478a808da2e9a6b0b57ab3f158b318a264fc21258a"
 },
 "managed": {
 ".vscode/settings.json": [
@@ -7574,7 +7574,7 @@
 "": "core/",
 "problems/": "problems/"
 },
-"version": "3.1.1"
+"version": "3.1.2"
 },
 "managed": {
 ".vscode/settings.json": [
