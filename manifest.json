@@ -73,7 +73,7 @@
 },
 "create_only": {},
 "files": {
-"CHANGELOG.txt": "08068a2c960de11a1e4f3d241f146e6db37766d4e19cfc9caa41d6f687e0fd25",
+"CHANGELOG.txt": "ef5224a5dc628f9442c5613b0e8bdce357801db2a4d1ff761f0feb3fcd8601be",
 "README.txt": "c04e636586e0aa241e053a6334b6effb9a316f4e078faa9a4c78268c25b2faf1",
 "config.json": "ab65287d2a9fe234cb3c1e8055186604d02a5760a219e54c52de2bd250c48c40",
 "include/bits/stdc++.h": "1545f1f4b55b3acb866effca73203f3a9131773f147331cbf4e983ebf36d6cc9",
@@ -2941,7 +2941,7 @@
 "problems/batch/Mock_15/6/16.in": "fa51db1b131a31f1330fffeb1450ca7a5a26be9d0687dcadd91b6de57637eb9a",
 "problems/batch/Mock_15/6/16.out": "8a77cd01c2d22b41f271d1d1f9085591f1b20ba1f1b819186975c1c0b3c158a4",
 "problems/batch/Mock_15/6/manifest.json": "0dd0b0ca4e80420f87da12ec8acaa7ec4ecf7a01ce50940e38120eb387236be4",
-"problems/batch/problems.json": "e904cd10ef1d63cc2f252179caa4b6162f48c1de364e3ec3247f4457108fae54",
+"problems/batch/problems.json": "699c4cf16c72c5808b649d196c961d76e0d7b019dafd0914d78067c3a371bbc1",
 "problems/batch/sets.json": "a6af07b0ebe6908baea0eb6d86f4aab40f420cad1f28f8a939b282f7908ee351",
 "report.py": "31a0b6ab4c4400ffaa944ef373eb1f1bce776a86dbe9c71b254854f7521f0c93",
 "updater.py": "ad5f844c5f346eded11867cf4640e82565a2524b823f06ef4d48b802ab807a7a"
@@ -2964,7 +2964,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_01/Mock_01.pdf": [
-"5855508ff87e39fea83bf1a712597195dd74cb844bd778fd42334aea9007155c",
+"00992f3bf1419949bf9cef80304cc53fb07052bbd98b058a860513b5848351ee",
 "student/Mock_01/Mock_01.pdf"
 ],
 "Mock_01/judge.bat": [
@@ -2976,7 +2976,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_02/Mock_02.pdf": [
-"92ab2f62799e1dee04e00780d9aa638a44e37ab7c65fd0e34ecd433ce9d295cb",
+"7c0e5d6d6e372dac88f5f6af67dd7c36e8bbfaa6f5ebd3c4bfd883c338631784",
 "student/Mock_02/Mock_02.pdf"
 ],
 "Mock_02/judge.bat": [
@@ -2988,7 +2988,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_03/Mock_03.pdf": [
-"215045d04d66a2c68a77bc4e908bd82aa2bdd88e7381b3ca053eaa6ae4c38d8b",
+"b6cbdc47a06e8b9c86c51e8b4fdd6c3f7e8e3c4052cc482d47243c8f2e1ba81d",
 "student/Mock_03/Mock_03.pdf"
 ],
 "Mock_03/judge.bat": [
@@ -3000,7 +3000,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_04/Mock_04.pdf": [
-"87a82d4a918043544932f857c54921e5564d37a1c80ca541786b951aa4ab2b0b",
+"2050de2caf0d9c152cade897e9b0217667d995b25509296228e11ac139d445e0",
 "student/Mock_04/Mock_04.pdf"
 ],
 "Mock_04/judge.bat": [
@@ -3012,7 +3012,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_05/Mock_05.pdf": [
-"501f9c43101174d0501784ff7b7166a0551da786db4428934a4587978d931c2a",
+"d6d9842466a057f8c0810063ee2e60f2afca2a5c3b38fa3c1907cab44aa3f625",
 "student/Mock_05/Mock_05.pdf"
 ],
 "Mock_05/judge.bat": [
@@ -3024,7 +3024,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_06/Mock_06.pdf": [
-"ec0a5059f17c96307e863d5a6dff404f0ae136409e81e4a693f0d598973b0a5d",
+"6cc1547755bf0b98c103d99c95e1589ba78d4b57eb4f0ef7e0097b6d209df4c6",
 "student/Mock_06/Mock_06.pdf"
 ],
 "Mock_06/judge.bat": [
@@ -3036,7 +3036,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_07/Mock_07.pdf": [
-"4e86f90d9e883cc76a308c48ad0d035679eb66b99cffb776fe1e24100e607bbd",
+"ab5778fba6a5deb96f9f9bcdfbc924502c82cbb349b3e3659f82c7a8b4a7d555",
 "student/Mock_07/Mock_07.pdf"
 ],
 "Mock_07/judge.bat": [
@@ -3048,7 +3048,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_08/Mock_08.pdf": [
-"2c2394c9c1ee9f14378a2d21fcf4fc923284a388de46b933dc394457e4b4de01",
+"dd1a11ea2ad16d1ad1685c78564c218e8daa52d61729ce77ad5d745e73170969",
 "student/Mock_08/Mock_08.pdf"
 ],
 "Mock_08/judge.bat": [
@@ -3060,7 +3060,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_09/Mock_09.pdf": [
-"26ff42c7da26e21733088be200a216e991dc6670dab88632e5711fb363a17891",
+"890b048edbf637c69a55a1269979138b8e71e8f4346990e755833c3af821d4b7",
 "student/Mock_09/Mock_09.pdf"
 ],
 "Mock_09/judge.bat": [
@@ -3072,7 +3072,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_10/Mock_10.pdf": [
-"8e0260808aae5ff3e1c1060bee84ea3987ec687cffc102b0b01963f4618245de",
+"6b6087f1f7a965f6bc26c862e0eb723e09e08eb2c90aedaafdd91d0ec84c7b73",
 "student/Mock_10/Mock_10.pdf"
 ],
 "Mock_10/judge.bat": [
@@ -3084,7 +3084,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_11/Mock_11.pdf": [
-"836ffb37b57bf256f89f8a44d76a03aef5ac65772765ff7b11b6766265127f99",
+"b039474e033158e80eec18ae0d24560af7bced4e5694a67a6bed1147e52760cb",
 "student/Mock_11/Mock_11.pdf"
 ],
 "Mock_11/judge.bat": [
@@ -3096,7 +3096,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_12/Mock_12.pdf": [
-"cbc03283432e045afea9fb3514b617fb630ae8fac4f129c1e9521cb005ed2c65",
+"f59aa231ed49c9c9346e07ae947619a6c9070a9d9b95fe5362f74aba2dd948e3",
 "student/Mock_12/Mock_12.pdf"
 ],
 "Mock_12/judge.bat": [
@@ -3108,7 +3108,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_13/Mock_13.pdf": [
-"85aee25195b74df273e72c2054775a9dcdb10392bc4d1ad9e9eaa54b0b64b028",
+"8dc66968722196b1d31e14f0b3f9d72c3475adea4fd46230c054507b89cf49c7",
 "student/Mock_13/Mock_13.pdf"
 ],
 "Mock_13/judge.bat": [
@@ -3120,7 +3120,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_14/Mock_14.pdf": [
-"b94646e80690cc27608e02320cfc24cb2c39c492526dacfcebce1bcca1a674c7",
+"2167a573f15eac3e5e43451aebdbee78d1f4cd24c5a2baa7d46b248306dd6727",
 "student/Mock_14/Mock_14.pdf"
 ],
 "Mock_14/judge.bat": [
@@ -3132,7 +3132,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_15/Mock_15.pdf": [
-"1921dca7b6e669893ea5615fac1590af26eeb96a07312c7e7b902dd963e412b6",
+"260babbbbd903f6b1863c1d44171eff41b250f1af575c2ed1117275a3b5218a5",
 "student/Mock_15/Mock_15.pdf"
 ],
 "Mock_15/judge.bat": [
@@ -3148,7 +3148,7 @@
 "": "core/",
 "problems/": "problems/"
 },
-"version": "3.2.0"
+"version": "3.3.0"
 },
 "full_v3": {
 "bundles": {
@@ -3576,7 +3576,7 @@
 ]
 },
 "files": {
-"CHANGELOG.txt": "08068a2c960de11a1e4f3d241f146e6db37766d4e19cfc9caa41d6f687e0fd25",
+"CHANGELOG.txt": "ef5224a5dc628f9442c5613b0e8bdce357801db2a4d1ff761f0feb3fcd8601be",
 "README.txt": "c04e636586e0aa241e053a6334b6effb9a316f4e078faa9a4c78268c25b2faf1",
 "config.json": "ab65287d2a9fe234cb3c1e8055186604d02a5760a219e54c52de2bd250c48c40",
 "include/bits/stdc++.h": "1545f1f4b55b3acb866effca73203f3a9131773f147331cbf4e983ebf36d6cc9",
@@ -6444,7 +6444,7 @@
 "problems/batch/Mock_15/6/16.in": "fa51db1b131a31f1330fffeb1450ca7a5a26be9d0687dcadd91b6de57637eb9a",
 "problems/batch/Mock_15/6/16.out": "8a77cd01c2d22b41f271d1d1f9085591f1b20ba1f1b819186975c1c0b3c158a4",
 "problems/batch/Mock_15/6/manifest.json": "0dd0b0ca4e80420f87da12ec8acaa7ec4ecf7a01ce50940e38120eb387236be4",
-"problems/batch/problems.json": "e904cd10ef1d63cc2f252179caa4b6162f48c1de364e3ec3247f4457108fae54",
+"problems/batch/problems.json": "699c4cf16c72c5808b649d196c961d76e0d7b019dafd0914d78067c3a371bbc1",
 "problems/batch/sets.json": "a6af07b0ebe6908baea0eb6d86f4aab40f420cad1f28f8a939b282f7908ee351",
 "report.py": "31a0b6ab4c4400ffaa944ef373eb1f1bce776a86dbe9c71b254854f7521f0c93",
 "updater.py": "ad5f844c5f346eded11867cf4640e82565a2524b823f06ef4d48b802ab807a7a"
@@ -6463,27 +6463,27 @@
 "student/Guide.pdf"
 ],
 "Mock_01/1/1_Counting_Digits.pdf": [
-"59e1c0d155ec6e879fb1fb0f605a00abf94b48c46fc8cb0c571c64601a4a9d94",
+"b109eb7ce086153f7719427613c39217d45d304980c8ac1276fe16df30cc278a",
 "student/Mock_01/1/1_Counting_Digits.pdf"
 ],
 "Mock_01/2/2_Find_and_Replace.pdf": [
-"9c6d99b8186c004b37bc8bcf82da13571b3d1c0d816d20a91bc77a8792929ae3",
+"3f2efc4e6f069e29888fabee0343f34fac78423bd8a9d4e80759540fb3fbd6a9",
 "student/Mock_01/2/2_Find_and_Replace.pdf"
 ],
 "Mock_01/3/3_Attendance.pdf": [
-"14e973028ed56c2694a891bc1dca4b62d0e35e3c2e9e091c71b4f1d5ad0291ee",
+"2c2fd5f61a768086cd8b2e9896d5fb6d3cface9212ec34fca0889ed8f8da2ce3",
 "student/Mock_01/3/3_Attendance.pdf"
 ],
 "Mock_01/4/4_Magic_Square.pdf": [
-"f96bbe586cfb6a02644a75b6b27cc54ab72dfbf5a77a76c9ae606db3ac8c6a19",
+"aefc8647a6647029977c00d34ea77858484fda4179251059fe3b2b7db9f270fb",
 "student/Mock_01/4/4_Magic_Square.pdf"
 ],
 "Mock_01/5/5_Printer_Queue.pdf": [
-"dee14a236c5c3642555125006ce6ff4e85a5bf55a5d97f1f29dbebd34e5a44fa",
+"3c8748391659ed5616b2264c625d74175272fef256a5cd90456938ab73911ccb",
 "student/Mock_01/5/5_Printer_Queue.pdf"
 ],
 "Mock_01/6/6_Robot_Loop.pdf": [
-"b82e2bbbf346edd1dba7943958180ec1fa996aa2e494e5cdc2c4b0d77cd0911e",
+"1472879d3f5e53223b6578aa9eb3def068f93b28ce232e4d15b25e50e38bba48",
 "student/Mock_01/6/6_Robot_Loop.pdf"
 ],
 "Mock_01/Makefile": [
@@ -6491,7 +6491,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_01/Mock_01.pdf": [
-"5855508ff87e39fea83bf1a712597195dd74cb844bd778fd42334aea9007155c",
+"00992f3bf1419949bf9cef80304cc53fb07052bbd98b058a860513b5848351ee",
 "student/Mock_01/Mock_01.pdf"
 ],
 "Mock_01/judge.bat": [
@@ -6499,27 +6499,27 @@
 "student/set_files/judge.bat"
 ],
 "Mock_02/1/1_Minesweeper.pdf": [
-"45cf80d276072b5322de27134f1a8a8b50028c0bb05e453b5637a927dacac3c7",
+"8ac56b3e7b42c2602ea9393c8d365bcfa024588014e83f533b9afdde5d7bf217",
 "student/Mock_02/1/1_Minesweeper.pdf"
 ],
 "Mock_02/2/2_Dice_Faces.pdf": [
-"df4cbe630a95481487591f2dd12d1bb73d352e4172cfd1b9f3add45ad069cdd0",
+"bcc96968760a5875fada28b8eafd1c49a2b264ab8b773acce3857b2fe30a1d3c",
 "student/Mock_02/2/2_Dice_Faces.pdf"
 ],
 "Mock_02/3/3_Score_Statistics.pdf": [
-"54437e5bfae36d2810baacf7ddfe8b5bd7feb5dbe1ef65752235d7eeb73cfc7e",
+"57c08f26b405a79dfe5f01a8c2b4df7203fe1292165890be2ff8e37e978d781c",
 "student/Mock_02/3/3_Score_Statistics.pdf"
 ],
 "Mock_02/4/4_Twos_Complement.pdf": [
-"343538983958778d029dc44982cc8a5bc12d9e4e168a9a22930faf988cf0a485",
+"b460ff729af4ad46aef4d1567e101bf6adc5595f2470cb12dcc721a8d5f8122f",
 "student/Mock_02/4/4_Twos_Complement.pdf"
 ],
 "Mock_02/5/5_Undo_and_Redo.pdf": [
-"3dc558e60759e134d4693e874544db6aa1f899333061ac3f3e8ba6c5c42c461d",
+"892e821f82392ce726055843b42b4ae786606e8002ceff896a773a36366147ed",
 "student/Mock_02/5/5_Undo_and_Redo.pdf"
 ],
 "Mock_02/6/6_Cutting_Cakes.pdf": [
-"b317bef790905ebee3d1048ee83e9d9657114ac72b19576d512ca41a4e7d3297",
+"0c5b112a4950f0293a73dfe06f0fea8f816101bddbf77bf696ea77c10527802e",
 "student/Mock_02/6/6_Cutting_Cakes.pdf"
 ],
 "Mock_02/Makefile": [
@@ -6527,7 +6527,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_02/Mock_02.pdf": [
-"92ab2f62799e1dee04e00780d9aa638a44e37ab7c65fd0e34ecd433ce9d295cb",
+"7c0e5d6d6e372dac88f5f6af67dd7c36e8bbfaa6f5ebd3c4bfd883c338631784",
 "student/Mock_02/Mock_02.pdf"
 ],
 "Mock_02/judge.bat": [
@@ -6535,27 +6535,27 @@
 "student/set_files/judge.bat"
 ],
 "Mock_03/1/1_Divisible_Sum.pdf": [
-"19df54351a0a3e4df28647757132e0b621d6b412e7eebc3a432029535145a2bc",
+"c73da350176d900ab4c88e20b51c974434f8246a4697fc69e312f4d95f56339c",
 "student/Mock_03/1/1_Divisible_Sum.pdf"
 ],
 "Mock_03/2/2_Charity_Auction.pdf": [
-"bfd35dc8d8da21e07b0640540451615fa3cea556319a287a83d9a10e7fc92db2",
+"7d738368e327b96d47dd3c7aae9e6cdf179bbf941175fb8391e36711ac8b3d95",
 "student/Mock_03/2/2_Charity_Auction.pdf"
 ],
 "Mock_03/3/3_Train_Cars.pdf": [
-"36e47eb1ab87f24d569619bfc4d2daf8a8f1c3a0c7bff32c0e91207297da1fae",
+"6c6c80d0074b79ff3bc4fe90d16defb5cf0fe9bf2e1e2d42a915ae60c748f959",
 "student/Mock_03/3/3_Train_Cars.pdf"
 ],
 "Mock_03/4/4_Balanced_Ternary.pdf": [
-"584737fc71ce02fc1a8cb6b16280dec7bac2d8b58dab1abf5bde2423c81dc1f8",
+"1b792e165983b8bf6d3f2d85011c01cdbb1b2dd99ba53d3cb0f27715db04ec8d",
 "student/Mock_03/4/4_Balanced_Ternary.pdf"
 ],
 "Mock_03/5/5_Trailing_Zeros_of_Factorials.pdf": [
-"0108965d63db01455a6df5a3c3d3b7180b2ab0cc31112815ca4206cd19e28692",
+"39db8c21297cef552f41744fde45c8f880e5843cefa4ca40823c34229011a0e2",
 "student/Mock_03/5/5_Trailing_Zeros_of_Factorials.pdf"
 ],
 "Mock_03/6/6_Rails.pdf": [
-"47f3f08634b7492411f5b692f0dc0867d7cfa0c73dfec21bb0a70a250c0fa340",
+"b40a8cac2bcc4de8f0c110934452492d74c2a5691a172337aae537d3d0dd0c0d",
 "student/Mock_03/6/6_Rails.pdf"
 ],
 "Mock_03/Makefile": [
@@ -6563,7 +6563,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_03/Mock_03.pdf": [
-"215045d04d66a2c68a77bc4e908bd82aa2bdd88e7381b3ca053eaa6ae4c38d8b",
+"b6cbdc47a06e8b9c86c51e8b4fdd6c3f7e8e3c4052cc482d47243c8f2e1ba81d",
 "student/Mock_03/Mock_03.pdf"
 ],
 "Mock_03/judge.bat": [
@@ -6571,27 +6571,27 @@
 "student/set_files/judge.bat"
 ],
 "Mock_04/1/1_Lucky_Pair.pdf": [
-"1229171c8e83683e4d1215feff841b544d7cefcd45de5e6a41bcee1a973bed27",
+"f8fb810c78f04cb0c18a71dd854b4239aa6085ee008bf9a1745ed5b532e89c16",
 "student/Mock_04/1/1_Lucky_Pair.pdf"
 ],
 "Mock_04/2/2_Counting_Squares_and_Rectangles.pdf": [
-"9fdf493ec7be8a409ca2608cd979f13aa45f3683db604d4014a639bfa73408e1",
+"39f6630a5ca5c5c95816922f71ab99eea25eeb204d75cf6b65ba97fee90c325b",
 "student/Mock_04/2/2_Counting_Squares_and_Rectangles.pdf"
 ],
 "Mock_04/3/3_Lattice_Points_on_a_Segment.pdf": [
-"a56b31c0288bc89bd1e4a69e82659c4cc7e156563a18f013b5dda4868ecd2b00",
+"e1cbccfc914a8bf5f1641114fa416509d8af0089e6a08fe0a1fe8c9a36cdce79",
 "student/Mock_04/3/3_Lattice_Points_on_a_Segment.pdf"
 ],
 "Mock_04/4/4_One_Edit_Away.pdf": [
-"fc3d2e03232dae843d3a79e17c656e1474aa4453cd33f597a79717077cf25141",
+"8c315795d1e2b4d76d83418890eff493d3045bc4d7f13111e29eb34c413cc08e",
 "student/Mock_04/4/4_One_Edit_Away.pdf"
 ],
 "Mock_04/5/5_Determinant.pdf": [
-"62501469793efa9cfc6dd7c8c653f5cc1bbe2c6d31f2962155bbf31ba9c4f9d1",
+"ebc103240dc88b0bfa59deb3f463698028be59381a658853893ef8a5bdddb449",
 "student/Mock_04/5/5_Determinant.pdf"
 ],
 "Mock_04/6/6_RoundRobin_Schedule.pdf": [
-"b35c297d513d186e9a40af993de598018afd37cf3ddb99f05285d2f1c7814a58",
+"40904b5eb12c0b320c6e9def30e30ebb290939243df0fd45dcecee775d7da801",
 "student/Mock_04/6/6_RoundRobin_Schedule.pdf"
 ],
 "Mock_04/Makefile": [
@@ -6599,7 +6599,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_04/Mock_04.pdf": [
-"87a82d4a918043544932f857c54921e5564d37a1c80ca541786b951aa4ab2b0b",
+"2050de2caf0d9c152cade897e9b0217667d995b25509296228e11ac139d445e0",
 "student/Mock_04/Mock_04.pdf"
 ],
 "Mock_04/judge.bat": [
@@ -6607,27 +6607,27 @@
 "student/set_files/judge.bat"
 ],
 "Mock_05/1/1_Thai_ID_Check_Digit.pdf": [
-"2ac8a2dc9caeab95dcc726a405223a7b207f8ac2c07fff75dcb741ef11600d6c",
+"1b336bece5fad09711d04745d09d4d7390050f4d6b37f4b0c144fa07075c8dde",
 "student/Mock_05/1/1_Thai_ID_Check_Digit.pdf"
 ],
 "Mock_05/2/2_Twin_Cousin_and_Sexy_Primes.pdf": [
-"e4e48b5758c77d42e32fc0258b472d10782a100048c19e21394ddf4df976d316",
+"a41e32adedc9e7d40aa274c358c2e278bc29ebd28885c02fea5d4f9cd1f95028",
 "student/Mock_05/2/2_Twin_Cousin_and_Sexy_Primes.pdf"
 ],
 "Mock_05/3/3_Balanced_Brackets.pdf": [
-"154b1643e3a30e405b6bcaf5c961142ba645919a57e6066c5a34e0aa8a22866d",
+"2a05727dd4c38ca2942aadcbdf31c2f2f57b1ea938ee6da66a7a270faf4dabc7",
 "student/Mock_05/3/3_Balanced_Brackets.pdf"
 ],
 "Mock_05/4/4_Two_Rectangles.pdf": [
-"b67b8eb5acba1ec6b2663b507a0310dd9a0288dd431cdbd6adeeff6b883691d2",
+"a0c4d011b787784d0a1cdf93b78a0329abe0aacdae5d25f5d27c410f97171c0c",
 "student/Mock_05/4/4_Two_Rectangles.pdf"
 ],
 "Mock_05/5/5_TopRight_Corner.pdf": [
-"c7a09e62a74e166e633909bdb973d7cd09ebcce2fa4389e6d4ae841189695cab",
+"922a4727ba48297f99245e645b043bb9c66d0c49fb97f7a36d31676d61a9215b",
 "student/Mock_05/5/5_TopRight_Corner.pdf"
 ],
 "Mock_05/6/6_Exact_Age.pdf": [
-"84766f89cb48f0792dd07fb800d71a77c33aeef9dc813853b491012bff966da4",
+"8f3a0209c3cfd9d75c4259ecce00b86f0deca8a51d7e17c81c26730442522e88",
 "student/Mock_05/6/6_Exact_Age.pdf"
 ],
 "Mock_05/Makefile": [
@@ -6635,7 +6635,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_05/Mock_05.pdf": [
-"501f9c43101174d0501784ff7b7166a0551da786db4428934a4587978d931c2a",
+"d6d9842466a057f8c0810063ee2e60f2afca2a5c3b38fa3c1907cab44aa3f625",
 "student/Mock_05/Mock_05.pdf"
 ],
 "Mock_05/judge.bat": [
@@ -6643,27 +6643,27 @@
 "student/set_files/judge.bat"
 ],
 "Mock_06/1/1_Array_Explorer.pdf": [
-"0ef32aa1d4803694646f592a5d7aef6166bf98da665616b181d366ee9964e591",
+"c0b27e82b028e80e771192be16575a06e1e7deb3f5ad87d2ad35e8cfb1c9273f",
 "student/Mock_06/1/1_Array_Explorer.pdf"
 ],
 "Mock_06/2/2_Parity_Bit.pdf": [
-"1825a393a5bf6d12008541732d8c39319737f9ffb6dd5849e1cf92ba50505a59",
+"49a35869f516c491d93ab69b8aab7b8a04532a9fa5439328fa45471a56013e9e",
 "student/Mock_06/2/2_Parity_Bit.pdf"
 ],
 "Mock_06/3/3_Sort_Trace.pdf": [
-"c090e38b8690f08de312b4bc603d2c0579e6f66e488116882925cf079707e49f",
+"9303a47b3a2b0e8fd293a87c2c4065e26758284b2e657d466f3e54ee9057c2dd",
 "student/Mock_06/3/3_Sort_Trace.pdf"
 ],
 "Mock_06/4/4_Discount_Receipt.pdf": [
-"7f69641ec9a4deb1f97012ed2aa0fc6c655de528d6d7a0205032a8c4a2ff3073",
+"6b3c129d85433c68a13152050104da38f5044efe2a604a214e4cb3b812ec6e03",
 "student/Mock_06/4/4_Discount_Receipt.pdf"
 ],
 "Mock_06/5/5_Seating_Arrangements.pdf": [
-"7cb7d2d88a869bf96c3d851922aed35b6be9097fd8021418f32a6133b2517a15",
+"1f95bca6955e79c8476332f37c1c5d175c8efa3f94adc061f7da7b07a8f4b600",
 "student/Mock_06/5/5_Seating_Arrangements.pdf"
 ],
 "Mock_06/6/6_Truth_Table.pdf": [
-"8a209269918af06bacfe7a2002b08e1bd155130187ccdae51e9fc8abcddafe54",
+"d6837b6ad881e9309454660f2bfbdac9688122d9bc6973f7f277bd42b8ac842f",
 "student/Mock_06/6/6_Truth_Table.pdf"
 ],
 "Mock_06/Makefile": [
@@ -6671,7 +6671,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_06/Mock_06.pdf": [
-"ec0a5059f17c96307e863d5a6dff404f0ae136409e81e4a693f0d598973b0a5d",
+"6cc1547755bf0b98c103d99c95e1589ba78d4b57eb4f0ef7e0097b6d209df4c6",
 "student/Mock_06/Mock_06.pdf"
 ],
 "Mock_06/judge.bat": [
@@ -6679,27 +6679,27 @@
 "student/set_files/judge.bat"
 ],
 "Mock_07/1/1_Letter_Statistics.pdf": [
-"2bd3334c302d7e01ec24058a2376f4ec520fedeb7bce79d6d69ca1e92ea4f45e",
+"3116b3ca1d8cd604e189004383632d3046a19a7e212d1e871fb8b291e84d7077",
 "student/Mock_07/1/1_Letter_Statistics.pdf"
 ],
 "Mock_07/2/2_Two_Cooks_Queue.pdf": [
-"23c3511b3c14b1a2e21553d85675da59aa5b23ab6f350247bd5da637814c6a33",
+"5b6b9d46be72dd826f96ab7dd81e1bb435679c20ae8a94aed9e92108de7d30fc",
 "student/Mock_07/2/2_Two_Cooks_Queue.pdf"
 ],
 "Mock_07/3/3_Progressive_Income_Tax.pdf": [
-"494a5d7c55da2196c4af70acc23ef2ecdffc46fe75f096d4e302f12ab2ff6072",
+"90f546fdae4b5f4bb86a6419daa2eca457134ec5a76427c96eb07f9ef640034b",
 "student/Mock_07/3/3_Progressive_Income_Tax.pdf"
 ],
 "Mock_07/4/4_Flood_Volume.pdf": [
-"56e4522a9d7d0e3905f6be7c7c0ad01cc2fb98a45d88933ed9eef77e2f00eda4",
+"cc2fa06af1194bbba965c7449d050473e56cc70a61e57b02288a47a92af89df5",
 "student/Mock_07/4/4_Flood_Volume.pdf"
 ],
 "Mock_07/5/5_League_Table.pdf": [
-"f75ca2017eb0033f2d10fccff9bab8ec923bb058f859ca4c5b8a61902c04d0cd",
+"537616f7641350a01f4fc7d88df8370c86efbd9aa948345768341bc128b6603d",
 "student/Mock_07/5/5_League_Table.pdf"
 ],
 "Mock_07/6/6_Digits_to_Target.pdf": [
-"5fb5e2db3b24649a8b0f24097baf6f1799f7fbaad153e08eeaac9b02ee75b98c",
+"ed791a48529845097543f3ff4ec0d71b25e771d454f4d5ba4d56d803af4a93ba",
 "student/Mock_07/6/6_Digits_to_Target.pdf"
 ],
 "Mock_07/Makefile": [
@@ -6707,7 +6707,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_07/Mock_07.pdf": [
-"4e86f90d9e883cc76a308c48ad0d035679eb66b99cffb776fe1e24100e607bbd",
+"ab5778fba6a5deb96f9f9bcdfbc924502c82cbb349b3e3659f82c7a8b4a7d555",
 "student/Mock_07/Mock_07.pdf"
 ],
 "Mock_07/judge.bat": [
@@ -6715,27 +6715,27 @@
 "student/set_files/judge.bat"
 ],
 "Mock_08/1/1_Name_Title.pdf": [
-"dd960ebb8eb47c65f9ae20b99f134d2503876933c0cb1aeb34d2739d328a435b",
+"e02f0a8122bea07e71bdcf7bda840e01d1ef26b1f9ab04f9d0a14e3ebac51038",
 "student/Mock_08/1/1_Name_Title.pdf"
 ],
 "Mock_08/2/2_Sudoku_Checker.pdf": [
-"7d1f7c54798a8c93166f70d3d402eb92dfc9c9d32ce54f97ea05c5109cb6602c",
+"d895b4dff8e4c7fa1e572bedf7828a696dedcfbb8fecf39a2efa976e03e6174d",
 "student/Mock_08/2/2_Sudoku_Checker.pdf"
 ],
 "Mock_08/3/3_Tower_of_Hanoi.pdf": [
-"1d1f547774edbcf41e78edd827a5016a31c485c1bb2959aeb95d65401bcaedda",
+"be4822c97609d7207aa4d7a963eac7b5a99a7f8470b20717771fdd46b99a10d0",
 "student/Mock_08/3/3_Tower_of_Hanoi.pdf"
 ],
 "Mock_08/4/4_All_Subsets.pdf": [
-"d73a811ff8806e80d1484d4fe47223d22c34c203479fa408aada320669940f6a",
+"7395f46ec8f1df88665ea0a0c7f3976b03d25ccfbb10c0184096f380f0da0db5",
 "student/Mock_08/4/4_All_Subsets.pdf"
 ],
 "Mock_08/5/5_Text_Justification.pdf": [
-"e324a9d9b61db371313ca3a21645962bb6aa0e5d2b60963b1c384740d4e8092a",
+"be995ab74536cc1f7fca7928c429fdd446980ebb69c0123c17576fadd306b6dc",
 "student/Mock_08/5/5_Text_Justification.pdf"
 ],
 "Mock_08/6/6_Overlapping_Clock_Hands.pdf": [
-"db967117e40424d8a3cfc250a7b0f42752b4ad0cd79b0064b07b4840ec7bc9b8",
+"0a8c4ac2db23a24576e03cc1027ac54f3ddc3a123b865073e04974a93994d160",
 "student/Mock_08/6/6_Overlapping_Clock_Hands.pdf"
 ],
 "Mock_08/Makefile": [
@@ -6743,7 +6743,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_08/Mock_08.pdf": [
-"2c2394c9c1ee9f14378a2d21fcf4fc923284a388de46b933dc394457e4b4de01",
+"dd1a11ea2ad16d1ad1685c78564c218e8daa52d61729ce77ad5d745e73170969",
 "student/Mock_08/Mock_08.pdf"
 ],
 "Mock_08/judge.bat": [
@@ -6751,27 +6751,27 @@
 "student/set_files/judge.bat"
 ],
 "Mock_09/1/1_Symmetric_Matrix.pdf": [
-"df204e0b61688f1a2e11f53268a9c2f359f35c76f7454705b587b3313ef61604",
+"25075a6680ec27034f29e7e6b527fb053be4759d771675ac1b814e5111767efc",
 "student/Mock_09/1/1_Symmetric_Matrix.pdf"
 ],
 "Mock_09/2/2_Kaprekars_Routine.pdf": [
-"7daf8643097e5a29ccbbf8dc37ce3b199d41fbb77cb656bee2230a7beb9912f3",
+"89258d0e5b5dc31595bfadf767a7672fa2d4a4d54dbba067580447ecbb7ea4d1",
 "student/Mock_09/2/2_Kaprekars_Routine.pdf"
 ],
 "Mock_09/3/3_LookandSay.pdf": [
-"63f41696606faa82a6efb309c8429ca76e2a9c74e91147e88ff5bb23ea0d8a8e",
+"ad55a6c67ef229666a9c31910e756e3d8f88d8fc188f3777042d1fdb546da778",
 "student/Mock_09/3/3_LookandSay.pdf"
 ],
 "Mock_09/4/4_Big_Fibonacci.pdf": [
-"66a06e97704d115dc3a9aab670060f3956ec431983f8ab1f98bea7a56f65e7cd",
+"e86a806e3067de184e334470a0a637298ad7d8e5995afa1bead9cde21e006219",
 "student/Mock_09/4/4_Big_Fibonacci.pdf"
 ],
 "Mock_09/5/5_2048_Game.pdf": [
-"49801fb40f805792edd5c8d74f0acdb068595c537cdbdb884fe464392620287e",
+"2e80b92cfc2e8c8d3bedb0acaf9bc47639f4a4f5de7dc98463cb3851a1ff7d21",
 "student/Mock_09/5/5_2048_Game.pdf"
 ],
 "Mock_09/6/6_Snake.pdf": [
-"971116093f74b6e5efe7bd1d65e40813513d206e0020a263a506f7fb50dd1891",
+"13f0dc81619ee4985f7bb8ffc69d08ac4d24b2be28dc6139ba2bad512c8ad0cc",
 "student/Mock_09/6/6_Snake.pdf"
 ],
 "Mock_09/Makefile": [
@@ -6779,7 +6779,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_09/Mock_09.pdf": [
-"26ff42c7da26e21733088be200a216e991dc6670dab88632e5711fb363a17891",
+"890b048edbf637c69a55a1269979138b8e71e8f4346990e755833c3af821d4b7",
 "student/Mock_09/Mock_09.pdf"
 ],
 "Mock_09/judge.bat": [
@@ -6787,27 +6787,27 @@
 "student/set_files/judge.bat"
 ],
 "Mock_10/1/1_Triangle_Type.pdf": [
-"0b4d3d58339e572847091d9f4344d92c4e462fff63837b5a45b1e6a784e20c99",
+"bcf187abb4955ab5f20627b360dc167612998db124f6f1be36b3fa6a8bae54e9",
 "student/Mock_10/1/1_Triangle_Type.pdf"
 ],
 "Mock_10/2/2_Parking_Fee.pdf": [
-"ad938efb7ae5ba616be01fe1bf3740ab5f950adb5a3dd83a517e8c869ee8cf01",
+"88ffdf819112f17cd24271aeb04d3a1cc8564d001a7fd8f48a550f298b948616",
 "student/Mock_10/2/2_Parking_Fee.pdf"
 ],
 "Mock_10/3/3_Digital_Signal_Graph.pdf": [
-"704c7db0c8916df46451090bd521f04a3d5a8bec47329205829d912d4a82c01f",
+"565ffa047ed2240f0150debfc612853b414af8fba4fe7b6965dd8ecea7a80848",
 "student/Mock_10/3/3_Digital_Signal_Graph.pdf"
 ],
 "Mock_10/4/4_Digit_Power_Cycle.pdf": [
-"6e6d44da63c10897436c9dc2077d73e3af5ce532b57801464b802a68adff59e0",
+"1154464c2de966e6ab1f6a07d342f67025a7a9375596b99799968370cd5a92d8",
 "student/Mock_10/4/4_Digit_Power_Cycle.pdf"
 ],
 "Mock_10/5/5_Permutation_Rank.pdf": [
-"6eb47a43d400cc1a6759273eb44623207534f6821b719c83fa4eaedd4549857f",
+"467dd5b568c94752eccb6f924a028d98f50a6d33e2e2f4e1636bf442d4bc16f9",
 "student/Mock_10/5/5_Permutation_Rank.pdf"
 ],
 "Mock_10/6/6_Maze.pdf": [
-"d6a7c3b924cc1a8a6163b21340c2ffc4e86db3bce8a71c66c18f5f3046de6fee",
+"00d16fd938490aeb578d0bfe793459a5f5e14f24113eb6d33413973541101860",
 "student/Mock_10/6/6_Maze.pdf"
 ],
 "Mock_10/Makefile": [
@@ -6815,7 +6815,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_10/Mock_10.pdf": [
-"8e0260808aae5ff3e1c1060bee84ea3987ec687cffc102b0b01963f4618245de",
+"6b6087f1f7a965f6bc26c862e0eb723e09e08eb2c90aedaafdd91d0ec84c7b73",
 "student/Mock_10/Mock_10.pdf"
 ],
 "Mock_10/judge.bat": [
@@ -6823,27 +6823,27 @@
 "student/set_files/judge.bat"
 ],
 "Mock_11/1/1_Primes_Around_N.pdf": [
-"39de53d93c48c45f92cc37be6272536d41aa7d9ca85d1ad1b0cc1af5f700fd48",
+"8ec5e9ff1a5f061ba0653e68312f803ff77f16560bcbb7deefb6b4bbeb063321",
 "student/Mock_11/1/1_Primes_Around_N.pdf"
 ],
 "Mock_11/2/2_Luhn_Check.pdf": [
-"b6916884ecbf26f8ab5c6711cf3818e2d1e5817b859433b1cc01f92847898ec1",
+"03ea099806db2fe4762dba7997e43e43aa5c6de607add169c80d85dc6a2ac715",
 "student/Mock_11/2/2_Luhn_Check.pdf"
 ],
 "Mock_11/3/3_Diagonal_Numbering.pdf": [
-"166cd8aa6cd7c3a45bccb4d62e13e2cf09ebebfd6c345afe3c88b8505c9a8ecf",
+"9d2b2e6307c49026cb1cc5ad561db1c5f53f1fd6a312a643e5ef949d03b4f61a",
 "student/Mock_11/3/3_Diagonal_Numbering.pdf"
 ],
 "Mock_11/4/4_Triangles_from_Points.pdf": [
-"46995f23302c6c9d0ffc7e4572513f70cb9d6aa1c6bea0d77540503de69d5681",
+"f36f8696faf7a5f44fd8db7a2f7008e89c63b253b504e44800d44e7dee53820e",
 "student/Mock_11/4/4_Triangles_from_Points.pdf"
 ],
 "Mock_11/5/5_Thai_Number_Words.pdf": [
-"2938249019cc862b609add32bc83cab283292896bda5d626ed727422385967e1",
+"8a1ba091f777f01b79b02736d3b16b5c8ee58fcaf5ff958bca602eb77f6ef3ed",
 "student/Mock_11/5/5_Thai_Number_Words.pdf"
 ],
 "Mock_11/6/6_Othello.pdf": [
-"b390ffcdb60964a5bf006446c7d8b625bbabaa8068f65bde558f105d3a20edb7",
+"524979b670158e43be814f1900ad21b5377204f63d58a8704070adcbd55d297e",
 "student/Mock_11/6/6_Othello.pdf"
 ],
 "Mock_11/Makefile": [
@@ -6851,7 +6851,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_11/Mock_11.pdf": [
-"836ffb37b57bf256f89f8a44d76a03aef5ac65772765ff7b11b6766265127f99",
+"b039474e033158e80eec18ae0d24560af7bced4e5694a67a6bed1147e52760cb",
 "student/Mock_11/Mock_11.pdf"
 ],
 "Mock_11/judge.bat": [
@@ -6859,27 +6859,27 @@
 "student/set_files/judge.bat"
 ],
 "Mock_12/1/1_Floyds_Triangle.pdf": [
-"72e3d23b506316c8c1e2d3078e9744c044fc7a3d292be4f27539ab67396c432f",
+"642527468a6cc8bcc337899547e4ace95ea1bdc1f9feaade6775cbb879709946",
 "student/Mock_12/1/1_Floyds_Triangle.pdf"
 ],
 "Mock_12/2/2_Hex_Color.pdf": [
-"5f361bd4b73437cac1dc6f526cbb1f4d6ced24ffca3613a2f4da199250cf9b49",
+"96470611b1287447d54e21383c9f1f0d60bddb1a552d82d230cbdb3cd765eb36",
 "student/Mock_12/2/2_Hex_Color.pdf"
 ],
 "Mock_12/3/3_Every_Second_Person.pdf": [
-"f3954d3b6832f23236aa76b5148bc70efea430c40a015c80393b3f0be1d946cf",
+"b3343a96e13d2f466641e94b4b8fe3ed7f692115c244dc3c76d6a0b3209ef093",
 "student/Mock_12/3/3_Every_Second_Person.pdf"
 ],
 "Mock_12/4/4_Paint_Bucket.pdf": [
-"abae3ed0e3a058f2873ea1ed6d44aefcca17ad8e3c07f09b63e7e2f4ffd8e8c5",
+"325d2d99081b59e03a7a4e2177c34bca03c71ead96b155a30963f6a51d25235f",
 "student/Mock_12/4/4_Paint_Bucket.pdf"
 ],
 "Mock_12/5/5_Knights_and_Knaves.pdf": [
-"86b96a790733a6470d69e60a4bf83ce05eac68953481e3049864b1222d0f2ef7",
+"235b6d84583e5e7132c7698aa9203893ec6b063e2439e17b50f1e06af9a9378f",
 "student/Mock_12/5/5_Knights_and_Knaves.pdf"
 ],
 "Mock_12/6/6_Diagonals_of_a_Polygon.pdf": [
-"edab930abb004c02d222eb9a738a870d860750bc7f003ea766d8675b5ef14526",
+"2e1aa86cc0c1dcee53660d9ee8d552d16077641c3816fe35d093d0fd4a1e6a02",
 "student/Mock_12/6/6_Diagonals_of_a_Polygon.pdf"
 ],
 "Mock_12/Makefile": [
@@ -6887,7 +6887,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_12/Mock_12.pdf": [
-"cbc03283432e045afea9fb3514b617fb630ae8fac4f129c1e9521cb005ed2c65",
+"f59aa231ed49c9c9346e07ae947619a6c9070a9d9b95fe5362f74aba2dd948e3",
 "student/Mock_12/Mock_12.pdf"
 ],
 "Mock_12/judge.bat": [
@@ -6895,27 +6895,27 @@
 "student/set_files/judge.bat"
 ],
 "Mock_13/1/1_Lockers.pdf": [
-"e8f34156695967df21468da7f0380bf67e0d0d88dc1cf9394256752265f997e1",
+"7e858ee2f4e4d9e73b4e47a3a90f8f4c8dc3cbe3690c3779a6bfd1321251c7fc",
 "student/Mock_13/1/1_Lockers.pdf"
 ],
 "Mock_13/2/2_Mothers_Day.pdf": [
-"2cb28f5898a112170560068d84ff11d280880910b7b9c5499ed23db07a098d96",
+"86e58b43d0e6dbc2e7d69d2ecd858068ab3c87d0a904fa300697ec5cac60acc2",
 "student/Mock_13/2/2_Mothers_Day.pdf"
 ],
 "Mock_13/3/3_Set_Operations.pdf": [
-"5b90ee1ccfd0f5e1b882beb3fd6afbe1fabdb12b3323e530b166a40384860914",
+"145b7d9383589f0d84ecf462716c3e1205a67320ce10c9cccbf1ba895a722994",
 "student/Mock_13/3/3_Set_Operations.pdf"
 ],
 "Mock_13/4/4_Binary_Concatenation.pdf": [
-"88f37e201fcd30aa077346c42761b883184f1280aa46682d5ad64d9e0460b7b2",
+"de86e3a33e9c949992ca117133dfb3cce9f98b5a5c80162194fba6ab76952deb",
 "student/Mock_13/4/4_Binary_Concatenation.pdf"
 ],
 "Mock_13/5/5_TicTacToe_Checker.pdf": [
-"51c4c66a6c7f90c3f00c4365778f5301b93650690e99947b353c59a5f60466a6",
+"fa19e702611df4080861a3282404168a9189cf262447efea251de20c5b31cc78",
 "student/Mock_13/5/5_TicTacToe_Checker.pdf"
 ],
 "Mock_13/6/6_Molar_Mass.pdf": [
-"ec87cbd7c6471b843c07b1996b1692ab18a69db51a17e88b0c10356b1d3e0cb6",
+"0ab743d5cf1612c06e96b679b26946ab5c80ca45ce46ee0726b892f9ae06bd16",
 "student/Mock_13/6/6_Molar_Mass.pdf"
 ],
 "Mock_13/Makefile": [
@@ -6923,7 +6923,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_13/Mock_13.pdf": [
-"85aee25195b74df273e72c2054775a9dcdb10392bc4d1ad9e9eaa54b0b64b028",
+"8dc66968722196b1d31e14f0b3f9d72c3475adea4fd46230c054507b89cf49c7",
 "student/Mock_13/Mock_13.pdf"
 ],
 "Mock_13/judge.bat": [
@@ -6931,27 +6931,27 @@
 "student/set_files/judge.bat"
 ],
 "Mock_14/1/1_Almost_Anagram.pdf": [
-"a8969432e76998e7b851adba6c28ae1afb2d25b954ce258cca5052a4355eb001",
+"a89b026c27b6107a8a037d4083e97d42fe9cd66601e41113c3ac57b96c264ad7",
 "student/Mock_14/1/1_Almost_Anagram.pdf"
 ],
 "Mock_14/2/2_Base_Conversion.pdf": [
-"1620d0f65d98c9a381caf345eefebe5d2bc5db1cdeb60154eb3c1d4f012a9412",
+"8b45164d918e9f32df1010d64e3757ddb725b938082adb525c50722d0efbd146",
 "student/Mock_14/2/2_Base_Conversion.pdf"
 ],
 "Mock_14/3/3_Prime_Factorization.pdf": [
-"62364281c23c566d80384e2f24773139eaeff7861dfde1ade299837c57ee2a3c",
+"29be9739141748adbc42c0229b01557701ae408f29b093ff122ddbdf97c54c5b",
 "student/Mock_14/3/3_Prime_Factorization.pdf"
 ],
 "Mock_14/4/4_Guess_the_Formula.pdf": [
-"5f0d3f66bca8baab5bd742ca4781eded8d2a966df93b17df14f67289ae5fae3e",
+"b1a36223b1c7f8fdca5a2ceff40b67f0ebfb41bedd4605f3c65c3686d396aaeb",
 "student/Mock_14/4/4_Guess_the_Formula.pdf"
 ],
 "Mock_14/5/5_Bowling_Score.pdf": [
-"8da2a9acbf43839d290396635dbe5a2b7f6feba786f5f1e0792ebf1c34779e26",
+"7a797166c9ace56934f4c68fe76b6ae266e240e71d159288cbf94eaca351d4b0",
 "student/Mock_14/5/5_Bowling_Score.pdf"
 ],
 "Mock_14/6/6_Minesweeper_Reveal.pdf": [
-"fcc24e5853dba7fc1b42bfff8d0b2f160f1932b06e51f8f87c9b304def1d6da3",
+"cb0e4ff890bb55e192d4c2fe335829c544e25eff80990662130b37078f2e4613",
 "student/Mock_14/6/6_Minesweeper_Reveal.pdf"
 ],
 "Mock_14/Makefile": [
@@ -6959,7 +6959,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_14/Mock_14.pdf": [
-"b94646e80690cc27608e02320cfc24cb2c39c492526dacfcebce1bcca1a674c7",
+"2167a573f15eac3e5e43451aebdbee78d1f4cd24c5a2baa7d46b248306dd6727",
 "student/Mock_14/Mock_14.pdf"
 ],
 "Mock_14/judge.bat": [
@@ -6967,27 +6967,27 @@
 "student/set_files/judge.bat"
 ],
 "Mock_15/1/1_Palindromic_Primes.pdf": [
-"ce4af2e98de95ef7ef9ec28bbac19bd4b6bc38f8922d629f9f54b6cfee1164aa",
+"60863b8b19b21d12c5de952858272d007fb0c0a5aa39018b11a5d3571903686e",
 "student/Mock_15/1/1_Palindromic_Primes.pdf"
 ],
 "Mock_15/2/2_Stalactites.pdf": [
-"988e4c094b221378f9deddfeb8d932ae707d90b348847a8051e928bd8b5a0feb",
+"05eb817a1ad82c57cf49fed1aa4ac3988fc38b9bde97a255a31667e45bb01d65",
 "student/Mock_15/2/2_Stalactites.pdf"
 ],
 "Mock_15/3/3_Election_Count.pdf": [
-"cb0d627087f174a4a32948ed5d1be59cf716fc8b2984b9cc349f47c44d8dac12",
+"a812bb21883561557844e8f3d17ec06ed9ac8f0b9439f1fbc0e2fe81c968c6a2",
 "student/Mock_15/3/3_Election_Count.pdf"
 ],
 "Mock_15/4/4_Menu_Choice.pdf": [
-"112112f804728a38191cb3186cce81a859f3ae7239af7e3dce1eb1cd42231251",
+"aca056c1cccf4966eba2d06a11e3f27f6f87750ff208ee175c1ee3ae6c613e86",
 "student/Mock_15/4/4_Menu_Choice.pdf"
 ],
 "Mock_15/5/5_Chain_Bombs.pdf": [
-"b5a049351e0ffeba162f1fbc6607c01035d0e13b23ee5852ea237087eb6b3f11",
+"001c9178bc2f31cdfec544c00b863f0bedee99190352cf18ae71b1fcf116ab63",
 "student/Mock_15/5/5_Chain_Bombs.pdf"
 ],
 "Mock_15/6/6_Two_Lines.pdf": [
-"363235100e66589a15bf70dbb5d81e065e8e3209e7f60f489a10bdcfeb2864ee",
+"9566754be2efaea1dc90a0f210ab1c5fc11d5e676f2d7c5af80b49ce719d43fe",
 "student/Mock_15/6/6_Two_Lines.pdf"
 ],
 "Mock_15/Makefile": [
@@ -6995,7 +6995,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_15/Mock_15.pdf": [
-"1921dca7b6e669893ea5615fac1590af26eeb96a07312c7e7b902dd963e412b6",
+"260babbbbd903f6b1863c1d44171eff41b250f1af575c2ed1117275a3b5218a5",
 "student/Mock_15/Mock_15.pdf"
 ],
 "Mock_15/judge.bat": [
@@ -7578,7 +7578,7 @@
 "": "core/",
 "problems/": "problems/"
 },
-"version": "3.2.0"
+"version": "3.3.0"
 },
 "managed": {
 ".vscode/settings.json": [

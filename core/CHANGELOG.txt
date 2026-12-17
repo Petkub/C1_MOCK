@@ -1,5 +1,12 @@
 POSN Practice Judge - changes
 
+3.3  A short story at the start of every problem. Tasks, limits, samples and tests are unchanged, and your code
+     files are never changed.
+     - Every problem statement (each problem's PDF and the set PDF Mock_KK.pdf) now opens with a short story. The
+       task itself is the same: same input, output, limits, samples and tests, so a solution that passed still
+       passes.
+     - 9 problems have a new Thai title (e.g. Mock_01/5 Printer Queue is now "เครื่องพิมพ์ห้องสตาฟ"). English titles,
+       folders and file names stay the same.
 3.2  Reports to your teacher (DumbBot) and more reliable updates. Problems, limits, samples, tests and PDFs are
      unchanged, and your code files are never changed.
      - Reports to your teacher: the first time you judge on a computer, the judge asks for the student code your

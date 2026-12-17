@@ -36,7 +36,7 @@
   "samples": 6
  },
  "9": {
-  "title": "หาสูตรจากตาราง",
+  "title": "ค่าจากเครื่องวัด",
   "en": "Guess the Formula",
   "dir": "Mock_14/4",
   "samples": 6
@@ -138,7 +138,7 @@
   "samples": 6
  },
  "119": {
-  "title": "จำนวนลบแบบ two's complement",
+  "title": "เลขบนจอเครื่องรุ่นเก่า",
   "en": "Two's Complement",
   "dir": "Mock_02/4",
   "samples": 5
@@ -198,13 +198,13 @@
   "samples": 6
  },
  "16": {
-  "title": "แปลงเลขฐาน",
+  "title": "นัดกี่โมงกันแน่",
   "en": "Base Conversion",
   "dir": "Mock_14/2",
   "samples": 5
  },
  "18": {
-  "title": "ฐานสามสมดุล",
+  "title": "จดหมายจากพี่รหัส",
   "en": "Balanced Ternary",
   "dir": "Mock_03/4",
   "samples": 6
@@ -342,13 +342,13 @@
   "samples": 6
  },
  "53": {
-  "title": "graph สัญญาณ digital",
+  "title": "วาดสัญญาณ digital",
   "en": "Digital Signal Graph",
   "dir": "Mock_10/3",
   "samples": 6
  },
  "54": {
-  "title": "ติดตามการเรียงลำดับ",
+  "title": "ไพ่ของครูวิ",
   "en": "Sort Trace",
   "dir": "Mock_06/3",
   "samples": 6
@@ -462,7 +462,7 @@
   "samples": 6
  },
  "83": {
-  "title": "ต่อเลขฐานสอง",
+  "title": "คำถามสัมภาษณ์งาน",
   "en": "Binary Concatenation",
   "dir": "Mock_13/4",
   "samples": 6
@@ -522,13 +522,13 @@
   "samples": 5
  },
  "97": {
-  "title": "queue ร้านข้าวมันไก่",
+  "title": "พ่อครัวสองคน",
   "en": "Two Cooks Queue",
   "dir": "Mock_07/2",
   "samples": 5
  },
  "98": {
-  "title": "queue ของเครื่องพิมพ์",
+  "title": "เครื่องพิมพ์ห้องสตาฟ",
   "en": "Printer Queue",
   "dir": "Mock_01/5",
   "samples": 6
