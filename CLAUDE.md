@@ -215,7 +215,7 @@ Propose the design and wait for approval before writing it.
   updater before the fix still wrote the backed-up problems.json's hash into `Judge/.moves_done`, so the finished
   update skipped its moves for good. Now `follow_moves` neither moves nor records until the installed manifest lists
   the installed problems.json, and the run that installs a new manifest first drops that hash when the replaced
-  manifest lists the backed-up problems.json itself (no moves from it can have run). Regression
+  manifest lists the backed-up problems.json itself (its moves have not run on this layout yet). Regression
   `test_interrupted_moves`: a normal update as the reference, the same update stopped by a locked file in this
   updater and in the last release's (`RELEASED_UPDATER`), each finished by one normal run, and a later release with
   the same problems.json (no second moves).

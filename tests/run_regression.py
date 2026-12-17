@@ -1242,6 +1242,47 @@ def same_release(repo2, tmp, version, marker):
     return repo3
 
 
+def test_forget_moves_unreadable():
+    """forget_moves (the .moves_done repair at an update) never blocks an update: a Judge/.moves_done that is not UTF-8
+    or is a folder is left alone, and a bad line is dropped while others stay (verifier finding, 2026-12-17)."""
+    import importlib.util
+    print("forget_moves: an unreadable .moves_done never blocks an update")
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "core", "updater.py")
+    spec = importlib.util.spec_from_file_location("forget_updater_%d" % os.getpid(), path)
+    u = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(u)
+    tmp = tempfile.mkdtemp(prefix="judge_forget_")
+    try:
+        def sha(b):
+            return hashlib.sha256(b).hexdigest()
+        def judge(done):
+            d = tempfile.mkdtemp(dir=tmp)
+            for top in ("", u.BACKUP):
+                os.makedirs(os.path.join(d, top, "problems", "batch"), exist_ok=True)
+            open(os.path.join(d, "problems", "batch", "problems.json"), "wb").write(b"NEW")
+            open(os.path.join(d, u.BACKUP, "problems", "batch", "problems.json"), "wb").write(b"OLD")
+            if done is not None:
+                open(os.path.join(d, u.MOVES_DONE), "wb").write(done)
+            return d, {"files": {u.PROBLEMS_JSON: sha(b"OLD")}}
+        for name, done in (("not UTF-8", b"\xff\xfe\xfa\x80garbage\n"), ("a folder", None)):
+            d, local = judge(done)
+            if done is None:
+                os.makedirs(os.path.join(d, u.MOVES_DONE))
+            try:
+                u.forget_moves(d, local)
+                err = ""
+            except Exception as e:  # noqa: BLE001
+                err = "%s: %s" % (type(e).__name__, e)
+            check(not err, ".moves_done %s: the update goes on" % name, err)
+        d, local = judge((sha(b"A") + "\n" + sha(b"OLD") + "\n").encode())
+        u.forget_moves(d, local)
+        with open(os.path.join(d, u.MOVES_DONE), encoding="utf-8") as f:
+            left = f.read().split()
+        check(left == [sha(b"A")], "the half-done update's line is dropped, other lines stay", str(left))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def test_interrupted_moves():
     """An update that stops after the Judge files are in (a package file another program holds open, e.g. a PDF in a
     viewer on Windows) must not lose that release's moves (found 2026-12-17): the old process went on into
@@ -1764,6 +1805,7 @@ def main():
     test_fast_update()
     test_future_update()
     test_interrupted_moves()
+    test_forget_moves_unreadable()
     test_old_layout_update()
     test_update_resilience()
     test_data()

@@ -691,9 +691,11 @@ def moves_due(judge_dir, manifest, old):
 
 def forget_moves(judge_dir, local):
     """Just before a new manifest is installed (local: the installed one): when the problems.json in Judge/.backup/
-    is the one local lists, this update is the one that replaced it, so no moves for it can have been done yet. An
-    updater before 2026-12-18 recorded it in Judge/.moves_done anyway when this update stopped half-way: drop it, so
-    follow_moves runs them. An OSError while rewriting the file fails the update (the next run tries again)."""
+    is the one local lists, this update is the one that replaced it, so its moves have not run on this layout yet (a
+    release that reuses an older problems.json byte for byte needs its moves again too). An updater before this fix
+    recorded it in Judge/.moves_done anyway when this update stopped half-way: drop it, so follow_moves runs them. An
+    unreadable or undecodable file is left alone; an OSError while rewriting it fails the update (the next run tries
+    again)."""
     old = file_sha(os.path.join(judge_dir, BACKUP, *PROBLEMS_JSON.split("/")))
     files = local.get("files") if isinstance(local, dict) else None
     if old is None or not isinstance(files, dict) or files.get(PROBLEMS_JSON) != old:
@@ -702,7 +704,7 @@ def forget_moves(judge_dir, local):
     try:
         with open(marker, encoding="utf-8") as f:
             done = f.read().split()
-    except OSError:
+    except (OSError, ValueError):            # missing, a folder, or not UTF-8: never block the update
         return
     if old in done:
         with open(marker + ".tmp", "w", encoding="utf-8") as f:
