@@ -6,11 +6,14 @@ C1 has the same updater). Ported from C2_PRACTICE tests/windows_update.py.
                                            to this build
   python tests/windows_update.py --live    live GitHub: the oldest, the field and the newest published versions to the
                                            release on GitHub
+  python tests/windows_update.py --zip URL a fresh install from the release zip (a GitHub release asset): unpacked
+                                           (Windows: Expand-Archive), judge.bat judges a correct solution with
+                                           reports pointed at tools/fake_report_server.py (ACCEPTED, nothing sent
+                                           before --login), then `judge update` against GitHub main says up to date
 
 Run by .github/workflows/windows-update.yml on windows-latest (native Windows Python); it also runs on Linux and
 macOS (the lock cases need Windows and are skipped elsewhere). Same file in C1_PRACTICE and C1_MOCK (CONFIG below).
-C1 has no release tags: CONFIG lists every published version with its commit on main (the last one with that
-VERSION). The older layouts (Topic_K, Mock_K) update through their own updaters' bootstrap views: run_regression.py
+CONFIG lists every published version with its release commit (tags v4.3.0 / v3.2.0 on: the same commits). The older layouts (Topic_K, Mock_K) update through their own updaters' bootstrap views: run_regression.py
 "From the Topic_K layout" / "From the old layout".
 
 Local mode (this build served over local HTTP as one version above every release):
@@ -32,13 +35,17 @@ import functools, hashlib, http.server, io, json, os, re, shutil, subprocess, sy
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO_NAME = os.path.basename(REPO)
-CONFIG = {      # versions: (version, commit on main) of every published release of the current layout, oldest first
+CONFIG = {      # versions: (version, release commit) of every published release of the current layout, oldest first
+    # ok: (set folder, judge.bat argument, code file) of the problem samples/batch/primes_ok.cpp solves (--zip)
     "C1_PRACTICE": dict(name="C1_Practice", field="4.2.0", set_dir="03_Primes_and_Divisors",
                         code="03_Primes_and_Divisors/01/03-01.cpp", bat_arg="1", gh="Petkub/C1_PRACTICE",
-                        versions=[("4.0.0", "3310f58"), ("4.1.0", "099ad6a"), ("4.2.0", "66c4f4e")]),
+                        ok=("03_Primes_and_Divisors", "1", "03_Primes_and_Divisors/01/03-01.cpp"),
+                        versions=[("4.0.0", "3310f58"), ("4.1.0", "099ad6a"), ("4.2.0", "66c4f4e"), ("4.2.1", "7aca049"),
+                                  ("4.3.0", "313f903"), ("4.4.0", "968cc85")]),
     "C1_MOCK": dict(name="Mock_Test", field="3.1.1", set_dir="Mock_01",
-                    code="Mock_01/1/M01-1.cpp", bat_arg="1", gh="Petkub/C1_MOCK",
-                    versions=[("3.0.0", "ce35b88"), ("3.1.0", "96b76c4"), ("3.1.1", "79fcef9"), ("3.1.2", "1603b96")]),
+                    code="Mock_01/1/M01-1.cpp", bat_arg="1", gh="Petkub/C1_MOCK", ok=("Mock_05", "2", "Mock_05/2/M05-2.cpp"),
+                    versions=[("3.0.0", "ce35b88"), ("3.1.0", "96b76c4"), ("3.1.1", "79fcef9"), ("3.1.2", "1603b96"),
+                              ("3.2.0", "8b56e99"), ("3.3.0", "aac886d")]),
 }[REPO_NAME if REPO_NAME in ("C1_PRACTICE", "C1_MOCK") else
   ("C1_MOCK" if os.path.isdir(os.path.join(REPO, "student", "Mock_01")) else "C1_PRACTICE")]
 WIN = os.name == "nt"
@@ -153,8 +160,8 @@ def serve(folder, hang=()):
     return srv, f"http://127.0.0.1:{srv.server_address[1]}/"
 
 
-def env_for(url):
-    env = dict(os.environ, JUDGE_REPORT_URL="off", NO_COLOR="1")
+def env_for(url, report="off"):
+    env = dict(os.environ, JUDGE_REPORT_URL=report, NO_COLOR="1")
     env.pop("JUDGE_NO_UPDATE", None)
     if url:
         env["JUDGE_UPDATE_URL"] = url
@@ -164,9 +171,9 @@ def env_for(url):
     return env
 
 
-def run(cmd, cwd, url, timeout=900):
+def run(cmd, cwd, url, timeout=900, report="off"):
     t0 = time.time()
-    p = subprocess.run(cmd, cwd=cwd, env=env_for(url), stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+    p = subprocess.run(cmd, cwd=cwd, env=env_for(url, report), stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                        stdin=subprocess.DEVNULL, timeout=timeout)
     return p.returncode, p.stdout.decode("utf-8", "replace"), time.time() - t0
 
@@ -177,12 +184,12 @@ def ctrl_shift_b(root, url, timeout=900):
     return run([PY, os.path.join(root, "Judge", "judge.py"), f, "--no-color"], os.path.dirname(f), url, timeout)
 
 
-def judge_bat(root, arg, url):
-    d = os.path.join(root, CONFIG["set_dir"])
+def judge_bat(root, arg, url, set_dir=None, report="off"):
+    d = os.path.join(root, set_dir or CONFIG["set_dir"])
     if WIN:
-        return run(["cmd", "/c", "judge.bat", arg], d, url)
+        return run(["cmd", "/c", "judge.bat", arg], d, url, report=report)
     a = "--update" if arg == "update" else arg                # elsewhere: what judge.bat does
-    return run([PY, os.path.join(os.pardir, "Judge", "judge.py"), a, "--no-color"], d, url)
+    return run([PY, os.path.join(os.pardir, "Judge", "judge.py"), a, "--no-color"], d, url, report=report)
 
 
 def version_of(root):
@@ -396,9 +403,47 @@ def live_mode():
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def zip_mode(url):
+    """A fresh install from the release zip at url, as a student makes it: judge one correct solution, then update."""
+    import urllib.request, zipfile
+    sys.path.insert(0, os.path.join(REPO, "tools"))
+    from fake_report_server import FakeServer
+    tmp = tempfile.mkdtemp(prefix="win_zip_")
+    try:
+        z = os.path.join(tmp, os.path.basename(url.split("?")[0]) or "package.zip")
+        with urllib.request.urlopen(url, timeout=600) as r, open(z, "wb") as f:
+            shutil.copyfileobj(r, f)
+        print(f"{REPO_NAME}: fresh install from {url} ({os.path.getsize(z) / 1e6:.1f} MB, sha256 {sha(z)}) on {sys.platform}")
+        root = os.path.join(tmp, CONFIG["name"])
+        if WIN:                                                   # what Windows "Extract All" does
+            subprocess.run(["powershell", "-NoProfile", "-Command", f"Expand-Archive -LiteralPath '{z}' -DestinationPath '{root}'"],
+                           check=True)
+        else:
+            zipfile.ZipFile(z).extractall(root)
+        check(os.path.isfile(os.path.join(root, "Judge", "judge.py")), "the zip unpacks to the package (Judge/judge.py at its top)")
+        set_dir, arg, code_file = CONFIG["ok"]
+        shutil.copy(os.path.join(REPO, "samples", "batch", "primes_ok.cpp"), os.path.join(root, *code_file.split("/")))
+        srv = FakeServer({})
+        try:
+            code, out, dt = judge_bat(root, arg, None, set_dir=set_dir, report=srv.start())
+        finally:
+            srv.stop()
+        check(code == 0 and "ACCEPTED" in out and "Not logged in" in out and not srv.requests,
+              f"`judge {arg}` (judge.bat in {set_dir}) on {code_file}: ACCEPTED in {dt:.1f} s, 0 report requests before "
+              f"--login ({len(srv.requests)})", out)
+        code, out, dt = judge_bat(root, "update", None)
+        check(code == 0 and "up to date" in out, f"then `judge update` against GitHub main: up to date ({dt:.1f} s)", out)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 if __name__ == "__main__":
     t0 = time.time()
-    (live_mode if "--live" in sys.argv[1:] else local_mode)()
+    args = sys.argv[1:]
+    if "--zip" in args:
+        zip_mode(args[args.index("--zip") + 1])
+    else:
+        (live_mode if "--live" in args else local_mode)()
     print(f"\n{len(FAILED)} failed of {sum(1 for r in RESULTS if r[0] != 'info')} checks, {time.time() - t0:.0f} s"
           + (": " + "; ".join(FAILED) if FAILED else ""))
     sys.exit(1 if FAILED else 0)

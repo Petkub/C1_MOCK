@@ -3,15 +3,20 @@ name: windows-update
 # Updates the way students run them on Windows (tests/windows_update.py): every published version of the one-folder-per-problem layout
 # through what Ctrl+Shift+B and judge.bat run, a PDF locked by a viewer, an interrupted run, the one-line recovery.
 # Live mode (workflow_dispatch, live: true): the release on GitHub, from the oldest and newest earlier versions.
+# Zip mode (workflow_dispatch, zip_url: a release asset URL): a fresh install from that zip, judged, then updated.
 on:
   push:
-    branches: [c1-phase3, release-r1]
+    branches: [c1-phase3, release-r1, c1-fix1]
   workflow_dispatch:
     inputs:
       live:
         description: "test the release on GitHub instead of a local server"
         type: boolean
         default: false
+      zip_url:
+        description: "a release zip URL: fresh install from it (judge.bat, no report before --login, then up to date)"
+        type: string
+        default: ""
 
 jobs:
   windows:
@@ -33,8 +38,13 @@ jobs:
         continue-on-error: true
         run: Get-MpComputerStatus | Select-Object AMServiceEnabled,RealTimeProtectionEnabled,OnAccessProtectionEnabled | Format-List
       - name: Update tests (local server)
-        if: ${{ !inputs.live }}
+        if: ${{ !inputs.live && !inputs.zip_url }}
         run: python tests/windows_update.py
       - name: Update tests (live GitHub)
-        if: ${{ inputs.live }}
+        if: ${{ inputs.live && !inputs.zip_url }}
         run: python tests/windows_update.py --live
+      - name: Fresh install from the release zip
+        if: ${{ inputs.zip_url }}
+        env:
+          ZIP_URL: ${{ inputs.zip_url }}
+        run: python tests/windows_update.py --zip "$env:ZIP_URL"
