@@ -1,5 +1,10 @@
 POSN Practice Judge - changes
 
+3.3.1  The login message fits Camp 1 too. Problems, limits, samples, tests and PDFs are unchanged, and your
+       code files are never changed.
+       - After a login the judge said "for C2_Practice and C2_Mock" and spoke of your teacher's "sheet". Now it
+         says the login is for every judge package on this computer (or for this package only, when you use
+         Judge/.student), and that your results go to your teacher and to your own Discord channel.
 3.3  A short story at the start of every problem. Tasks, limits, samples and tests are unchanged, and your code
      files are never changed.
      - Every problem statement (each problem's PDF and the set PDF Mock_KK.pdf) now opens with a short story. The

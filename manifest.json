@@ -73,7 +73,7 @@
 },
 "create_only": {},
 "files": {
-"CHANGELOG.txt": "ef5224a5dc628f9442c5613b0e8bdce357801db2a4d1ff761f0feb3fcd8601be",
+"CHANGELOG.txt": "47d89fe68c3f774c3751ed6b87695834b04c0545ac255f02262334a175dc8c8a",
 "README.txt": "c04e636586e0aa241e053a6334b6effb9a316f4e078faa9a4c78268c25b2faf1",
 "config.json": "ab65287d2a9fe234cb3c1e8055186604d02a5760a219e54c52de2bd250c48c40",
 "include/bits/stdc++.h": "1545f1f4b55b3acb866effca73203f3a9131773f147331cbf4e983ebf36d6cc9",
@@ -2943,7 +2943,7 @@
 "problems/batch/Mock_15/6/manifest.json": "0dd0b0ca4e80420f87da12ec8acaa7ec4ecf7a01ce50940e38120eb387236be4",
 "problems/batch/problems.json": "699c4cf16c72c5808b649d196c961d76e0d7b019dafd0914d78067c3a371bbc1",
 "problems/batch/sets.json": "a6af07b0ebe6908baea0eb6d86f4aab40f420cad1f28f8a939b282f7908ee351",
-"report.py": "31a0b6ab4c4400ffaa944ef373eb1f1bce776a86dbe9c71b254854f7521f0c93",
+"report.py": "dc1c83fe95ce4ea7cbd2210abd0f0968c593e234effabac824fe367941c00030",
 "updater.py": "ad5f844c5f346eded11867cf4640e82565a2524b823f06ef4d48b802ab807a7a"
 },
 "managed": {
@@ -3576,7 +3576,7 @@
 ]
 },
 "files": {
-"CHANGELOG.txt": "ef5224a5dc628f9442c5613b0e8bdce357801db2a4d1ff761f0feb3fcd8601be",
+"CHANGELOG.txt": "47d89fe68c3f774c3751ed6b87695834b04c0545ac255f02262334a175dc8c8a",
 "README.txt": "c04e636586e0aa241e053a6334b6effb9a316f4e078faa9a4c78268c25b2faf1",
 "config.json": "ab65287d2a9fe234cb3c1e8055186604d02a5760a219e54c52de2bd250c48c40",
 "include/bits/stdc++.h": "1545f1f4b55b3acb866effca73203f3a9131773f147331cbf4e983ebf36d6cc9",
@@ -6446,7 +6446,7 @@
 "problems/batch/Mock_15/6/manifest.json": "0dd0b0ca4e80420f87da12ec8acaa7ec4ecf7a01ce50940e38120eb387236be4",
 "problems/batch/problems.json": "699c4cf16c72c5808b649d196c961d76e0d7b019dafd0914d78067c3a371bbc1",
 "problems/batch/sets.json": "a6af07b0ebe6908baea0eb6d86f4aab40f420cad1f28f8a939b282f7908ee351",
-"report.py": "31a0b6ab4c4400ffaa944ef373eb1f1bce776a86dbe9c71b254854f7521f0c93",
+"report.py": "dc1c83fe95ce4ea7cbd2210abd0f0968c593e234effabac824fe367941c00030",
 "updater.py": "ad5f844c5f346eded11867cf4640e82565a2524b823f06ef4d48b802ab807a7a"
 },
 "managed": {

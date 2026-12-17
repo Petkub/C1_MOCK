@@ -186,6 +186,8 @@ def first_login(c):
     lf = c.login_file() or {}
     c.check(code == 0 and "Hello Petkub" in out and "ACCEPTED" in out and lf.get("code") == GOOD and lf.get("verified_at")
             and lf.get("report") is True and lf.get("sync") is True, "right code + two yes: logged in, checked", out[:1200])
+    c.check(f"Logged in as {GOOD} for every judge package on this computer." in out and "C2_Practice and C2_Mock" not in out
+            and "sheet" not in out, "the login text names no camp's packages and no sheet (true in C1 and C2)", out[:1200])
     ev = c.srv.raw[-1] if len(c.srv.raw) > n else {}
     c.check(ev.get("student") == GOOD and ev.get("pkg") == c.pkg and ev.get("slot_path") == c.rel and ev.get("score") == 100
             and set(ev.get("verdicts", "")) == {"A"} and ev.get("attempt", 0) >= 1 and not c.outbox(),
@@ -212,6 +214,9 @@ def shared_login(c):
             str(c.srv.raw[-1].get("student")))
     code, out, _ = c.judge(["--report", "status"], cwd=c.pdir.replace(c.root, other), root=other)
     c.check(code == 0 and ".student" in out and OTHER in out, "--report status names the login file in use", out)
+    code, out, _ = c.judge(["--login", GOOD], interactive=True, inp="y\ny\nn\n", cwd=c.pdir.replace(c.root, other), root=other)
+    c.check(code == 0 and "only (Judge/.student)." in out and "every judge package" not in out,
+            "--login with Judge/.student: says it is for this package only", out[:1200])
     code, out, _ = c.judge(["--report", "status"])
     c.check(code == 0 and GOOD in out and "student.json" in out and "Waiting   0" in out,
             "--report status: student, login file, server, waiting results", out)

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
 Reports to the teacher and copies of the student's code (C2_PRACTICE_SRC/plans/GRADER_DESIGN.md).
-The same file ships in C2_Practice and C2_Mock (the regression tests compare the two); judge.py gives it a Package
-that describes its problems. Python 3.7+ standard library only.
+The same file ships in C1_Practice, C1_Mock, C2_Practice and C2_Mock (the regression tests compare them); judge.py
+gives it a Package that describes its problems. Python 3.7+ standard library only.
 
 What it does
   - Login once per computer: the student code from the teacher (<name>-XXXX) and two separate consents (send scores;
-    keep a copy of the code with the teacher). The login file is shared by both packages:
+    keep a copy of the code with the teacher). The login file is shared by every package on the computer:
       ~/.config/stupidgrader/student.json        (Windows: %APPDATA%\\stupidgrader\\student.json)
       Judge/.student                              (optional: used instead, for this package only)
   - After every judged solution one event (problem, score, verdicts, time; the code only when sync is on, at most
@@ -158,7 +158,7 @@ def shared_dir():
 
 
 def login_path(pkg):
-    """Judge/.student when it exists (this package only), else the login file shared by both packages."""
+    """Judge/.student when it exists (this package only), else the login file shared by every package."""
     local = os.path.join(pkg.judge_dir, LOCAL_LOGIN)
     return local if os.path.isfile(local) else os.path.join(shared_dir(), LOGIN_NAME)
 
@@ -468,8 +468,8 @@ def login_flow(pkg, st, url, login, code=None):
     """Ask (or take) the code, check it, then the consents. Returns 0 when logged in."""
     print()
     say(st, "Reports to your teacher", "bold")
-    note(st, "With your student code, the judge sends each result (problem, score, time) to your teacher's")
-    note(st, "sheet and to your own Discord channel. Judging works the same without it.")
+    note(st, "With your student code, the judge sends each result (problem, score, time) to your teacher")
+    note(st, "and to your own Discord channel. Judging works the same without it.")
     note(st, "(VS Code: click into this terminal panel first, then type)")
     tries = 0
     ans = None
@@ -508,7 +508,9 @@ def login_flow(pkg, st, url, login, code=None):
                          yes("Keep a copy of your code with your teacher, to move to another computer?", st))
     save_login(pkg, login)
     relabel(pkg, code)
-    say(st, f"Logged in as {code} for C2_Practice and C2_Mock on this computer.", "green")
+    where = (f"for {pkg.title} only (Judge/.student)" if os.path.basename(login_path(pkg)) == LOCAL_LOGIN
+             else "for every judge package on this computer")
+    say(st, f"Logged in as {code} {where}.", "green")
     note(st, f"scores {'on' if login['report'] else 'off'} · code copy {'on' if login['sync'] else 'off'} · "
              f"change with --report on|off, --sync on|off")
     saved = 0
@@ -690,7 +692,7 @@ def restore(pkg, st, zpath):
         say(st, "This is not a backup made with --backup.", "red")
         return 1
     if index.get("pkg") != pkg.name:
-        say(st, f"This backup is of the other package ({index.get('pkg')}); restore it there.", "red")
+        say(st, f"This backup is of another package ({index.get('pkg')}); restore it there.", "red")
         return 1
     pids = index.get("files", {})
     counts, kept = {"wrote": 0, "same": 0, "missing": 0}, []
