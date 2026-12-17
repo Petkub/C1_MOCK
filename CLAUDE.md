@@ -56,7 +56,7 @@ C1_MOCK/
     interactive/<name>/{problem.json, interactor.cpp, tests/NN.in}
     communication/<name>/{problem.json, manager.cpp, stub/, tests/}
   student/                      # student-side files outside Judge/ (copied by build_dist.py)
-    README.txt, Guide.pdf (1-page notice since 3.1.1), .vscode/, Mock_KK/Mock_KK.pdf, Mock_KK/<n>/<n>_<Title>.pdf (both from C1_MOCK_SRC)
+    README.txt, Guide.pdf (the student guide since 3.3.2; source C1_MOCK_SRC lib/guide.typ), .vscode/, Mock_KK/Mock_KK.pdf, Mock_KK/<n>/<n>_<Title>.pdf (both from C1_MOCK_SRC)
     set_files/{Makefile, judge.bat, template.cpp}   # Makefile, judge.bat in every set folder; template.cpp (empty)
                                                     # -> Mock_KK/<n>/M<KK>-<n>.cpp
   samples/                      # known-verdict programs used as regression tests

@@ -18,7 +18,7 @@ the differences). `CLAUDE.md` has the rules for working on the code with Claude 
 ```
 core/                  what students get inside Judge/   (judge.py, updater.py, include/, README.txt, CHANGELOG.txt)
 problems/batch/        test data: Mock_KK/N/01.in, 01.out, ..., manifest.json (the problem's tests) + problems.json + sets.json
-student/               the rest of the student package: README.txt, Guide.pdf (1-page notice since 3.1.1), .vscode/, Mock_KK/Mock_KK.pdf,
+student/               the rest of the student package: README.txt, Guide.pdf (the student guide since 3.3.2; source C1_MOCK_SRC lib/guide.typ), .vscode/, Mock_KK/Mock_KK.pdf,
                        Mock_KK/<n>/<n>_<Title>.pdf, set_files/ (Makefile, judge.bat, template.cpp -> M<KK>-<n>.cpp)
 tools/layout.py           the package's names (one folder per problem); judge.py and updater.py hold the same rules
 tools/moves/              problems.json of earlier releases (students' files follow their problems by English title)

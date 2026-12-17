@@ -73,7 +73,7 @@
 },
 "create_only": {},
 "files": {
-"CHANGELOG.txt": "47d89fe68c3f774c3751ed6b87695834b04c0545ac255f02262334a175dc8c8a",
+"CHANGELOG.txt": "cc02edbbb3d74af0e04026ddf7763779cf901d0352f11a2a0c416723d54bc819",
 "README.txt": "c04e636586e0aa241e053a6334b6effb9a316f4e078faa9a4c78268c25b2faf1",
 "config.json": "ab65287d2a9fe234cb3c1e8055186604d02a5760a219e54c52de2bd250c48c40",
 "include/bits/stdc++.h": "1545f1f4b55b3acb866effca73203f3a9131773f147331cbf4e983ebf36d6cc9",
@@ -2956,7 +2956,7 @@
 "student/.vscode/tasks.json"
 ],
 "Guide.pdf": [
-"6d794ce0d01d5e8ef8200ab44b8dee222a541372145044ea62b0fdc3787001dc",
+"4620e0b21f72f7733a868085abab4fd0ac09058666e0dba49ce656e9fa2de60b",
 "student/Guide.pdf"
 ],
 "Mock_01/Makefile": [
@@ -3132,7 +3132,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_15/Mock_15.pdf": [
-"260babbbbd903f6b1863c1d44171eff41b250f1af575c2ed1117275a3b5218a5",
+"d34bf2604951c353ed2c22421c0e299e0c391bcda9fce2fdde0df0bfeb422441",
 "student/Mock_15/Mock_15.pdf"
 ],
 "Mock_15/judge.bat": [
@@ -3140,7 +3140,7 @@
 "student/set_files/judge.bat"
 ],
 "README.txt": [
-"2d43e6779a6426bf08316dec9e181ef4cfe9dcb61a731a2f92e08fd65fef27d3",
+"6f2761777f00891fcc52d3195415c818d1360acdb5201ab27f5e0cc70a93fff8",
 "student/README.txt"
 ]
 },
@@ -3148,7 +3148,7 @@
 "": "core/",
 "problems/": "problems/"
 },
-"version": "3.3.1"
+"version": "3.3.2"
 },
 "full_v3": {
 "bundles": {
@@ -3576,7 +3576,7 @@
 ]
 },
 "files": {
-"CHANGELOG.txt": "47d89fe68c3f774c3751ed6b87695834b04c0545ac255f02262334a175dc8c8a",
+"CHANGELOG.txt": "cc02edbbb3d74af0e04026ddf7763779cf901d0352f11a2a0c416723d54bc819",
 "README.txt": "c04e636586e0aa241e053a6334b6effb9a316f4e078faa9a4c78268c25b2faf1",
 "config.json": "ab65287d2a9fe234cb3c1e8055186604d02a5760a219e54c52de2bd250c48c40",
 "include/bits/stdc++.h": "1545f1f4b55b3acb866effca73203f3a9131773f147331cbf4e983ebf36d6cc9",
@@ -6459,7 +6459,7 @@
 "student/.vscode/tasks.json"
 ],
 "Guide.pdf": [
-"6d794ce0d01d5e8ef8200ab44b8dee222a541372145044ea62b0fdc3787001dc",
+"4620e0b21f72f7733a868085abab4fd0ac09058666e0dba49ce656e9fa2de60b",
 "student/Guide.pdf"
 ],
 "Mock_01/1/1_Counting_Digits.pdf": [
@@ -6975,7 +6975,7 @@
 "student/Mock_15/2/2_Stalactites.pdf"
 ],
 "Mock_15/3/3_Election_Count.pdf": [
-"a812bb21883561557844e8f3d17ec06ed9ac8f0b9439f1fbc0e2fe81c968c6a2",
+"fc50bed0c588d627e86e0c086d3c57ca5b0c41ddda2e696e3a265379e5914aac",
 "student/Mock_15/3/3_Election_Count.pdf"
 ],
 "Mock_15/4/4_Menu_Choice.pdf": [
@@ -6995,7 +6995,7 @@
 "student/set_files/Makefile"
 ],
 "Mock_15/Mock_15.pdf": [
-"260babbbbd903f6b1863c1d44171eff41b250f1af575c2ed1117275a3b5218a5",
+"d34bf2604951c353ed2c22421c0e299e0c391bcda9fce2fdde0df0bfeb422441",
 "student/Mock_15/Mock_15.pdf"
 ],
 "Mock_15/judge.bat": [
@@ -7003,7 +7003,7 @@
 "student/set_files/judge.bat"
 ],
 "README.txt": [
-"2d43e6779a6426bf08316dec9e181ef4cfe9dcb61a731a2f92e08fd65fef27d3",
+"6f2761777f00891fcc52d3195415c818d1360acdb5201ab27f5e0cc70a93fff8",
 "student/README.txt"
 ]
 },
@@ -7578,7 +7578,7 @@
 "": "core/",
 "problems/": "problems/"
 },
-"version": "3.3.1"
+"version": "3.3.2"
 },
 "managed": {
 ".vscode/settings.json": [

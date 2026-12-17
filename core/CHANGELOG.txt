@@ -1,5 +1,11 @@
 POSN Practice Judge - changes
 
+3.3.2  A new Guide.pdf, and one limit added to Mock_15/3. Tests and other problems are unchanged, and your code
+       files are never changed.
+       - Guide.pdf is now the guide for the mock sets: install, judging, scoring, reports to your teacher,
+         updates and backup. Your old copy goes to Judge/.backup/_package/.
+       - Mock_15/3 (Election Count) now states that there are at most 1 000 different names. The tests already
+         kept to this, so a solution that passed still passes.
 3.3.1  The login message fits Camp 1 too. Problems, limits, samples, tests and PDFs are unchanged, and your
        code files are never changed.
        - After a login the judge said "for C2_Practice and C2_Mock" and spoke of your teacher's "sheet". Now it
