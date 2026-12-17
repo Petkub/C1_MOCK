@@ -3148,7 +3148,7 @@
 "": "core/",
 "problems/": "problems/"
 },
-"version": "3.3.0"
+"version": "3.3.1"
 },
 "full_v3": {
 "bundles": {
@@ -7578,7 +7578,7 @@
 "": "core/",
 "problems/": "problems/"
 },
-"version": "3.3.0"
+"version": "3.3.1"
 },
 "managed": {
 ".vscode/settings.json": [
