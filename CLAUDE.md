@@ -210,6 +210,15 @@ Propose the design and wait for approval before writing it.
   3.1 places (`moves` by English title from `problems_2.1.json`; the 30 problems that left the sets park the written
   file in `Mock_<old K, 2 digits>/old/<n>_<Title>.cpp`). Slots 7 and 8 no longer exist: their old empty starters go,
   their old test folders in `Judge/problems/batch/Mock_1x/7|8/` stay unused (the updater never deletes).
+- An update stopped half-way (fix 2026-12-18, `moves_due` / `forget_moves`, the same code in all four packages): when
+  a package file is locked after the Judge files are in, the previous release's manifest stays installed, and an
+  updater before the fix still wrote the backed-up problems.json's hash into `Judge/.moves_done`, so the finished
+  update skipped its moves for good. Now `follow_moves` neither moves nor records until the installed manifest lists
+  the installed problems.json, and the run that installs a new manifest first drops that hash when the replaced
+  manifest lists the backed-up problems.json itself (no moves from it can have run). Regression
+  `test_interrupted_moves`: a normal update as the reference, the same update stopped by a locked file in this
+  updater and in the last release's (`RELEASED_UPDATER`), each finished by one normal run, and a later release with
+  the same problems.json (no second moves).
 - Only an installed package updates (`Judge/judge.py` and `Judge/manifest.json` exist); `core/` in the repo never.
 - `--update` forces a check and prints the result; `--repair` also re-reads every installed file; `--no-update` skips it; the header box shows `Judge vX.Y`
   (from `Judge/manifest.json`). Recovery when `judge.py` itself is broken: `python3 ../Judge/updater.py`.

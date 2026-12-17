@@ -1193,6 +1193,188 @@ def test_future_update(root=None):
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+# ----------------------------------------------------------------------------- an update stopped half-way
+RELEASED_UPDATER = "1603b96"     # the last release's core/updater.py (3.1.2, before the .moves_done fix of 2026-12-18)
+
+
+def code_files(root):
+    """{path: text} of every .cpp file of a package outside Judge/."""
+    return {k: v.decode("utf-8", "replace") for k, v in outside_judge(root).items() if k.endswith(".cpp")}
+
+
+def update_lines(out):
+    """The lines of a judge run's output about the update and the moves (not the usage text)."""
+    return "\n".join(ln for ln in out.splitlines() if any(w in ln for w in ("Judge v", "restart", "pdate", "moved", " -> ")))
+
+
+def put(path, text):
+    """Write text as these exact bytes (no newline translation, so all copies of a package compare equal)."""
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "wb") as f:
+        f.write(text.encode("utf-8"))
+
+
+def released_updater(tmp):
+    """RELEASED_UPDATER's core/updater.py as a module, or None when the git history is not there (a shallow clone)."""
+    p = subprocess.run(["git", "-C", REPO, "show", RELEASED_UPDATER + ":core/updater.py"], stdout=subprocess.PIPE,
+                       stderr=subprocess.DEVNULL)
+    if p.returncode != 0 or not p.stdout:
+        return None
+    path = os.path.join(tmp, "released_updater.py")
+    with open(path, "wb") as f:
+        f.write(p.stdout)
+    spec = importlib.util.spec_from_file_location("released_updater_%d" % time.time_ns(), path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def same_release(repo2, tmp, version, marker):
+    """A copy of release repo2 as the release after it: a new VERSION and a marker line in judge.py, nothing else
+    (the same problems.json and the same moves)."""
+    repo3 = os.path.join(tmp, "repo3")
+    shutil.copytree(repo2, repo3)
+    with open(os.path.join(repo3, "VERSION"), "w") as f:
+        f.write(version + "\n")
+    with open(os.path.join(repo3, "core", "judge.py"), "a") as f:
+        f.write(f"\n# {marker}\n")
+    rebuild_manifest(repo3)
+    return repo3
+
+
+def test_interrupted_moves():
+    """An update that stops after the Judge files are in (a package file another program holds open, e.g. a PDF in a
+    viewer on Windows) must not lose that release's moves (found 2026-12-17): the old process went on into
+    follow_moves with the previous release's manifest, found no moves there and still wrote the backed-up
+    problems.json's hash into Judge/.moves_done, so the finished update skipped the moves for good (the files stayed
+    in slots that now hold other problems). Three copies of one package with the same written files: a normal
+    update (the reference), and an update stopped by a locked file, once in this updater and once in the last
+    release's updater (which records the hash: the case students on it meet). The next normal run must finish each
+    one exactly like the reference, a file the student writes in between is never overwritten, and a later release
+    with the same problems.json does not run the moves again."""
+    print("An update stopped after the Judge files are in, then finished by the next run")
+    tmp = tempfile.mkdtemp(prefix="judge_int_")
+    srv = None
+    try:
+        subprocess.run([sys.executable, os.path.join(REPO, "tools", "build_dist.py"), "--out", os.path.join(tmp, "ref"),
+                        "--no-zip"], check=True, stdout=subprocess.DEVNULL)
+        ref = os.path.join(tmp, "ref", "Mock_Test")
+        jrel = os.path.join("Judge", "judge.py")
+        repo2, _ = make_next_release(tmp)
+        with open(os.path.join(repo2, "manifest.json"), encoding="utf-8") as f:
+            m2 = json.load(f)
+        m2 = next((m2[k] for k in ("full_v4", "full_v3") if isinstance(m2.get(k), dict)), m2)   # the real view
+        old_sha = sha(os.path.join(ref, "Judge", "problems", "batch", "problems.json"))
+        pairs = (m2.get("moves") or {}).get(old_sha) or []
+        srcs = {s for s, _ in pairs}
+        written = {}
+        for s, _ in pairs:                      # the student wrote every file that the release moves
+            if os.path.isfile(os.path.join(ref, *s.split("/"))):
+                written[s] = f"// my code in {s}\nint helper(int x) {{ return 2 * x; }}\nint main() {{ return 0; }}\n"
+                put(os.path.join(ref, *s.split("/")), written[s])
+        late = next((d for _, d in pairs if "/old/" not in d and d not in srcs), None)    # a slot nothing leaves
+        late_text = "// written after the stopped update\nint main() { return 1; }\n"
+        managed = m2.get("managed") or {}
+        busy = next((rel for rel in sorted(managed, key=lambda r: (r != "README.txt", r))
+                     if os.path.isfile(os.path.join(ref, *rel.split("/")))
+                     and sha(os.path.join(ref, *rel.split("/"))) != managed[rel][0]), None)
+        check(len(written) >= 3 and late is not None and busy is not None,
+              "the next release moves at least 3 written files, has a slot that only receives one, changes a package file",
+              f"{pairs} {late} {busy}")
+        if len(written) < 3 or late is None or busy is None:
+            return
+        copies = {}
+        for name in ("this", "released"):
+            copies[name] = os.path.join(tmp, name, "Mock_Test")
+            shutil.copytree(ref, copies[name])
+        before = code_files(ref)
+        put(os.path.join(ref, *late.split("/")), late_text)     # the reference: written before its one update
+
+        srv, url = serve(repo2)
+        code_, out, _ = run_student(["--help", "--no-color"], ref, url, judge_path=jrel)
+        after = code_files(ref)
+        followed = all(after.get(s) != t and list(after.values()).count(t) == 1 for s, t in written.items())
+        check("restarting" in out and "moved with their problems" in out and followed and after.get(late) == late_text
+              and old_sha in (read(os.path.join(ref, "Judge", ".moves_done")) or "").split(),
+              "a normal update (the reference): every written file follows its problem, the file in the receiving slot "
+              "stays (the incoming one goes to old/), the hash is recorded", update_lines(out))
+        code_, out, _ = run_student(["--help", "--no-color"], ref, url, judge_path=jrel)
+        check("moved with" not in out and "restarting" not in out and code_files(ref) == after,
+              "the reference's next run is quiet (no moves again)", update_lines(out))
+        want = outside_judge(ref)
+
+        old_mod = released_updater(tmp)
+        for name, root in copies.items():
+            judge_dir = os.path.join(root, "Judge")
+            u = load_updater(judge_dir) if name == "this" or old_mod is None else old_mod
+            locked = os.path.abspath(os.path.join(root, *busy.split("/")))
+            real = u.replace_file
+
+            def replace_file(src, dest, bak, real=real, locked=locked):  # Windows: a file open in another program
+                if os.path.abspath(dest) == locked:
+                    raise PermissionError(13, "The process cannot access the file because it is being used")
+                return real(src, dest, bak)
+            u.replace_file = replace_file
+            try:
+                with update_url(url):
+                    r = u.check(judge_dir)
+                    moved = u.follow_moves(judge_dir)       # the old process goes on (judge.py: show_moves)
+            finally:
+                u.replace_file = real
+            marker = os.path.join(judge_dir, ".moves_done")
+            done = (read(marker) or "").split()
+            check(r.status == "failed" and "marker-" in (read(os.path.join(judge_dir, "judge.py")) or "")
+                  and installed_version(judge_dir) == build_version() and not moved
+                  and all(code_files(root).get(k) == v for k, v in before.items()),
+                  f"{name} updater: a locked package file stops the update after the Judge files are in; nothing moves "
+                  "with the old manifest", f"{r.status} {r.message} {moved}")
+            if name == "this":
+                check(old_sha not in done, "this updater does not record the hash while the update is unfinished",
+                      str(done))
+            elif old_mod is not None:
+                check(old_sha in done, f"the released updater ({RELEASED_UPDATER}) records the hash: the bug", str(done))
+            else:
+                with open(marker, "a", encoding="utf-8") as f:     # what the released updater writes
+                    f.write(old_sha + "\n")
+                print(f"  (no git history: {RELEASED_UPDATER}'s updater not run; its .moves_done line written instead)")
+            put(os.path.join(root, *late.split("/")), late_text)        # the student goes on in the new slot
+            if os.path.exists(os.path.join(judge_dir, ".update_check")):   # later (the released updater wrote the
+                os.remove(os.path.join(judge_dir, ".update_check"))         # 10-minute stamp before its check)
+            code_, out, _ = run_student(["--help", "--no-color"], root, url, judge_path=jrel)
+            got = outside_judge(root)
+            diff = sorted(k for k in set(got) | set(want) if got.get(k) != want.get(k))
+            check("restarting" in out and "moved with their problems" in out and not diff
+                  and installed_version(judge_dir) == m2["version"]
+                  and (read(marker) or "").split().count(old_sha) == 1,
+                  f"{name} updater: the next normal run finishes the update and runs the moves: every file ends where "
+                  "the normal update put it, the file written in between is not overwritten, the hash recorded once",
+                  f"{diff[:8]}\n{update_lines(out)}")
+        srv.shutdown()
+        srv = None
+
+        # a later release with the same problems.json: Judge/.backup still holds the old one, the moves for it are
+        # still in the manifest, and they were done: nothing moves again
+        root = copies["this"]
+        judge_dir = os.path.join(root, "Judge")
+        repo3 = same_release(repo2, tmp, next_version(m2["version"]), "marker-same-problems")
+        with open(os.path.join(repo3, "manifest.json"), encoding="utf-8") as f:
+            m3 = json.load(f)
+        m3 = next((m3[k] for k in ("full_v4", "full_v3") if isinstance(m3.get(k), dict)), m3)   # the real view
+        before3 = code_files(root)
+        os.remove(os.path.join(judge_dir, ".update_check"))                 # 10 minutes later
+        srv, url = serve(repo3)
+        code_, out, _ = run_student(["--help", "--no-color"], root, url, judge_path=jrel)
+        check(sha(os.path.join(judge_dir, ".backup", "problems", "batch", "problems.json")) == old_sha
+              and (m3.get("moves") or {}).get(old_sha) == pairs and "restarting" in out and "moved with" not in out
+              and installed_version(judge_dir) == m3["version"] and code_files(root) == before3,
+              "a later release with the same problems.json (its moves for the old one still listed): nothing moves again",
+              update_lines(out))
+    finally:
+        if srv is not None:
+            srv.shutdown()
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 # ----------------------------------------------------------------------------- 6. from the old layout (Mock_K/N.cpp)
 OLD_RELEASES = (("2.0", "933842d"), ("1.4", "v1.4"), ("1.2", "v1.2"))   # what students may have: 2.0 (main, 1.9+
 # updater), 1.4 (GitHub Release zip), 1.2 (the first release whose updater reaches GitHub raw). Their problems.json
@@ -1581,6 +1763,7 @@ def main():
     test_versions()
     test_fast_update()
     test_future_update()
+    test_interrupted_moves()
     test_old_layout_update()
     test_update_resilience()
     test_data()

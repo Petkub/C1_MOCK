@@ -37,6 +37,9 @@ English title = the same problem). After an update this updater finds the hash o
 wrote something in it (an empty starter stays); a written file is never overwritten (on a clash the incoming file
 goes to <set>/old/ under a free name and the clash is reported); the file of a replaced problem goes to
 <set>/old/<n>_<OldTitle>.cpp; nothing is deleted; files the updater did not ship are never touched.
+The moves wait until the update has finished (the installed manifest lists the installed problems.json,
+moves_due): an update stopped half-way (a file open in another program) neither moves nor records anything, and
+the run that finishes it drops a hash an older updater recorded half-way (forget_moves), so its moves still run.
 
 Retired PDFs: a problem's PDF is named after its English title. When the title changes, the new manifest no longer
 lists the old name; the old PDF is moved to Judge/.backup/_package/ only when its bytes are exactly what this
@@ -671,6 +674,42 @@ def refill_starters(base, manifest, vacated):
             open(p, "wb").close()
 
 
+PROBLEMS_JSON = "problems/batch/problems.json"   # Judge/-relative; earlier releases' moves are keyed by its sha256
+
+
+def moves_due(judge_dir, manifest, old):
+    """True when the installed manifest came with the installed problems.json and that is not the old one (old: the
+    hash of the problems.json in Judge/.backup/): only then are its moves for old the right ones, and only then may
+    old be recorded in Judge/.moves_done. An update that stopped after the Judge files went in (a package file another
+    program holds open, e.g. a PDF on Windows) leaves the previous release's manifest, which lists the old
+    problems.json itself and has no moves for it: before 2026-12-18 old was recorded then, so the finished update
+    skipped its moves for good."""
+    files = manifest.get("files") if isinstance(manifest, dict) else None
+    want = files.get(PROBLEMS_JSON) if isinstance(files, dict) else None
+    return is_hash(want) and want != old and file_sha(os.path.join(judge_dir, *PROBLEMS_JSON.split("/"))) == want
+
+
+def forget_moves(judge_dir, local):
+    """Just before a new manifest is installed (local: the installed one): when the problems.json in Judge/.backup/
+    is the one local lists, this update is the one that replaced it, so no moves for it can have been done yet. An
+    updater before 2026-12-18 recorded it in Judge/.moves_done anyway when this update stopped half-way: drop it, so
+    follow_moves runs them. An OSError while rewriting the file fails the update (the next run tries again)."""
+    old = file_sha(os.path.join(judge_dir, BACKUP, *PROBLEMS_JSON.split("/")))
+    files = local.get("files") if isinstance(local, dict) else None
+    if old is None or not isinstance(files, dict) or files.get(PROBLEMS_JSON) != old:
+        return
+    marker = os.path.join(judge_dir, MOVES_DONE)
+    try:
+        with open(marker, encoding="utf-8") as f:
+            done = f.read().split()
+    except OSError:
+        return
+    if old in done:
+        with open(marker + ".tmp", "w", encoding="utf-8") as f:
+            f.write("".join(h + "\n" for h in done if h != old))
+        os.replace(marker + ".tmp", marker)
+
+
 def follow_moves(judge_dir=ROOT):
     """Once after an update that moved or replaced problems: move the student's written files to their problems'
     new places. Returns [(from, to, clash)]; never raises (a failure leaves the files where they are)."""
@@ -688,6 +727,8 @@ def follow_moves(judge_dir=ROOT):
         except OSError:
             pass
         manifest = load_json(os.path.join(judge_dir, "manifest.json"))
+        if not moves_due(judge_dir, manifest, old):     # the update has not finished: neither move nor record yet
+            return []
         pairs = ((manifest or {}).get("moves") or {}).get(old)
         done = []
         if good_moves(pairs):
@@ -901,6 +942,7 @@ def check(judge_dir=ROOT, force=False, notify=None, progress=None, repair=False)
         names = [p.replace(os.sep, "/") for p, _, _ in updates + managed + creates]
         if same:                                        # the installed manifest stays as it is
             return finished(Result("updated", f"repaired {len(names)} files of v{version}", version, names))
+        forget_moves(judge_dir, local)                  # its moves may have been marked done half-way
         with open(os.path.join(tmp, "manifest.json"), "w", encoding="utf-8") as f:
             json.dump(remote, f, indent=0, sort_keys=True)      # what is installed now
             f.write("\n")
