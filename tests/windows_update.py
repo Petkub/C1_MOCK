@@ -410,7 +410,7 @@ def zip_mode(url):
     from fake_report_server import FakeServer
     tmp = tempfile.mkdtemp(prefix="win_zip_")
     try:
-        z = os.path.join(tmp, os.path.basename(url.split("?")[0]) or "package.zip")
+        z = os.path.join(tmp, "package.zip")                     # fixed name: nothing from the URL reaches the shell
         with urllib.request.urlopen(url, timeout=600) as r, open(z, "wb") as f:
             shutil.copyfileobj(r, f)
         print(f"{REPO_NAME}: fresh install from {url} ({os.path.getsize(z) / 1e6:.1f} MB, sha256 {sha(z)}) on {sys.platform}")
