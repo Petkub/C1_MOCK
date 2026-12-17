@@ -201,6 +201,8 @@ Propose the design and wait for approval before writing it.
   files (`tools/moves/`) and `tidy_old_folders()` tidies the old folders: `Mock_1` ... `Mock_9` are removed only when
   nothing of the student's is left (shipped files, by `retired` hashes, go to `Judge/.backup/_package/`), else they
   get `README_MOVED.txt`; `Mock_10` ... `Mock_15` are set folders again and lose only their empty starters.
+  Only an empty file or the exact template (its `#include <bits/stdc++.h>` / `using namespace std;` lines + the
+  untouched main()) is a starter (`is_starter`, strict since 3.1.2: a comment or function above main() is code).
   Regression "From the old layout" updates real 2.0, 1.4 and 1.2 packages built from git (CI checks out the full
   history), with written files in kept, moved and removed problems (pinned targets `PINNED_31`) and a 2.0 package with
   all 120 files written (each ends at its new place or in `old/`, byte for byte).

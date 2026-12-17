@@ -1,5 +1,8 @@
 POSN Practice Judge - changes
 
+3.1.2  Safer update from the old Mock_K folders (before 3.0): a file with your own functions or comments above an
+       untouched main() is your code, so it moves with its problem and is never removed with the old folder (only
+       an empty file or the untouched template is left out).
 3.1.1  Base Conversion (Mock_14/2): values up to 10^8 (was 10^9), so every way of solving it fits in int; new tests at
        the new maximum. Guide.pdf is now a one-page notice: the old guide is out of date and a new one is coming
        (your old copy is kept in Judge/.backup/_package/).
